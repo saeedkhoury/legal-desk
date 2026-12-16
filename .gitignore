@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Teacher's course brief: course material containing a private contact address. Keep local only.
+docs/brief/
+
+# Secrets and local environment (names only belong in .env.example)
+.env
+.env.*
+!.env.example
