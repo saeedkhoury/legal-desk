@@ -4,6 +4,10 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 
 ## Team review · 19 December 2026
 
+- S6 / T-05 · Saeed approved the [revised design](docs/company/03-design/saeed-visual-spec.md) after Tamer’s T2 review. All six design decisions are recorded. L0 remains open before S1. No implementation or runtime testing is included.
+
+- S6 / T-05 · T2 received against 51bd681. [Design review](docs/company/03-design/handoff.md) now covers all three AT-1 sources, Inspector states, stale responses, focus, contrast and draft-only clause isolation. The approval above supersedes the earlier review status.
+
 - S6 / T-05 · [Saeed's visual spec](docs/company/03-design/saeed-visual-spec.md) documents the original three screens with measured, derived, estimated and proposed values, the separate Evidence Inspector layout and a 1280×720 / 1440×900 checklist. Evidence: pixel measurements and contrast ratios from the three PNGs. Nothing is built; design approval, T2 and L0 remain open.
 
 - S6 / T-05 · The [GitHub handoff](START-HERE.md) on main replaces the archive. Tamer and Lozan can review independently from the same commit.

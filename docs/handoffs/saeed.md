@@ -2,14 +2,14 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · S6 / T-05 · Visual reference selected. Awaiting Tamer and Lozan.** You and Tamer co-own UI/UX. Lead the visual choices and eventual CSS implementation. Keep the backend and Evidence Inspector responsibilities.
+**Current task · S6 / T-05 · T2 reviewed. Design approved. Waiting for L0.** You and Tamer co-own UI/UX. Lead the visual choices and eventual CSS implementation. Keep the backend and Evidence Inspector responsibilities.
 
 ## Do now
 
-1. Send each member the [GitHub review instructions](../../START-HERE.md) and their own prompt. The original three screens are the visual baseline.
-2. Collect Tamer’s interaction review and Lozan’s personally verified source table. Check any proposed changes against the course brief.
+1. Use [the six approved decisions](../company/03-design/saeed-visual-spec.md). Confirm the §5 check with Tamer before T1.
+2. Reconcile Lozan’s personally verified source table with the two public questions in [the working draft](spec-draft.md).
 3. Collect hours and freeze responses. Keep T-42 and T-43 until transfers are agreed. Confirm one submission sender.
-4. After both prerequisites, prepare S1 / T-01. Cover the user, problem, scope, exclusions, flows, all seven inputs and observable results, including verified public questions. Have Lozan review the exact draft. Check the staged filenames before a separately authorized one-file commit. Give Lozan the verified commit ID for L1.
+4. After L0 verification, prepare S1 / T-01. Cover the user, problem, scope, exclusions, flows, all seven inputs and observable results, including verified public questions. Have Lozan review the exact draft. Check the staged filenames before a separately authorized one-file commit. Give Lozan the verified commit ID for L1.
 
 ## Next assignments in dependency order
 
@@ -20,6 +20,10 @@
 - S5 / T-64 after T-61 · Check that the inspector shows exactly the model-bound passages. Demonstrate DS-3, then reset the fixture. Prepare the release bundle before Tamer’s T5.
 
 ## Work log · newest first
+
+**19 December 2026 · S6 / T-05 · Design approved.** Saeed approved the revised design after T2 and requested publication on main. The visual specification, design handoff and draft scenarios include the three-source answer, Inspector states, focus and case-switch requirements. Checked the three original image fingerprints, planning hashes and documentation links. Browser checks await implementation. Next, Lozan supplies verified L0 passages, access dates and reuse notes. Saeed reconciles AT-6 and AT-7 before the separate S1 commit.
+
+**19 December 2026 · S6 / T-05 · Ready for review, local only.** Reconciled Tamer’s report on 51bd681 with the original screens, page 2 of the course brief and architecture §4.1. Updated the visual spec, handoff, draft scenarios and shared status. Checked contrast arithmetic and Inspector row counts. No application, browser-layout or provisional-corpus test is claimed. Saeed reviews the six defaults. Lozan supplies verified L0 evidence before S1. Tamer checks draft-only numbering before T1.
 
 **19 December · Saeed's agent · S6 / T-05 · ready for review (design approval not given or recorded)**
 - **What changed and why.** Added [saeed-visual-spec.md](../company/03-design/saeed-visual-spec.md), a docs-only visual spec built on the exact three original screens and not on the retired editorial assets. It records reference dimensions and proportions, type scale, spacing, colours, RTL and numeric alignment, component states, the separate Evidence Inspector with a Hebrew layout sketch, and a 1280×720 / 1440×900 acceptance checklist. Every value is labelled measured, derived, estimated or proposed. Key findings: each reference is a 1440×900 design drawn at ×1.10; the references are larger than the handoff's 32/20/16 type proposal (answer ≈ 32 px, date ≈ 43 px); the measured placeholder grey is 3.97:1 and fails AA; the references drift between screens (sidebar edge, top bar, chevrons, icons). Files: that spec, this page and `CHANGELOG.md`.

@@ -1,6 +1,6 @@
 # Legal Desk · Team review · 19 December 2026
 
-Both reviews can start immediately on **main**. Copy [Tamer’s prompt](Tamer.txt) or [Lozan’s prompt](Lozan.txt) into your agent. The first review is read-only. Return the report to Saeed in team chat with your weekly hours, unavailable days, whether 30 December works for a freeze and your answer on the proposed task transfer.
+Tamer returned T2 against **51bd681**. Lozan’s L0 remains open. The initial review instructions below are retained for reference. Copy [Tamer’s prompt](Tamer.txt) or [Lozan’s prompt](Lozan.txt) into your agent. The first review is read-only. Return the report to Saeed in team chat with your weekly hours, unavailable days, whether 30 December works for a freeze and your answer on the proposed task transfer.
 
 ## Get the current files
 
@@ -41,7 +41,8 @@ Follow [your source checklist](docs/handoffs/lozan.md). Personally check both ca
 - [x] Verified all three GitHub accounts have write access.
 - [x] Selected the three original screens and sent the decision to Claude Code.
 - [ ] Confirm team hours and who will handle submission. Leave T-42 and T-43 with Saeed until agreed.
-- [ ] Collect Tamer’s feedback on the four defaults and record any unresolved issues. Preserve the selected visuals.
+- [x] Reviewed Tamer’s T2 against 51bd681. See the [revised design handoff](docs/company/03-design/handoff.md).
+- [x] Saeed approved the [six revised design choices](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. The initial application layout checks follow implementation.
 - [ ] Reconcile Lozan’s evidence with AT-6 and AT-7. Resolve any differences against the course brief.
 - [ ] Finalize the draft as root spec.md after those checks. Get Lozan’s review. Keep only spec.md in the first planning commit.
 - [ ] Once on main, give Lozan the commit ID. Lozan writes plan.md, Tamer reviews it and the second planning commit contains only plan.md.

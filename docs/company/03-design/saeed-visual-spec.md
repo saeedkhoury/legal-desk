@@ -1,8 +1,8 @@
 # Legal Desk · Saeed's visual spec (S6 / T-05)
 
-**Status:** draft for review by Saeed and Tamer · 19 December 2026 · docs-only, nothing implemented.
+**Status:** T2 review received against 51bd681 · revised design approved by Saeed · 19 December 2026 · docs-only, nothing implemented.
 **Basis:** the three original screens in [original/](original/) and the current [design handoff](handoff.md). The retired editorial mockups, CSS and fonts are not used anywhere in this document.
-**Owner:** Saeed leads visual direction, Hebrew typography, layout, tokens and CSS. Tamer leads React behaviour, keyboard, accessibility and integration. Neither has signed this off.
+**Owner:** Saeed leads visual direction, Hebrew typography, layout, tokens and CSS. Tamer leads React behaviour, keyboard, accessibility and integration. Tamer recommends retaining the original screens and all four interaction choices.
 
 ## How to read the numbers
 
@@ -18,7 +18,8 @@ Fingerprints of the references (first 16 hex of SHA-256): 01-question `a9c9ac55b
 ## 1. Reference dimensions and proportions
 
 - **Canvas (measured):** all three PNGs are 1586 × 992, 8-bit RGB. The ratio is 1.599, which is 16:10.
-- **Scale (derived):** 1586 ÷ 1440 = 1.1014 and 992 ÷ 900 = 1.1022. So each reference is a **1440 × 900 design drawn at ×1.10**. To get CSS px at 1440 × 900, divide reference px by **1.10**. All CSS values below use that conversion.
+- **Scale assumption.** Treat 1440 × 900 as the comparison viewport. Divide PNG dimensions by approximately 1.10 to estimate CSS dimensions there. The image alone cannot establish the original viewport or device pixel ratio.
+
 - **Orientation (measured):** the sidebar is on the **right**. Content is a single column to its left. The whole canvas is RTL.
 - **Canvas colour (measured):** `#fefefe`, effectively white. Use `#FFFFFF`.
 
@@ -54,10 +55,11 @@ Hebrew has almost no descenders, so band height ≈ the ascender-to-baseline of 
 | Sidebar nav label | all | ≈ 28 | **≈ 24** | 400 | `#1b2026`, active `#0b54f0` |
 | Status label | "מצב חי" | 17 (letters only) | **≈ 22** | 400 | `#1b2026` |
 
-**Finding to resolve.** The handoff proposes 32 px for the question heading, 20 px for the answer and 16 px for controls. The references are clearly **larger**: the answer line is about 32 px and the date about 43 px. The references match the "large readable Hebrew" and projector decision, so I recommend adopting the table above and retiring the 32 / 20 / 16 proposal. **Needs Saeed's decision (D-1).**
+Use the larger reference-derived scale for the first overlay. Check Hebrew wrapping before fixing these estimates as production sizes.
 
 - **Line height (derived):** answer lines are 64 reference px apart for a 36 px band, so line pitch ≈ 58 CSS for ≈ 32 CSS type. That is **line-height ≈ 1.8**. Use 1.8 for the answer, 1.4 for headings, 1.5 elsewhere.
-- **Typeface (not determinable from the PNGs).** The Latin and Hebrew glyph shapes look like a neutral humanist sans, close to the system UI face. Proposed: Hebrew-capable system sans stack with Arial fallback, as in the handoff, so no font file ships. A real Hebrew face with weights 400, 500, 700 should be tested for the "45" and the digits. **D-2.**
+- **Typeface.** Use a licensed, self-hosted Hebrew sans with 400, 500 and 700 weights per the architecture stack. Use system sans and Arial as fallbacks. Verify glyphs against the PNGs before choosing the font file.
+
 - **Numerals:** tabular figures for all dates, times and day counts so "45", "30" and "60" align in the version list.
 
 ## 3. Spacing and rhythm
@@ -95,16 +97,17 @@ All measured values are medians of the pixels in the named region.
 | `--ink-placeholder` | `#7c8086` | **`#6B7280`** | measured value is **3.97 : 1, fails AA**; the fix is 4.8 : 1 |
 | `--accent` (links, focus, selected) | `#0b54f0`, `#1156f0` (links); `#1777fb`, `#1055f1` (send disc) | `#0B54F0` | 5.9 : 1 on white, 4.8 : 1 on active pill |
 | `--accent-fill` (send disc) | `#1777fb` (01), `#1055f1` (02) | `#1055F1` | white on it 5.9 : 1; the 01 value is only 4.1 : 1 |
-| `--sidebar` | 01 `#f5f7fb` → `#f2f5fa` → `#f0f3f9`; 02 `#edf1f9` → `#e8f0fb` → `#f5f8fe` | `#EFF4FB` flat | ink on it 14.8 : 1 |
+| `--sidebar` | 01 `#f5f7fb` → `#f2f5fa` → `#f0f3f9`; 02 `#edf1f9` → `#e8f0fb` → `#f5f8fe` | `#EFF4FB` flat | ink on it 15.79 : 1 |
 | `--nav-active-fill` | `#dbe8fd` | `#DBE8FD` | accent on it 4.8 : 1 |
 | `--row-selected-fill` (03) | `#e4effe` | `#E4EFFE` | accent on it 5.1 : 1 |
 | `--pane` (source pane, 03) | `#f6f7f9` | `#F6F7F9` | — |
+| `--control-border` | proposed | `#788391` | 3.85 : 1 on white and 3.48 : 1 on the sidebar |
 | `--divider` | `#dbdde1`, `#dfe1e6`, `#e5e7e9` | `#DFE1E6` hairlines | decorative |
 | `--highlight` (selected evidence only) | `#fef8b9` | `#FEF8B9` | ink on it 16 : 1 |
 | `--status-live` | `#57bb36`, `#3bb630`, `#119f2f` | `#128A2E` (darker) | the reference greens are **2.5–3.5 : 1** on white; a dot is a non-text indicator but must also carry the text label |
 
 **Findings.**
-- The handoff's proposed `#065FCE` (5.9 : 1) is a valid accent but darker than every measured blue. The measured links sit at `#0b54f0`–`#1156f0`. I recommend `#0B54F0` (measured, same contrast). **D-3.**
+- The handoff's proposed `#065FCE` (5.9 : 1) is a valid accent but darker than every measured blue. The measured links sit at `#0b54f0`–`#1156f0`. I recommend `#0B54F0` (measured, same contrast). See D-3.
 - The handoff's highlight `#FFF1AD` is more saturated than the measured `#fef8b9`. The reference is calmer; keep `#FEF8B9`. Yellow is used **only** on selected evidence, as decided.
 - The reference placeholder grey fails AA. This is a deliberate deviation from the picture, and the deviation is required, not optional.
 - The sidebar in 02 is bluer than in 01 and 03 (drift). Use one flat colour.
@@ -117,7 +120,7 @@ All measured values are medians of the pixels in the named region.
 - **Caption (02).** Logical text is "שעון ישראל · MCP". It displays Hebrew at the right, the dot, then MCP at the left.
 - **Citation line (02).** "תוספת חתומה · עמוד 1 · סעיף 2": the digits 1 and 2 are isolated LTR runs inside the RTL line. The document icon sits at the start (right).
 - **Version list (03).** Names are at the right, the day count below each name, and the status at the left end of the row. Numerals are tabular so "45 / 30 / 60" align at the same inline end.
-- **Chevrons.** In RTL a forward affordance points **left** (02's "השוואת גרסאות ‹"), and a back affordance points **right** (03's "חזרה לתשובה ›"). The prompt rows in 01 show ">" (pointing right, backward in RTL), which contradicts that. Recommend mirroring them to "‹". **Needs Saeed's decision (D-4).** Decision already recorded: use the Question screen's case-selector «, on every screen.
+- **Chevrons.** In RTL a forward affordance points **left** (02's "השוואת גרסאות ‹"), and a back affordance points **right** (03's "חזרה לתשובה ›"). The prompt rows in 01 show ">" (pointing right, backward in RTL), which contradicts that. Use "‹" as the working default for those two rows (D-4). Decision already recorded: use the Question screen's case-selector «, on every screen.
 - **Icons that carry direction must mirror;** the globe, folder, document and calendar do not.
 
 ## 6. Components and states
@@ -127,63 +130,69 @@ States marked *proposed* are not in any reference.
 | Component | Default | Hover | Focus-visible | Active / selected | Disabled / loading / error |
 | --- | --- | --- | --- | --- | --- |
 | **Sidebar panel** | `#EFF4FB`, radius 32, soft shadow, 320 wide | — | — | — | Collapses below 1024 px (proposed) |
-| **Case selector** (A-101 ▾ «) | white pill, 1 px `#DFE1E6`, folder icon at start, « at the end | `#F6F7F9` fill | 3 px ring | — | B-202 listed second (unpictured) |
-| **Nav item** | transparent, ink 24 px | `#E8F0FB` | 3 px ring | `#DBE8FD` fill, `aria-current="page"`, label and icon `#0B54F0` (as in 03; 01 and 02 show dark text, **D-5**) | "מידע ציבורי" always enabled, uses the **globe** icon on every screen |
-| **Live status** | dot plus text, API-driven | — | — | `LIVE` "מצב חי" green; `EVIDENCE_ONLY` "ללא מודל" neutral (proposed); never a colour-only signal | `LLM_UNAVAILABLE` banner above the composer (proposed) |
+| **Case selector** (A-101 ▾ «) | white pill, 1 px `#788391`, folder icon at start, « at the end | `#F6F7F9` fill | 3 px ring | — | B-202 listed second (unpictured) |
+| **Nav item** | transparent, ink 24 px | `#E8F0FB` | 3 px ring | `#DBE8FD` fill, `aria-current="page"`, bold label, inset selection bar and icon `#0B54F0` (as in 03; 01 and 02 show dark text, **D-5**) | "מידע ציבורי" always enabled, uses the **globe** icon on every screen |
+| **Live status** | dot plus text, API-driven | — | — | `LIVE` "מצב חי" in ink with a green dot; `EVIDENCE_ONLY` "ללא מודל" neutral (proposed); never a colour-only signal | `LLM_UNAVAILABLE` banner above the composer (proposed) |
 | **Top bar** | "תיק A-101", 1 px hairline, panel toggle icon | toggle `#F6F7F9` | ring | — | Order from the start: icon, hairline, label (01 and 03 agree; 02 reverses it) |
-| **Question input** (01) | white, **2 px `#0B54F0`** border as drawn (this is the focused look), radius 24, 106 high, send disc 58 at the end | — | the drawn border; keep a second outer ring for projector | — | Unfocused border `#C8CCD0` 1 px (proposed). Empty: send disc `#C5D3F5` and `aria-disabled` |
+| **Question input** (01) | white, **2 px `#0B54F0`** border as drawn (this is the focused look), radius 24, 106 high, send disc 58 at the end | — | the drawn border; keep a second outer ring for projector | — | Unfocused border `#788391` 1 px (proposed). Empty: send disc `#C5D3F5` and `aria-disabled` |
 | **Send disc** | filled `#1055F1`, white arrow, 58 (01) / 48 (02) | `#0B3FC4` | 3 px ring with 2 px white gap | pressed `#0A37AA` | Loading: spinner replaces the arrow, input read-only. Error: inline Hebrew message below the field, input keeps the text |
 | **Prompt row** (2 shortcuts) | 89 high, 1 px bottom divider, icon at start (document / calendar), text 27, chevron at the end | `#F6F8FD` | ring inside the row | pressed `#EEF3FC` | Activating sends that single question. The combined demo question is **typed as free text** (decision) |
-| **Composer** (02) | white, shadow only, radius ≈ 30, 74 high, placeholder "שאלה חדשה" | — | ring | — | Same as the question input |
+| **Composer** (02) | white, shadow and a #788391 outline, radius ≈ 30, 74 high, placeholder "שאלה חדשה" | — | ring | — | Same as the question input |
 | **Answer block** | label, governing sentence (45 ימים bold), override sentence, then links | — | links ring | — | `NOT_FOUND` / `NOT_ENOUGH_INFO`: statement in place of the sentences, **zero** citation links |
 | **Citation link** | `#0B54F0` 27 px, doc icon, "תוספת חתומה · עמוד 1 · סעיף 2" | underline | ring | opens source passage | Missing source never renders as a link |
 | **Version-compare link** | "השוואת גרסאות ‹", same style | underline | ring | opens 03 | — |
-| **"בדיקת מקורות" action** (proposed placement) | text button at the end of the label row, magnifier icon | underline | ring | opens the Inspector (section 7) | Hidden when no evidence exists |
+| **"בדיקת מקורות" action** (proposed placement) | text button at the end of the label row, magnifier icon | underline | ring | opens the Inspector (section 7) | Available for completed document and public queries, including empty results |
 | **Meeting block** | divider above, calendar icon plus "הפגישה הבאה", date and time 43, caption 24 | — | — | — | `NO_MEETING`: "אין פגישה מתוכננת"; `UNAVAILABLE`: "מערכת הפגישות אינה זמינה כרגע" plus a retry button; loading: two skeleton bars of the same size so the layout does not jump |
 | **Version row** (03) | 123–131 high, 1 px bottom rule `#E5E7E9` | `#F6F8FD` | ring | selected: `#E4EFFE` fill, radius ≈ 20; status "בתוקף ✓" in accent | statuses "הוחלף ↻" and "לא חתומה" in `--ink-secondary` with an icon so they are not colour-only |
-| **Source pane** (03) | `#F6F7F9` panel (600 × 743 ref, ≈ 545 × 675 CSS), white page 550 × 593 ref inside, header with × at the start | × `#E8EAEE` | × has a ring and returns focus | highlight `#FEF8B9` on the exact passage, three rounded line boxes | Pane scrolls to the highlight on open |
+| **Source pane** (03) | `#F6F7F9` panel (600 × 743 ref, ≈ 545 × 675 CSS), white page 550 × 593 ref inside, header with × at the start | × `#E8EAEE` | × has a ring and returns focus | highlight `#FEF8B9` on the exact passage with a labelled marker | Pane scrolls to the highlight on open |
 
 **Focus ring (proposed, applies everywhere).** 3 px `#0B54F0` with a 2 px white gap, visible on white, on the pale sidebar and on blue fills. Never removed. Returns focus to the opening control on close, as decided.
 
-## 7. Evidence Inspector (separate page, proposed layout)
+### Answer and case changes
 
-Opens from the answer's evidence attribution, uses the **03 comparison layout**, and is a separate screen from version comparison. It shows exactly what was sent to the model, in payload order.
+Keep the bold result first. Replace the existing explanation with the following compact, linked text in the A-101 example. Generate values from verified metadata. Each duration opens its own source, including the draft as evidence of exclusion. Preserve the separate meeting block.
 
-**Regions (RTL, so the list is at the start / right):**
+> תקופת ההודעה המוקדמת היא **45 ימים** לפי הנספח החתום (עמ׳ 1, סעיף 2).
+> הנספח מחליף את **30 הימים** בחוזה המקורי (עמ׳ 2, סעיף 4). הטיוטה של **60 ימים** (עמ׳ 2, סעיף 4) לא נחתמה ולכן אינה קובעת.
 
-```
-┌─ top bar: [⌑] │ תיק A-101 ───────────────────────────────────────────┐
-│  ‹ חזרה לתשובה                                                          │
-│                                                                          │
-│   ┌── פאנל קטע נבחר (left, ≈ 51 %) ──┐   ┌── רשימת קטעים (right, ≈ 49 %) ──┐
-│   │ ×    תוספת חתומה                 │   │  בדיקת מקורות                      │
-│   │      עמוד 1 · סעיף 2             │   │  4 קטעים · נשלחו למודל             │
-│   │ ┌───────────────────────────┐    │   │  ✓ התאמה מלאה למטען               │
-│   │ │  תוספת להסכם              │    │   │ ┌───────────────────────────────┐ │
-│   │ │  ░░ הטקסט המסומן ░░        │    │   │ │ 1  תוספת חתומה       נשלח     │ │
-│   │ └───────────────────────────┘    │   │ │    עמוד 1 · סעיף 2 · ציון 0.91│ │
-│   │  היקף: תיק A-101                 │   │ ├───────────────────────────────┤ │
-│   │  גרסה: חתומה · בתוקף              │   │ │ 2  חוזה מקורי        נשלח     │ │
-│   │  ציון שליפה: 0.91                 │   │ │ 3  טיוטה (לא חתומה)  נשלח     │ │
-│   │  התאמה למטען: זהה ✓               │   │ └───────────────────────────────┘ │
-│   │  ▸ פרטים טכניים                   │   │                                    │
-│   └──────────────────────────────────┘   └────────────────────────────────────┘
-└──────────────────────────────────────────────────────────────────────────┘
-```
+Use the full document name, version, page and clause in each accessible link name. Keep השוואת גרסאות and בדיקת מקורות separate. On citation open move focus to the passage heading. Escape closes the topmost view and restores the trigger. If it disappeared, focus the active collection heading.
 
-The sketch is illustrative: scores, counts and the chunk list are sample values, and the bidi rendering of a code block may mirror some lines.
+On a case or public switch, clear the question, previous answer, meeting, citations, comparison, Inspector, errors and pending announcements immediately. Cancel outstanding requests where possible. Accept a result, retry, source load or error only when both its collection and unique request ID still match. Test A → B → A with a late first response, two questions finishing out of order, and a late meeting after switching to public. Never restore an obsolete result on back navigation.
 
-- **Left pane (selected chunk):** document title, "עמוד · סעיף", the passage with `--highlight` on the selected sentence, then a metadata list: **scope** (case or public), **document**, **version**, **signing status**, **retrieval score**, **payload match** ("זהה למה שנשלח"). Raw chunk ids and hashes sit behind a collapsed "פרטים טכניים" disclosure, **not** in the reading flow.
-- **Right list:** one row per chunk in the exact order sent. Selected row `#E4EFFE`. Each row shows document, page and clause, status chip, and score, with a clear "נשלח" or "לא נשלח" marker.
-- **Summary line:** counts, and one sentence stating whether the payload matches.
-- **Evidence-Only mode (no model):** the summary reads "לא נוצרה תשובה — מוצגים קטעים שנשלפו" and the chunk markers read "נשלף" and not "נשלח". Retrieved is never presented as sent.
-- **Empty (`NOT_FOUND`):** "לא נמצאו קטעים מתאימים בתיק A-101", with no list.
-- **Keyboard:** Tab reaches the list, Arrow keys move the selection, Enter opens a chunk, **Escape or "חזרה לתשובה" closes and returns focus** to "בדיקת מקורות".
-- **Narrow width:** sidebar collapses, the pane stacks above the list at full width, and the back button stays labelled.
+## 7. Evidence Inspector
+
+Open בדיקת מקורות from the answer attribution row. Use the Comparison split layout. The right list follows the exact order submitted. The left pane contains the selected passage. On narrow screens open the passage full width with חזרה לרשימה. Escape returns to the list first, then to the opener.
+
+**Illustrative live example** · 3 קטעים נשלחו למודל · תיק A-101
+
+| Order | Right list | Location | Role in the answer |
+| --- | --- | --- | --- |
+| 1 | נספח חתום | עמ׳ 1 · סעיף 2 | קובע · 45 ימים |
+| 2 | חוזה מקורי | עמ׳ 2 · סעיף 4 | הוחלף · 30 ימים |
+| 3 | טיוטה לא חתומה | עמ׳ 2 · סעיף 4 | נפסלה כמקור מחייב · 60 ימים |
+
+**Selected pane** · נספח לחוזה · עמ׳ 1 · סעיף 2
+
+> תיקון לסעיף 4 בחוזה: תקופת ההודעה המוקדמת תהיה 45 ימים. במקרה של סתירה, הוראה זו גוברת.
+
+Show scope, version, signing status and score if measured. Label passages added through version expansion. Omit unavailable scores. Public items use publisher, title, URL, access date and passage location. Put IDs and hashes behind פרטים טכניים in isolated LTR text.
+
+**Evidence rules for the API draft.** Derive every count from its actual list. Preserve submitted order even when the answer is rejected. Separate passages retrieved but never submitted under נשלפו ולא נשלחו. Exclusion from contractual authority is independent of submission. A draft sent for comparison belongs in the submitted list and carries an exclusion reason. Never count a meeting as a document.
+
+| Outcome | What the Inspector shows |
+| --- | --- |
+| Live success or abstention | Actual submitted passages. Abstention leaves zero answer citations. |
+| Missing key or budget skip | Retrieved passages only, zero submitted and the reason for skipping. |
+| No relevant evidence | Empty state, zero submitted, no match claim. |
+| Unsigned evidence alone | Show excluded draft and reason. Contract result NOT_FOUND with zero citations. Show submission only if recorded. |
+| Timeout or invalid output | Distinguish attempted delivery with unknown receipt from a rejected response. Preserve known evidence even if a fallback supplies the answer. |
+| Meeting only | Show MCP status separately. No document evidence is implied. |
+
+Display התאמה אומתה only after comparing the captured model-bound evidence with the displayed ordered data for the same request. On mismatch show אי־התאמה and flag the test as failed. With no comparison show לא נבדק. Never imply provider receipt from a local comparison. Tab reaches the list, arrows move selection and Enter opens the passage.
 
 ## 8. Visual acceptance checklist (1280 × 720 and 1440 × 900)
 
-Compare the running screen against the original PNG scaled by ÷1.10, side by side, then tick each item. Positions below are CSS px, **derived** from the measured references.
+Compare the running screen against the original PNG scaled by ÷1.10, side by side, then tick each item. The positions below describe the sample image at that scale. Test the full Hebrew answer separately. Allow wrapping and reduce whitespace before shrinking text. Record actual bounding boxes and viewport size in the future test report.
 
 **At 1440 × 900**
 - [ ] Sidebar 320 ± 8 px wide, on the right, floating with radius.
@@ -195,9 +204,9 @@ Compare the running screen against the original PNG scaled by ÷1.10, side by si
 
 **At 1280 × 720**
 - [ ] The reference geometry at 1:1 does **not** fit: the caption bottom (≈ 723 px) and the composer (785 px) fall below the fold. So the compact rules apply.
-- [ ] Compact rules (proposed): cut top padding and the larger block gaps (63 → 40, 44 → 32) by about 15 %. Target: citation link bottom ≤ 400, date and time bottom ≤ 610, caption ≤ 650 px. These targets are proposed, not yet checked against a layout.
+- [ ] Compact rules (proposed): reduce top padding and use 40 and 32 px for the 63 and 44 px gaps. Target: citation link bottom ≤ 400, date and time bottom ≤ 610, caption ≤ 650 px. These targets are proposed, not yet checked against a layout.
 - [ ] Sidebar narrows to ≥ 280 px, the column stays ≥ 560 px.
-- [ ] **Citation and meeting visible without scrolling.**
+- [ ] **All three linked claims and meeting visible without scrolling** with the full combined question. Measure again at 1280 × 600 with browser chrome. Permit vertical scrolling at zoom without hiding controls.
 - [ ] The composer sits in normal flow below the meeting and scrolls into view. It is **not** sticky over the meeting.
 - [ ] No horizontal scroll, no clipped Hebrew.
 
@@ -217,17 +226,19 @@ Compare the running screen against the original PNG scaled by ÷1.10, side by si
 3. **Live badge.** "מצב חי" and the green dot are layout only. The label and colour come from the real API status.
 4. **Icons.** Public information is a bank in 02, an "i" in 03 and a globe in 01. Use the globe. The selector chevron is « in 01 and 03 but » in 02. Use «.
 5. **Sample label.** No "sample" strip inside the product.
-6. **Unpictured states** are for Tamer's review: loading, retry, missing evidence, no meeting, MCP unavailable, B-202, public results, Evidence-Only. Section 6 gives starting values for them, marked proposed.
+6. **Unpictured states** were covered in Tamer’s review: loading, retry, missing evidence, no meeting, MCP unavailable, B-202, public results, Evidence-Only. Section 6 gives starting values for them, marked proposed.
 
-## 10. Decisions for Saeed
+## 10. Approved decisions after Tamer’s review
 
-| # | Decision | Recommendation |
+S6 · 19 December 2026 · Saeed approved D-1 through D-6. Verify the implementation against the original screens. Keep the original three compositions. Treat font size and spacing as starting points. The teacher’s text and legible citations take priority over exact line breaks.
+
+| # | Decision | Approved direction |
 | --- | --- | --- |
-| D-1 | Adopt the measured type scale (title ≈ 56, answer ≈ 32, date ≈ 43) and retire 32 / 20 / 16 | Adopt, after one overlay check |
-| D-2 | Hebrew typeface | System stack with Arial fallback first. Test one packaged Hebrew face for digits only if the overlay shows mismatch |
+| D-1 | Adopt the estimated type scale (title ≈ 56, answer ≈ 32, date ≈ 43) and retire 32 / 20 / 16 | Start with these sizes and verify with an overlay |
+| D-2 | Hebrew typeface | Self-host a licensed Hebrew sans. Use system sans and Arial as fallbacks |
 | D-3 | Accent `#0B54F0` (measured) in place of `#065FCE` | Adopt `#0B54F0` |
 | D-4 | Mirror the 01 prompt-row chevrons from ">" to "‹" | Mirror |
-| D-5 | Active nav item: blue label (03) or dark label (01, 02) | Blue label on pale fill |
+| D-5 | Active nav item: blue label (03) or dark label (01, 02) | Blue label on pale fill with a selection bar |
 | D-6 | Placement of "בדיקת מקורות" in the answer label row | End of the label row |
 
 ## 11. What is not verified
@@ -238,4 +249,4 @@ Compare the running screen against the original PNG scaled by ÷1.10, side by si
 - The Evidence Inspector, B-202 view, Evidence-Only view and public results view have no reference screen.
 - Real-device checks at 1280 × 720 (browser toolbar height, projector) are still to do. A real 720 px screen leaves about 600 px of viewport.
 - Lighthouse, screen-reader and keyboard walks wait for a built page.
-- Tamer's review (T2) and Lozan's source verification (L0) are not recorded here and not assumed.
+- Tamer’s T2 report was reviewed against 51bd681. Lozan’s L0 source verification remains open.

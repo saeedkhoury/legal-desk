@@ -2,8 +2,8 @@
 
 - Project type(s): Web (Hebrew RTL React/Vite UI) + System (Python backend, RAG, MCP server)
 - Track: Product (stages 0 and 8 skipped; 7 compressed to a submission checklist; 9 dropped)
-- Stage: 3 Design (started 2026-12-18; Stage 2 gate approved with an UNREVIEWED override the same day)
-- Next step · [Review 04](START-HERE.md). Saeed selected the original RTL screens. Tamer reviews interaction while Lozan verifies L0. Confirm hours, proposed 30 December freeze and transfers. Stage 2 documents are on main. Design decision and verified sources precede spec.md, then plan.md, then implementation.
+- Stage 3 Design approved by Saeed on 2026-12-19. Stage 2 advanced under an unreviewed override on 2026-12-18.
+- Next step · [Team handoff](START-HERE.md). Tamer’s T2 review against 51bd681 is incorporated. Await Lozan’s verified L0 sources and AT-6/7 before S1. Commit spec.md and plan.md separately before implementation. Confirm hours, proposed 30 December freeze and transfers separately.
 - Last updated: 2026-12-19
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet (opus for stage 2)
@@ -18,7 +18,7 @@
 | 0 | Founder Office | skipped (college project, no market) | | |
 | 1 | Product | approved | 2026-12-18 | docs/company/01-prd.md, 01-traceability.md, 01-roadmap.md |
 | 2 | Engineering Leadership | approved with UNREVIEWED override (no approved readiness review) | 2026-12-18 | docs/company/02-architecture.md, 02-plan.md, 02-team-plan.md, adr/ADR-001 to ADR-007 |
-| 3 | Design | in progress (light) | 2026-12-18 | docs/company/03-design/ |
+| 3 | Design | approved by Saeed | 2026-12-19 | [Visual specification](docs/company/03-design/saeed-visual-spec.md) |
 | 4 | Platform / DevOps | pending | | docs/company/04-platform.md |
 | 5 | Engineering | pending | | backlog below |
 | 6 | QA & Security | pending | | docs/company/06-launch-readiness.md |
@@ -45,7 +45,7 @@ Ordered by the roadmap (`docs/company/01-roadmap.md`). Original freeze target 28
 ### Now
 - [x] Stage 1 approved 18 December 2026
 - [x] Stage 2 advanced with unreviewed override. Retrieval experiment and M1 checks remain pending implementation.
-- [ ] Stage 3 · Saeed and Tamer jointly review three RTL screens and tokens. Saeed leads visual design, Hebrew typography, layout and CSS (S6). Tamer leads React, accessibility and integration (T2–T4).
+- [x] Stage 3 · Saeed approved the revised three-screen RTL design and D-1 through D-6 following Tamer’s T2 review. Runtime validation remains pending.
 - [ ] Root `spec.md`, then `plan.md`, each in its own commit before any implementation code
 ### Next (spec-kit features, in order)
 - [ ] F1 Knowledge Base and case-filtered retrieval (M-05 to M-09)
@@ -93,6 +93,7 @@ Ordered by the roadmap (`docs/company/01-roadmap.md`). Original freeze target 28
 | 2026-12-16 | Brief, Product track, Fable off | docs/company/00-brief.md | "Approved" |
 | 2026-12-18 | Stage 1 deliverables (PRD, traceability, roadmap) approved; start Stage 2; assign each member work with at least one important push | docs/company/01-*.md | "Stage 1 approved, start Stage 2 also prepare part for every each of us to do , we need to make at least one important push for each so assign tasks to each of the members ." |
 | 2026-12-18 | Stage 2 gate approved with an UNREVIEWED override: proceed without an approved readiness review; start Stage 3 | Bound to SHA-256: `01-prd.md` `24aee95dbd95b3c1b5fe8ec3b77553d9c2b5cb70487617382f3dffa40f966153`; `01-roadmap.md` `45951767be660614afc42b4893f4f5bb6556f69dacca870ec336a924641ca540`; `02-architecture.md` `e2635e7d886fa70972d284a8dd6a5b0c4cc88e8ce48af72b6bf139602bec8b41`; `02-plan.md` `e83cfd30d744f21742509fa3dd6b1c40bfa362f5c061f9f65283385778542715`. Does not cover the team's hours, freeze or the T-42/T-43 move (still open) | "Record the unreviewed override and start Stage 3" |
+| 2026-12-19 | Stage 3 design approved by Saeed following T2 | [Design handoff](docs/company/03-design/handoff.md) and [D-1 through D-6](docs/company/03-design/saeed-visual-spec.md). L0 remains open. | “I approve the revised design.” |
 | 2026-12-16 to 18 | Public repo created, pushed, made public (level C, done on the user's explicit request) | github.com/saeedkhoury/legal-desk, commit 6b5cef0 | "push it and make it public" |
 
 ## Model log

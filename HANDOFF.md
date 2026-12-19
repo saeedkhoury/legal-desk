@@ -2,19 +2,19 @@
 
 [Start review 04](START-HERE.md) · [Original blue RTL gallery](docs/company/03-design/original/index.html). Use the three original screens and the current design handoff. The editorial HTML and v2 review are retired.
 
-**19 December 2026 · Stage 3 design review · No application implementation yet**
+**19 December 2026 · Stage 3 design approved · No application implementation yet**
 
-Saeed, Lozan and Tamer can work in parallel on the three items below. Each agent should read its own linked page, then the latest dependency notes. The table is the starting assignment. Use newer verified entries and actual Git history to resume work.
+Lozan’s L0 report is the remaining prerequisite for S1. Each agent should read its own linked page, then the latest dependency notes. The table is the starting assignment. Use newer verified entries and actual Git history to resume work.
 
 | Agent | Do now | Deliver to | What unlocks next |
 | --- | --- | --- | --- |
-| [Saeed Khoury](docs/handoffs/saeed.md) | S6 / T-05 · Review the visual design with Tamer. Collect the two other handoffs. | Tamer gets the visual decision list. Saeed records design approval only when actually given. | Approved design and verified L0 sources unlock S1. |
+| [Saeed Khoury](docs/handoffs/saeed.md) | S6 / T-05 · Revised design approved. Collect verified L0. | [Approved decisions](docs/company/03-design/saeed-visual-spec.md) for Tamer and Lozan. | Check AT-6 and AT-7 against Lozan’s report before S1. |
 | [Lozan Amer](docs/handoffs/lozan.md) | L0 / T-30a · Check two Hebrew public sources and define AT-6 and AT-7. | Saeed gets links, passage locations, reuse notes and expected outcomes. | After S1 lands, write L1. |
-| [Tamer Ibrahem](docs/handoffs/tamer.md) | T2 / T-05 · Review interaction, keyboard use and states. Check the four prescribed case passages. | Saeed gets a screen-by-screen issue list and proposed fixes. | After both planning commits, prepare T1 and package T2. |
+| [Tamer Ibrahem](docs/handoffs/tamer.md) | T2 / T-05 · Review returned against 51bd681. Check that draft-only §5 is free in the provisional documents before T1. | Saeed gets a screen-by-screen issue list and proposed fixes. | After both planning commits, prepare T1 and package T2. |
 
 ## Start a session
 
-On main use [Tamer](Tamer.txt) or [Lozan](Lozan.txt). Saeed has selected the exact original screens. Tamer reviews interaction and Lozan verifies sources. Both can start immediately.
+On main use [Tamer](Tamer.txt) or [Lozan](Lozan.txt). Saeed has selected the exact original screens. Tamer’s T2 report has been reviewed. Lozan verifies sources. Use the [updated design handoff](docs/company/03-design/handoff.md) for outstanding checks.
 
 Paste one line into the agent working in **your own checkout**. Use the linked full prompts for the initial read-only reviews.
 
@@ -26,8 +26,8 @@ If a teammate lacks these files, check the branch and follow [setup](START-HERE.
 
 ## Order of work
 
-1. **Review now.** Stage 1 was approved on 18 December. Stage 2 proceeded under an explicit unreviewed override. The design is a static draft. The team has not confirmed hours, a 30 December freeze or transfers of T-42 and T-43. Those tasks stay with Saeed for now. Aim to submit 4 January, ahead of 5 January 2027.
-2. **Planning only.** After the design decision and L0 verification, Saeed prepares root `spec.md` for Lozan to read. S1 is one commit containing only that file. After S1 is present on main, Lozan prepares root `plan.md` for Tamer to read. L1 is a second commit containing only that file. Verify each with `git show --name-only <commit>`. No application code before both. Keep handoffs and logs out of both commits.
+1. **Review now.** Stage 1 was approved on 18 December. Stage 2 proceeded under an explicit unreviewed override. Saeed approved the revised design on 19 December. Implementation checks remain open. The team has not confirmed hours, a 30 December freeze or transfers of T-42 and T-43. Those tasks stay with Saeed for now. Aim to submit 4 January, ahead of 5 January 2027.
+2. **Planning only.** After L0 verification, Saeed prepares root `spec.md` for Lozan to read. S1 is one commit containing only that file. After S1 is present on main, Lozan prepares root `plan.md` for Tamer to read. L1 is a second commit containing only that file. Verify each with `git show --name-only <commit>`. No application code before both. Keep handoffs and logs out of both commits.
 3. **After L1.** Saeed prepares the scaffold and example API contract. Tamer can prepare corpus and approved design branches. Lozan prepares evaluation cases once the corpus exists. Merge scaffold first, then bring branches up to date and run CI. Deliver coordination documents separately when authorized.
 4. **Integrate.** Follow the task dependencies in the [engineering plan](docs/company/02-plan.md) and the revised UI split in the [team plan](docs/company/02-team-plan.md). Saeed supplies the API stub before Lozan’s first harness. Tamer integrates Saeed’s styles. The team checks the same seven live scenarios and reports keyless checks separately.
 5. **Release.** Lozan records actual results including failures. Saeed prepares the release UI bundle. Tamer verifies the clean clone. All rehearse the three demo segments. The team confirms one sender and checks repository access before submission.

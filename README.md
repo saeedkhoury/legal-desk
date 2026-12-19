@@ -1,6 +1,6 @@
 # Legal Desk
 
-A Hebrew RTL assistant for checking case documents and upcoming meetings. The project is in design review. The repository contains the team’s planning documents and visual references. No installation or API key is needed.
+A Hebrew RTL assistant for checking case documents and upcoming meetings. Saeed approved the [revised design](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. Lozan’s source verification is pending. The repository contains the team’s planning documents and visual references. No installation or API key is needed.
 
 **[Start here](START-HERE.md)** · [Tamer’s agent prompt](Tamer.txt) · [Lozan’s agent prompt](Lozan.txt) · [Seven scenarios](docs/handoffs/spec-draft.md)
 

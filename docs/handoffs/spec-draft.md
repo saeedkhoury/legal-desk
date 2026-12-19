@@ -1,7 +1,7 @@
 # Legal Desk · Product specification
 
 **T-01 working draft · 19 December 2026**
-Before the planning commit, confirm the design and have Lozan verify the public passages, access dates and reuse instructions. Remove this draft note after review.
+Saeed approved the revised design on 19 December. Before the planning commit, have Lozan verify the public passages, access dates and reuse instructions. Remove this draft note after review.
 
 ## User and outcome
 
@@ -21,6 +21,13 @@ A Hebrew-speaking lawyer preparing for a client meeting needs the applicable agr
 ## What the lawyer sees
 
 Follow the [three original screens](../company/03-design/handoff.md). Keep A-101 visible while asking a free-text question or using either shortcut. Keep the cited answer and separate meeting visible together. The citation opens the relevant passage. Comparison explains the three versions. Closing returns focus to the originating control. Keep the model evidence accessible separately. A tool outage preserves the document answer and offers retry. No meeting is a valid result. Neither state may display a stale time.
+
+## Review checks for the case screens
+
+- In A-101 show the signed 45-day term first. Cite the 30-day original and unsigned 60-day draft separately in the explanation. Keep the next appointment visible at 1280 × 720.
+- After A-101 → B-202 → A-101, a delayed response from the first request must never replace the current answer, evidence or meeting. Repeat with a delayed citation and a public-mode switch.
+- Count submitted passages in actual request order. Separate retrieved-only passages. A draft may be submitted for comparison while excluded as authority. No model call means zero submitted and no positive verification badge.
+- For a draft-only question with no signed counterpart, return NOT_FOUND, zero citations and an explanation in the Inspector. Retain keyboard access to empty results and restore focus on close.
 
 ## Acceptance scenarios
 
