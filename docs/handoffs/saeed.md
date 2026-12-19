@@ -2,11 +2,11 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · S6 / T-05 · T2 reviewed. Design approved. Waiting for L0.** You and Tamer co-own UI/UX. Lead the visual choices and eventual CSS implementation. Keep the backend and Evidence Inspector responsibilities.
+**Current task · S6 / T-05 · T2 reviewed. Design and refined visual reference approved. Waiting for L0.** You and Tamer co-own UI/UX. Lead the visual choices and eventual CSS implementation. Keep the backend and Evidence Inspector responsibilities.
 
 ## Do now
 
-1. Use [the six approved decisions](../company/03-design/saeed-visual-spec.md). Confirm the §5 check with Tamer before T1.
+1. Use [the six approved decisions](../company/03-design/saeed-visual-spec.md). Confirm the §5 check with Tamer before T1. Settle the accent, typeface and live-region points listed in the [design handoff](../company/03-design/handoff.md) with Tamer.
 2. Reconcile Lozan’s personally verified source table with the two public questions in [the working draft](spec-draft.md).
 3. Collect hours and freeze responses. Keep T-42 and T-43 until transfers are agreed. Confirm one submission sender.
 4. After L0 verification, prepare S1 / T-01. Cover the user, problem, scope, exclusions, flows, all seven inputs and observable results, including verified public questions. Have Lozan review the exact draft. Check the staged filenames before a separately authorized one-file commit. Give Lozan the verified commit ID for L1.
@@ -20,6 +20,13 @@
 - S5 / T-64 after T-61 · Check that the inspector shows exactly the model-bound passages. Demonstrate DS-3, then reset the fixture. Prepare the release bundle before Tamer’s T5.
 
 ## Work log · newest first
+
+**20 December 2026 · Saeed's agent · S6 / T-05 · Refined visual reference approved and published.**
+- **What changed and why.** Saeed approved the refined Liquid Glass Studio design. Added the exact standalone preview as [studio.html](../company/03-design/studio.html) (byte-identical copy, SHA-256 `f443bc44…a4f3`, embedded Heebo font and its SIL OFL 1.1 text preserved). Added a "Current visual reference" section to the [design handoff](../company/03-design/handoff.md) with local launch steps, what the prototype shows (home and case search, sidebar, question field, answer, comparison, inspector simulation, demo dialog), the reduced-motion, reduced-transparency and contrast fallbacks, what stays, and which styling is superseded. Added §12 to the [visual spec](../company/03-design/saeed-visual-spec.md) with measured values and how D-1 to D-6 stand against the prototype. Updated HANDOFF, START-HERE, README, the docs index, CHANGELOG and BUILD-STATE. The original three screens still define the RTL layouts and every functional and accessibility requirement. It is a simulated prototype, not the application.
+- **Verification.** Opened the repository copy from disk in Chrome. No console errors. Case search, single-match Enter and the free-text combined question worked. The 45-day answer, citation and meeting date and time are fully visible at 1440 × 871, 1280 × 720 and 1280 × 600 with no horizontal overflow (composer overhangs 3 px at 600). Real Enter and Escape presses: the citation opens the comparison with one highlight, Escape twice returns to the answer with focus on the citation. Contrast on the fallback panel was calculated from the CSS. Four hash-bound files unchanged. No root `spec.md` or `plan.md`. **Untested:** the fallbacks in a browser, Firefox and Safari, narrow widths, blur performance, a real projector, a screen reader.
+- **Delivery.** Published directly to `main` at Saeed's explicit instruction, with named paths only. The commit ID is in the chat report. Retired editorial files stay local and untracked. Tamer's and Lozan's logs untouched.
+- **Blocker.** None for this change. L0 is still pending. Three points are open for Saeed and Tamer: the case-screen accent (`#004FBE` in the prototype against D-3 `#0B54F0`), whether Heebo leads the font stack (D-2), and a live-region pattern for the loading-to-answer swap.
+- **Next.** Lozan: finish L0 and define AT-6 and AT-7. Tamer: open the preview, review it against the handoff states and decide the live-region pattern. Saeed: settle the accent and typeface with Tamer, reconcile Lozan's report, then S1 as a single-file `spec.md` commit.
 
 **19 December 2026 · S6 / T-05 · Design approved.** Saeed approved the revised design after T2 and requested publication on main. The visual specification, design handoff and draft scenarios include the three-source answer, Inspector states, focus and case-switch requirements. Checked the three original image fingerprints, planning hashes and documentation links. Browser checks await implementation. Next, Lozan supplies verified L0 passages, access dates and reuse notes. Saeed reconciles AT-6 and AT-7 before the separate S1 commit.
 

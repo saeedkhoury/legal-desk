@@ -15,7 +15,7 @@ git log -1 --oneline
 
 If already on a clean main branch, run `git pull --ff-only origin main`. If the checkout is dirty or diverged, preserve it and clone into a new folder. No keys or installs are required.
 
-Open the [three reference images](README.md) on GitHub or open [the gallery](docs/company/03-design/original/index.html) locally in a browser. Review the [workflow](HANDOFF.md) and [draft specification](docs/handoffs/spec-draft.md). The teacher’s PDF stays private. Use your course copy.
+Open the [three reference images](README.md) on GitHub or open [the gallery](docs/company/03-design/original/index.html) locally in a browser. For the current visual styling, open the [interactive preview](docs/company/03-design/studio.html) in Chrome (double-click the file in your checkout, no install or key). It is a simulated prototype with sample data and calls no model or server. Review the [workflow](HANDOFF.md) and [draft specification](docs/handoffs/spec-draft.md). The teacher’s PDF stays private. Use your course copy.
 
 ## Tamer · T2
 
@@ -43,6 +43,7 @@ Follow [your source checklist](docs/handoffs/lozan.md). Personally check both ca
 - [ ] Confirm team hours and who will handle submission. Leave T-42 and T-43 with Saeed until agreed.
 - [x] Reviewed Tamer’s T2 against 51bd681. See the [revised design handoff](docs/company/03-design/handoff.md).
 - [x] Saeed approved the [six revised design choices](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. The initial application layout checks follow implementation.
+- [x] Saeed approved the refined [Liquid Glass Studio preview](docs/company/03-design/studio.html) on 20 December 2026 as the visual reference. Simulated prototype only. The open points (accent colour, typeface, live regions) are in the [design handoff](docs/company/03-design/handoff.md).
 - [ ] Reconcile Lozan’s evidence with AT-6 and AT-7. Resolve any differences against the course brief.
 - [ ] Finalize the draft as root spec.md after those checks. Get Lozan’s review. Keep only spec.md in the first planning commit.
 - [ ] Once on main, give Lozan the commit ID. Lozan writes plan.md, Tamer reviews it and the second planning commit contains only plan.md.

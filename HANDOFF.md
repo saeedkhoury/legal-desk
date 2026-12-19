@@ -1,8 +1,8 @@
 # Legal Desk · Start here
 
-[Start review 04](START-HERE.md) · [Original blue RTL gallery](docs/company/03-design/original/index.html). Use the three original screens and the current design handoff. The editorial HTML and v2 review are retired.
+[Start review 04](START-HERE.md) · [Original blue RTL gallery](docs/company/03-design/original/index.html) · [Interactive preview](docs/company/03-design/studio.html). Use the three original screens for layout and the current design handoff. The preview is the current visual reference and a simulated prototype only. The editorial HTML and v2 review are retired.
 
-**19 December 2026 · Stage 3 design approved · No application implementation yet**
+**20 December 2026 · Stage 3 design approved, refined visual reference added · No application implementation yet**
 
 Lozan’s L0 report is the remaining prerequisite for S1. Each agent should read its own linked page, then the latest dependency notes. The table is the starting assignment. Use newer verified entries and actual Git history to resume work.
 
@@ -14,7 +14,7 @@ Lozan’s L0 report is the remaining prerequisite for S1. Each agent should read
 
 ## Start a session
 
-On main use [Tamer](Tamer.txt) or [Lozan](Lozan.txt). Saeed has selected the exact original screens. Tamer’s T2 report has been reviewed. Lozan verifies sources. Use the [updated design handoff](docs/company/03-design/handoff.md) for outstanding checks.
+On main use [Tamer](Tamer.txt) or [Lozan](Lozan.txt). Saeed has selected the exact original screens and, on 20 December, approved the refined [Liquid Glass Studio preview](docs/company/03-design/studio.html) as the visual reference (open the file in Chrome, no install). Tamer’s T2 report has been reviewed. Lozan verifies sources. Use the [updated design handoff](docs/company/03-design/handoff.md) for outstanding checks.
 
 Paste one line into the agent working in **your own checkout**. Use the linked full prompts for the initial read-only reviews.
 

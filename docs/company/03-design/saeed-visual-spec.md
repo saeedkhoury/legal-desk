@@ -1,6 +1,6 @@
 # Legal Desk · Saeed's visual spec (S6 / T-05)
 
-**Status:** T2 review received against 51bd681 · revised design approved by Saeed · 19 December 2026 · docs-only, nothing implemented.
+**Status:** T2 review received against 51bd681 · revised design approved by Saeed · 19 December 2026 · docs-only, nothing implemented. **20 December 2026:** Saeed approved the refined [Liquid Glass Studio preview](studio.html) as the current visual reference for surface styling. Layout, hierarchy and function still come from the three original screens. See §12.
 **Basis:** the three original screens in [original/](original/) and the current [design handoff](handoff.md). The retired editorial mockups, CSS and fonts are not used anywhere in this document.
 **Owner:** Saeed leads visual direction, Hebrew typography, layout, tokens and CSS. Tamer leads React behaviour, keyboard, accessibility and integration. Tamer recommends retaining the original screens and all four interaction choices.
 
@@ -250,3 +250,28 @@ S6 · 19 December 2026 · Saeed approved D-1 through D-6. Verify the implementat
 - Real-device checks at 1280 × 720 (browser toolbar height, projector) are still to do. A real 720 px screen leaves about 600 px of viewport.
 - Lighthouse, screen-reader and keyboard walks wait for a built page.
 - Tamer’s T2 report was reviewed against 51bd681. Lozan’s L0 source verification remains open.
+
+## 12. Relation to the Liquid Glass Studio prototype (20 December 2026)
+
+[studio.html](studio.html) is a **simulated design prototype**: hard-coded content, no model, retrieval, MCP tool or server. Saeed approved it as the current reference for surface styling. Everything in §1 to §11 about layout, proportions, type scale, spacing, RTL and numeric alignment, copy, interactions and the Inspector stays in force. What changes is the finish of the panels and the accent on case screens. Values below are **Measured** in Chrome on the copy in this repository, or read from its CSS and marked *source*.
+
+| Item | Prototype | Compared with the spec |
+| --- | --- | --- |
+| Sidebar | Fixed right, 9 px from the top, right and bottom, radius 34 px (*source*). Measured width 302 px at 1440 and 266 px at 1280 (`--side` is clamp 260–340 px, 22.22 vw) | The 320 px layout allocation at 1440 includes 18 px of space around the panel |
+| Panel finish | The sidebar, capsule field and dialog use 22 px CSS blur with 148% saturation. Chromium applies an SVG edge lens with 20 px sidebar blur and 11 px field blur at 130% saturation. The source pane uses a pale fill without blur and a white document page (*source*) | Replaces the flat opaque fills of §4 for those four panels |
+| Fallback panel | `#F6F9FF`, 1 px `#40526A` border, no blur (*source*). Contrast: `#131C2B` 16.21:1, `#394C65` 8.31:1, `#004FBE` 6.96:1, border 7.56:1 (*Derived*) | Meets AA for text. Border meets the 3:1 non-text bar |
+| Type unit | `--unit: clamp(20px, 1.68vw, 25px)`. At 1440: answer 31.97 px, date and time 43.2 px, question heading 40.03 px. At 1280: answer 28.4 px, date and time 38.4 px | D-1 holds at 1440. At 1280 the sizes scale down about 11 % |
+| Home title | 51 px at 1440 (computed) | D-1 estimated about 56 px. Differs |
+
+How each approved decision stands against the prototype:
+
+| # | Decision | In the prototype |
+| --- | --- | --- |
+| D-1 | Type scale | Holds at 1440 apart from the home title (see above) |
+| D-2 | Self-hosted licensed Hebrew sans | Heebo (OFL) is embedded, but the case-screen stack is `-apple-system, BlinkMacSystemFont, Heebo, Arial`, so Heebo applies only where the system font has no glyph. Open, see the handoff |
+| D-3 | Accent `#0B54F0` | **Differs.** Root `#0B54F0` (home). Case screens override to `#004FBE`. Open, see the handoff |
+| D-4 | Forward chevrons point left in RTL | Holds in the source: case cards and השוואת גרסאות use a left chevron, the return button a right one. Case prompt rows point left. Only the home shortcuts omit arrows |
+| D-5 | Active navigation: blue label with a selection indicator | Label is `#003F9F`, weight 640. The indicator is driven by a CSS variable. Not checked visually |
+| D-6 | בדיקת מקורות at the end of the label row | Holds. It is the last element in the row |
+
+Fit on the answer screen (Measured, 1440 × 871, 1280 × 720 and 1280 × 600 viewports): the 45-day answer, the citation and the meeting date and time are fully visible in all three, and nothing overflows horizontally. At 1280 × 600 the composer overhangs the viewport by 3 px. The Inspector in the prototype lists three passages and says it is a simulation. It has no scores, payload match or per-passage metadata, so §7 still defines the real Inspector.

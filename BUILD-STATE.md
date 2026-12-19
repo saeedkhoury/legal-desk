@@ -4,7 +4,7 @@
 - Track: Product (stages 0 and 8 skipped; 7 compressed to a submission checklist; 9 dropped)
 - Stage 3 Design approved by Saeed on 2026-12-19. Stage 2 advanced under an unreviewed override on 2026-12-18.
 - Next step · [Team handoff](START-HERE.md). Tamer’s T2 review against 51bd681 is incorporated. Await Lozan’s verified L0 sources and AT-6/7 before S1. Commit spec.md and plan.md separately before implementation. Confirm hours, proposed 30 December freeze and transfers separately.
-- Last updated: 2026-12-19
+- Last updated: 2026-12-20
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet (opus for stage 2)
 - Spec mode: spec-kit (set up in stage 4)
@@ -28,6 +28,7 @@
 
 ## Decisions
 
+- 2026-12-20 · Saeed approved the refined [Liquid Glass Studio preview](docs/company/03-design/studio.html) as the current visual reference. Simulated design prototype only. The three original screens still define the RTL layouts and the functional and accessibility requirements. The prototype supersedes only the surface styling. Open: case-screen accent `#004FBE` against D-3 `#0B54F0`, whether Heebo leads the font stack (D-2), and a live-region pattern. L0 stays pending.
 - 2026-12-19 · Saeed requested hands-on UI/UX and styling alongside Tamer. The updated [team plan](docs/company/02-team-plan.md) splits T-05 and T-60 within their original estimates. It supersedes the earlier single-owner design assignment. The T-42 and T-43 transfers, teammate hours and freeze remain provisional. Saeed approved the revised design on 2026-12-19 (see Stage 3 design decisions below).
 - 2026-12-16: Team is 3 (Saeed Khoury, Lozan Amer, Tamer Ibrahem), which satisfies the brief's 3 to 4 rule.
 - 2026-12-16: Python (FastAPI) + React/Vite; Claude API for answers, local multilingual embeddings; Hebrew docs and UI (RTL).
@@ -77,6 +78,7 @@ Gate history:
 - 2026-12-19: Saeed selected the original three screens (S6 / T-05). The visual spec was written and pushed in `51bd681`.
 - 2026-12-19: Tamer's T2 review was received against `51bd681` and reconciled by Codex into the design handoff and logs. Tamer's own sign-off is not recorded here.
 - 2026-12-19: Saeed approved the revised design including D-1 to D-6 (Approvals log).
+- 2026-12-20: Saeed approved the refined Liquid Glass Studio preview as the visual reference for surface styling (Approvals log). Layouts and requirements unchanged.
 
 Stage 3 checklist:
 - [x] Original three screens are the only design basis; editorial HTML and v2 review are retired and are not published.
@@ -88,7 +90,10 @@ Stage 3 checklist:
 - [ ] 1280 × 720 and 1440 × 900: answer, citation and meeting visible without scrolling, checked on a real screen and projector.
 - [ ] Contrast, focus and keyboard checks on the built UI (placeholder grey fails AA in the reference; spec proposes `#6B7280`).
 - [ ] States with no reference (hover, focus, loading, retry, missing evidence, no meeting, MCP unavailable, B-202, public results, Evidence-Only) and the Evidence Inspector reviewed by Tamer.
-- [ ] Hebrew typeface chosen, licence checked and self-hosted (D-2).
+- [ ] Hebrew typeface chosen, licence checked and self-hosted (D-2). The prototype embeds Heebo (OFL) but lists the system font first on case screens.
+- [ ] Case-screen accent settled: `#004FBE` in the prototype against D-3 `#0B54F0`.
+- [ ] Live-region pattern for the loading-to-answer swap decided (Tamer).
+- [ ] Prototype fallbacks (reduced motion, reduced transparency, higher contrast, forced colors) tested in a browser. Only read from the CSS so far.
 - [ ] Lozan's L0 verified before S1.
 
 Next: Lozan finishes L0 and defines AT-6 and AT-7. Then Saeed writes root `spec.md` (S1, single-file commit), then Lozan writes root `plan.md` (L1, single-file commit). No implementation before both.
@@ -128,6 +133,7 @@ Next: Lozan finishes L0 and defines AT-6 and AT-7. Then Saeed writes root `spec.
 | 2026-12-18 | Stage 2 gate approved with an UNREVIEWED override: proceed without an approved readiness review; start Stage 3 | Bound to SHA-256: `01-prd.md` `24aee95dbd95b3c1b5fe8ec3b77553d9c2b5cb70487617382f3dffa40f966153`; `01-roadmap.md` `45951767be660614afc42b4893f4f5bb6556f69dacca870ec336a924641ca540`; `02-architecture.md` `e2635e7d886fa70972d284a8dd6a5b0c4cc88e8ce48af72b6bf139602bec8b41`; `02-plan.md` `e83cfd30d744f21742509fa3dd6b1c40bfa362f5c061f9f65283385778542715`. Does not cover the team's hours, freeze or the T-42/T-43 move (still open) | "Record the unreviewed override and start Stage 3" |
 | 2026-12-19 | Stage 3 design approved by Saeed following T2 | [Design handoff](docs/company/03-design/handoff.md) and [D-1 through D-6](docs/company/03-design/saeed-visual-spec.md). L0 remains open. | “I approve the revised design.” |
 | 2026-12-19 | Publish this one docs update directly to `main` (level C, planning-docs exception): the ten reviewed paths only, no force push | The ten paths (BUILD-STATE.md, CHANGELOG.md, HANDOFF.md, README.md, START-HERE.md, docs/README.md, docs/company/03-design/handoff.md, docs/company/03-design/saeed-visual-spec.md, docs/handoffs/saeed.md, docs/handoffs/spec-draft.md) were first published in `5787026`. A follow-up commit adds the Stage 3 decisions section and this row to BUILD-STATE.md only. | “record the approval and push everything needed to main so my teammates can pull the latest changes while we wait for Lozan's report.” |
+| 2026-12-20 | Stage 3 refined visual reference approved (Liquid Glass Studio preview, a simulated design prototype). Publish it directly to `main` (level C, planning-docs exception): named paths only, no force push | docs/company/03-design/studio.html, the design handoff, visual spec §12, HANDOFF.md, START-HERE.md, README.md, docs/README.md, docs/handoffs/saeed.md, CHANGELOG.md, BUILD-STATE.md. The commit ID is reported in chat. | “I approve the refined Liquid Glass Studio design.” and “push everything needed directly to origin/main now so Tamer and Lozan can pull.” |
 | 2026-12-16 to 18 | Public repo created, pushed, made public (level C, done on the user's explicit request) | github.com/saeedkhoury/legal-desk, commit 6b5cef0 | "push it and make it public" |
 
 ## Model log

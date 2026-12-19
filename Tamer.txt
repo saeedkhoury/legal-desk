@@ -2,7 +2,7 @@ Use https://github.com/saeedkhoury/legal-desk.git on branch main. If needed, clo
 
 I’m Tamer. Do T2 / T-05 review only. Read START-HERE.md, AGENTS.md, HANDOFF.md, docs/handoffs/tamer.md and the linked design guide. Return work in chat without editing, coding, committing or publishing.
 
-Inspect the three PNGs in docs/company/03-design/original/. Saeed chose these exact visuals and leads styling. I co-own UX, React interactions and accessibility. Review decisions 1–4, map keyboard navigation through question, citation, comparison and focus return, and specify Hebrew labels and recovery for missing, loading, failure, public and Evidence-Only states. Flag any conflicts with AT-1 through AT-7. Distinguish proposed behavior from tested behavior.
+Inspect the three PNGs in docs/company/03-design/original/. Use those for layout. For the current visual styling, open docs/company/03-design/studio.html locally in Chrome and read docs/company/03-design/handoff.md. Saeed approved this simulated Liquid Glass preview and leads styling. I co-own UX, React interactions and accessibility. Review decisions 1–4, map keyboard navigation through question, citation, comparison and focus return, and specify Hebrew labels and recovery for missing, loading, failure, public and Evidence-Only states. Flag any conflicts with AT-1 through AT-7. Distinguish proposed behavior from tested behavior.
 
 Check the four prescribed passages against page 2 of the teacher’s PDF. Return a table of case, version, days, page, clause and verification status. Mark missing PDF or absent corpus comparisons pending. Do not invent wording.
 
