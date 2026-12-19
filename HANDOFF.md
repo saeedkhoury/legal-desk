@@ -8,7 +8,7 @@ Lozan’s L0 report is the remaining prerequisite for S1. Each agent should read
 
 | Agent | Do now | Deliver to | What unlocks next |
 | --- | --- | --- | --- |
-| [Saeed Khoury](docs/handoffs/saeed.md) | S6 / T-05 · Revised design approved. Collect verified L0. | [Approved decisions](docs/company/03-design/saeed-visual-spec.md) for Tamer and Lozan. | Check AT-6 and AT-7 against Lozan’s report before S1. |
+| [Saeed Khoury](docs/handoffs/saeed.md) | S6 / T-05 · Revised design approved. Collect verified L0. | [Approved decisions](docs/company/03-design/saeed-visual-spec.md) for Tamer and Lozan. Working notes: [prep packet](docs/handoffs/saeed-prep.md). | Check AT-6 and AT-7 against Lozan’s report before S1. |
 | [Lozan Amer](docs/handoffs/lozan.md) | L0 / T-30a · Check two Hebrew public sources and define AT-6 and AT-7. | Saeed gets links, passage locations, reuse notes and expected outcomes. | After S1 lands, write L1. |
 | [Tamer Ibrahem](docs/handoffs/tamer.md) | T2 / T-05 · Review returned against 51bd681. Check that draft-only §5 is free in the provisional documents before T1. | Saeed gets a screen-by-screen issue list and proposed fixes. | After both planning commits, prepare T1 and package T2. |
 

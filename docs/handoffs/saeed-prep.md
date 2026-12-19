@@ -1,0 +1,205 @@
+# Saeed · Independent prep packet (S6 / T-05 and planning)
+
+[My log](saeed.md) · [Design handoff](../company/03-design/handoff.md) · [Visual spec](../company/03-design/saeed-visual-spec.md) · [Working draft](spec-draft.md) · [Traceability](../company/01-traceability.md) · [Architecture](../company/02-architecture.md)
+
+**20 December 2026 · Local working notes for Saeed.** Tamer and Lozan have yet to review these proposals. T-42 and T-43 stay with Saeed. Section 2 lists edits to consider for S1. Section 5 adds a separate browser check and workload calculation.
+
+---
+
+## 1. Studio CSS tokens for Tamer (commit 32ccb9c, file unchanged)
+
+**Measurement scope.** Claude inspected the answer screen in Chrome at 1440 × 871 with device pixel ratio 2. Other screen values below come from Studio CSS or earlier design notes and need confirmation at implementation.
+
+### 1.1 Tokens as shipped
+
+| Token | Home (landing) | Case screens | Note |
+| --- | --- | --- | --- |
+| `--blue` (accent, links, focus) | `#0b54f0` | `#004fbe` | The case override is `body:not(.landing)`. D-3 chose `#0B54F0`. |
+| `--ink` | `#181c21` | `#131c2b` | |
+| `--muted` | `#596371` | `#394c65` | |
+| `--line` | `#dfe1e6` | `#27436330` | |
+| `--edge`, `--pane` | `#788391`, `#f6f7f9` | same | |
+| `--side` | `clamp(260px,22.22vw,340px)` | same | 320 px at 1440, giving a 302 px sidebar after insets |
+| `--pad`, `--unit` | `clamp(30px,3.35vw,55px)`, `clamp(20px,1.68vw,25px)` | same | |
+
+Reference radii: sidebar 34, form 100, send button 63 (circle), source pane 26, dialog 30, tile 18, landing glass 42, case card 20, highlight mark 5. Highlight `#fef8b9`.
+
+### 1.2 Sizes at 1440 for comparison
+
+| Element | Size | Note |
+| --- | --- | --- |
+| Case question title | 56.16 px | Matches D-1 (about 56). |
+| Landing title | 51 px | The visual spec §12 row "Home title 51 px differs" refers to this one, not the case title. |
+| Answer question h1 | 40.03 px | |
+| Lead (the governing answer) | 31.97 px, weight 750 | |
+| Reason / citation link | 26.64 / 26.61 px | |
+| Meeting h2 / time | 29.76 / 43.2 px | |
+| Composer input | 25.64 px | |
+| Nav item / brand | 21.83 px weight 640 / 26.35 px weight 650 | |
+| Label | 22.5 px | |
+
+### 1.3 Colours (measured, computed contrast)
+
+| Pair | Ratio | Source |
+| --- | --- | --- |
+| `#131c2b` on white | 17.09 | computed |
+| `#394c65` on white | 8.77 | computed |
+| `#004fbe` on white | 7.34 | computed |
+| `#0b54f0` on white | 5.93 | computed |
+| `#596371` on white | 6.09 | computed |
+| Fallback panel `#F6F9FF`: ink / muted / `#004fbe` / border `#40526A` | 16.21 / 8.31 / 6.96 / 7.56 | computed |
+| Lead text over the rendered glass background | **16.17 worst case** | measured: text hidden, background pixels sampled in the lead's box, then compared with `rgb(19,28,43)` |
+| Current nav label `#003f9f` over its rendered background | **8.06 worst case** | measured the same way |
+
+Not measured: the sidebar body text (the sampled box included the green status dot, so that result is discarded), the nav pill against the sidebar, focus-ring contrast over glass, and any screen other than the answer screen.
+
+### 1.4 Focus (final cascade, measured)
+
+- `button:focus-visible, select:focus-visible`: 3 px solid `var(--blue)`, offset 3 px. Home is `#0B54F0`, case screens `#004FBE`.
+- `form:focus-within`: shadow `0 0 0 1.7px #2471dc, 0 0 0 5px #428eff14`. `#portal form:focus-within, .find:focus-within`: 2 px `#1454cd`, offset 2 px.
+- **Gap:** `h1:focus, .paper:focus {outline:none}`. Anything that moves focus programmatically to the answer heading or the document page shows no indicator. Either keep focus where the user pressed or add a visible indicator (see 1.7).
+
+### 1.5 Case accent versus home accent (joint decision, pending)
+
+The case screens run darker and bluer than D-3, and the design handoff already lists this as unsettled.
+- Keep Studio’s home accent `#0B54F0` and case accent `#004FBE` pending joint review. The case accent measures 7.34:1 on white and 6.96:1 on the fallback panel. Preserve the separate form focus rings in §1.4.
+- Check both palettes on the rendered glass before sharing a component across screens.
+
+### 1.6 Hebrew font (joint decision, pending)
+
+**Measured.** The case body stack computes to `-apple-system, "system-ui", Heebo, Arial, sans-serif`. The landing screen uses `Heebo, Arial, sans-serif`. The sidebar brand uses `-apple-system, system-ui, Arial`. The select uses `Arial, Heebo, sans-serif`. The document page uses `Georgia, "Times New Roman", serif` at 28.55 px. Heebo is embedded in the file with its licence.
+
+**Pending.** Check the actual rendered Hebrew font in browser developer tools on both macOS and Windows.
+
+**Proposal for Tamer.** Compare Heebo first against the approved system-first case screen at 1280 × 720 before deciding. Self-host Heebo with its licence, keep `system-ui, Arial, sans-serif` as fallbacks and check that the document serif remains legible.
+
+### 1.7 Live region for the loading-to-answer swap (proposed for Tamer)
+
+The preview has two `role="status"` elements and no `aria-live` for the answer swap.
+- Keep one visually hidden `<div role="status" aria-live="polite" aria-atomic="true">` in the DOM from page load, and change only its text. A region created at the moment of change is often not announced.
+- Messages, in order: searching ("מחפש בתיק A-101…"), ready (the 45-day answer, the cited source and the meeting date and time, in one sentence), and the missing-versus-failed distinction ("לא נמצא מקור" versus "השירות אינו זמין"). Use `role="alert"` only for a service failure.
+- Do not move focus on completion. If Tamer wants focus on the answer, give the target a visible indicator first (1.4).
+- Announce the active mode (Evidence-Only or live) when it changes, not on every answer.
+
+### 1.8 D-5 selection bar (finding)
+
+Studio uses a sliding gradient pill and a blue active label at weight 640. Inactive labels use weight 480. The earlier D-5 selection bar is absent. Test the active state with reduced transparency and forced colours. Discuss an underline or bar with Tamer if the selection is hard to distinguish.
+
+### 1.9 Checks still to run (not run in this session)
+
+| Check | How | Expected from the CSS | Result |
+| --- | --- | --- | --- |
+| Reduced motion | DevTools, Rendering, emulate `prefers-reduced-motion: reduce` | No animation, transition or pointer light | ☐ |
+| Reduced transparency | Same panel, `prefers-reduced-transparency: reduce` | Solid `#F6F9FF`, 1 px `#40526A` border, no blur, aurora hidden | ☐ |
+| More contrast | Same panel, `prefers-contrast: more` | Same solid fallback | ☐ |
+| Forced colours | Same panel, `forced-colors: active` | **No rule exists.** Check native borders, selection cues and focus before proposing overrides. | ☐ |
+| Keyboard walk | Tab from the page start through every screen | Visible ring on every stop; Enter opens a citation; Escape closes and returns focus | ☐ only the answer screen was walked |
+| Screen reader | VoiceOver, Safari or Chrome | Region announces searching, ready, failed | ☐ |
+| Browsers and widths | Firefox, Safari, 1024 and 1920 wide | Layout holds | ☐ |
+| Projector | The real device | Citation and meeting visible at about 600 px of height | ☐ |
+
+Earlier measurement: answer, citation and meeting were fully visible at 1440×871, 1280×720 and 1280×600 (the composer overhangs by 3 px at 600).
+
+---
+
+## 2. Audit of the working draft (AT-1 to AT-5)
+
+**Sources checked.** The teacher's brief (read from page images, pages 1 to 4, this session), [01-traceability.md](../company/01-traceability.md), [01-prd.md](../company/01-prd.md), [02-architecture.md](../company/02-architecture.md). Line numbers refer to [spec-draft.md](spec-draft.md). The draft stays untouched; apply these yourself.
+
+### 2.1 What agrees
+
+AT-1 to AT-5 align with the first five scenarios in the brief and the traceability rows on questions, values and passage locations (addendum p. 1 §2, contract p. 2 §4, draft p. 2 §4, B-202 p. 1 §4). The `+03:00` offset is right for 12.05.2030 and 14.05.2030 (checked with Python zoneinfo, and it matches the architecture). AT-4 and AT-7 carry NOT_FOUND and NOT_ENOUGH_INFO with no citation, as architecture requires.
+
+### 2.2 Ready-to-apply corrections
+
+| # | Line | Correction | Why / reference |
+| --- | --- | --- | --- |
+| C1 | 4 | Replace the draft note with: Saeed approved the revised design on 19 December and the Studio visual reference on 20 December. Add the instruction to remove the note after review. | The note is stale; the approval trail is in BUILD-STATE.md and the design handoff. |
+| C2 | 23 | Add a link to [studio.html](../company/03-design/studio.html) and one clause: original screens for layout, Studio for styling. | Handoff "current visual reference" section. |
+| C3 | 6, 10 | Add explicit headings **Problem**, **In scope**, **Out of scope**, **Usage scenarios**. Move the exclusions in line 19 under Out of scope. | Traceability M-18 lists those four sections; today they are implied. |
+| C4 | after 15 | Add a mock-data table with the four prescribed passages verbatim and the two meeting fixtures. Verify each against the PDF by eye. | Brief page 2; I read the pages as images, so character-level accuracy is unchecked. |
+| C5 | 40 (AT-1) | Add: the addendum amends clause 4; the unsigned draft appears only as an exclusion, never as a source of the answer. | Brief page 2 conflict rule; architecture relations. |
+| C6 | 41 (AT-2) | Compare the index fingerprint and `index_builds` in `GET /api/health` before and after the JSON change. Both must remain unchanged. Verify zero ingestion calls separately in the test harness and show a fresh MCP call. | Architecture, index and health endpoint. Traceability M-12. |
+| C7 | 42 (AT-3) | Keep the B-202 90-day answer and source. Show `NO_MEETING` without any stale or fabricated appointment. | Brief, pp. 2–3. |
+| C8 | 44 (AT-5) | Add: the number 90 is never presented as this case's fact, and the model-bound set contains zero B-202 chunks. | Brief page 3 case-separation test. |
+| C9 | 18, 23 | State that the premium interface is a product differentiator, not a brief requirement. | The brief says advanced UI design is not required; the draft should not read as if it were mandatory. |
+| C10 | Visual spec §12 | Recheck the landing and case title sizes separately and compare the active navigation indicator with D-5. Keep these as follow-up design questions outside S1. | Sections 1.2 and 1.8. |
+
+### 2.3 Unverified assumptions to keep flagged
+
+- **Source dates (line 50).** "Accessed 19 December 2026" is a claim, not a record. Lozan writes the real access date when he opens each page.
+- **Source passages (lines 52 and 53).** The Kol Zchut bullet under תהליך מימוש הזכות and the BTL dismissal bullet are Saeed's locations. Whether the pages exist as named, whether the bullets say what AT-6 needs, and the reuse terms are all unverified until L0.
+- **AT-6 outcome (line 45).** "Answer affirmatively" assumes the passage supports an affirmative answer. Re-state it from the verified passage.
+- **AT-7 outcome (line 46).** "Neither selected passage specifies a parking reimbursement" must be checked against the whole retrieved passages, not only the chosen bullets.
+- **Hours, freeze, ownership, sender.** The team has not confirmed about 14 hours per person per week, a Wednesday 30 December freeze, T-42 and T-43 transfers or the single sender. The plan keeps them with Saeed.
+- **Brief details.** The submission email's address is printed on page 4 of the brief and must not be copied into any repo file.
+
+---
+
+## 3. Fill-in sheets and prompts
+
+### 3.1 L0 source verification (for Lozan to fill; nothing pre-filled)
+
+For each source, open the page in a browser and fill the row. Do not copy a result from this packet.
+
+| Field | Source 1 (Kol Zchut) | Source 2 (BTL) |
+| --- | --- | --- |
+| Publisher and page title as shown | | |
+| URL as opened (copy from the address bar) | | |
+| Access date (real day) | | |
+| Passage location (heading, bullet number) | | |
+| Passage identifier and retrieval steps. Include only material cleared for reuse. | | |
+| Reuse terms (page licence or notice) | | |
+| Does it exist at the draft's location? (yes / moved / no) | | |
+
+| Test | Question | Expected outcome, written from the verified passages | Passage that supports it | Verified by / date |
+| --- | --- | --- | --- | --- |
+| AT-6 | האם יש למסור הודעת התפטרות בכתב ומראש? | | | |
+| AT-7 | מהו סכום ההחזר החודשי עבור חניה במקום העבודה? | | Check both collected excerpts for support. If neither supports it, expect `NOT_ENOUGH_INFO` and zero citations. | |
+
+Sign-off stays Lozan's. Saeed reconciles it with the draft only after the sheet is returned.
+
+### 3.2 Tamer §5 review checklist
+
+Tamer checks his provisional corpus, which is outside this checkout. Each box is his to tick with evidence.
+
+- ☐ §5 is unused in the A-101 base contract and in the A-101 draft.
+- ☐ The draft-only §5 expands to itself alone and returns NOT_FOUND with zero citations.
+- ☐ The p. 2 §4 notice clause in the draft is unrenumbered and verbatim.
+- ☐ Clause numbering, page markers and document ids match the four prescribed passages.
+- ☐ No payment term, extra notice period, meeting date or conflicting amendment exists in any document of either case.
+- ☐ Check the six to eight distractor clauses for unintended answers or unrelated clauses sharing a lineage key.
+- ☐ The explanation for an unsigned exclusion reads clearly in the Evidence Inspector.
+- ☐ Evidence found: file names and line numbers recorded in his own log.
+
+### 3.3 Coordination prompts (drafts, not sent)
+
+Saeed sends these himself. Each asks for a written answer and records nothing as agreed until it comes back.
+
+- **Hours and freeze.** “How many hours can you commit between today and 29 December? Which days are you away, what have you finished, and how much work remains? Can we freeze on 30 December?”
+- **Ownership.** "Do you agree to take T-42 (Lozan) and T-43 (Tamer)? Until you confirm, both stay with Saeed."
+- **Sender.** "Who sends the single submission email on Monday 4 January? That person also checks that the repository link opens without an access request."
+- **Design points (Tamer).** “Please review the home and case accents, compare Heebo first with the current font stack, and recommend the announcement pattern in §1.7. Please include your §5 check.”
+
+---
+
+## 4. Blockers and next actions
+
+| Owner | Blocker | Next |
+| --- | --- | --- |
+| Lozan | L0 is pending. | Fill 3.1 and return the verified links, passages, reuse notes and expected AT-6 and AT-7 outcomes to Saeed. |
+| Tamer | Follow-up and §5 check pending. | Work through 3.2 and the three design points; decide the live-region pattern. |
+| Saeed | Only verified L0 blocks S1. | Reconcile AT-6 and AT-7, review C1–C9, prepare root `spec.md` with root-relative links, and have Lozan read the exact draft before a separate one-file commit. Keep C10 with Tamer. |
+
+## 5. Saeed’s cross-check · 20 December 2026
+
+**Scheduling.** The [engineering plan, §1](../company/02-plan.md) uses the earlier split. Applying the [shared UI assignments](../company/02-team-plan.md) moves two hours for T-05 and one for T-60 to Saeed. These are original pre-freeze Core estimates, **before subtracting completed work**.
+
+| Scenario | Saeed | Lozan | Tamer | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Current assignments | 31 h | 22 h | 19 h | 72 h |
+| Only if Lozan takes T-42 and Tamer takes T-43 | 27.5 h | 24.5 h | 20 h | 72 h |
+
+At the proposed 24 h each over 18–29 December, even the transfer scenario puts Saeed 3.5 h over and Lozan 0.5 h over. Before choosing a freeze, each person should subtract finished tasks, re-estimate partial tasks and compare remaining work with actual available hours from today. No transfer or freeze change is confirmed.
+
+**Studio only, commit `32ccb9c`.** In the in-app browser at a measured 1280 × 720 CSS viewport, the A-101 combined question showed 45 days, the signed citation and the meeting. Their lower edges were approximately 251, 380 and 571 px. Document width was 1280 px. Enter on the citation opened the highlighted addendum. Escape returned focus to the signed version, then a second Escape returned it to the citation. On solid `#F6F9FF`, the case search ring `#2471DC` calculates to 4.45:1 and the landing form outline `#1454CD` to 6.26:1. These measurements do not establish contrast over every animated background or test a real model or MCP server.

@@ -4,6 +4,8 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 
 ## Team review · 20 December 2026
 
+- S6 / T-05 · Saeed's [prep packet](docs/handoffs/saeed-prep.md) collects Studio CSS tokens and checks for Tamer, a ten-point audit of the AT-1 to AT-5 draft (C1 to C10), blank L0 / AT-6 / AT-7 and clause §5 sheets, draft coordination prompts and a workload cross-check. Proposals only: nothing is approved by Tamer or Lozan, the reduced-motion, reduced-transparency, forced-colour and screen-reader checks have not run, and hours, the freeze and the T-42 / T-43 transfers are unconfirmed. L0 remains open. No application, `spec.md` or `plan.md`.
+
 - S6 / T-05 · Saeed approved the refined [Liquid Glass Studio preview](docs/company/03-design/studio.html) as the current visual reference. It is a simulated design prototype only, with a byte-identical embedded Heebo font and its OFL text. The [design handoff](docs/company/03-design/handoff.md) and [visual spec §12](docs/company/03-design/saeed-visual-spec.md) record launch steps, what it supersedes and three open points (accent, typeface, live regions). Evidence: opened from disk in Chrome with no console errors, answer, citation and meeting visible at 1440 × 871, 1280 × 720 and 1280 × 600, real Enter and Escape focus return. Fallbacks not browser-tested. L0 remains open. No application, `spec.md` or `plan.md`.
 
 ## Team review · 19 December 2026
