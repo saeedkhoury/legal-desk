@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Legal Desk · Original screens</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191919;color:#eee;font:15px system-ui}main{display:grid;grid-template-columns:16% 1fr;gap:3%;width:min(96vw,146vh,1550px);margin:4vh auto}nav{display:grid;align-content:start;gap:2vh}a{color:inherit;text-decoration:none;display:block;border-radius:16px;padding:4px}a:focus-visible,a:hover{outline:3px solid #2395ff}img{display:block;width:100%;border-radius:14px}figure{margin:0;display:none}figure img{border-radius:4vw}figure:target,#ask{display:block}section:has(:target) #ask{display:none}small{color:#bbb}footer{display:flex;justify-content:space-between;padding:14px 4px;gap:10px}nav img{margin-bottom:5px}main:has(#answer:target) a[href="#answer"],main:has(#compare:target) a[href="#compare"],main:not(:has(:target)) nav a:first-child{outline:3px solid #2395ff}
+@media(max-width:700px){main{display:block}nav{display:flex;margin-bottom:16px}nav img{display:none}a,footer{font-size:13px}}
+</style>
+<main><nav aria-label="Review screens">
+<a href="#"><img src="01-question.png" alt="">01 Question</a>
+<a href="#answer"><img src="02-answer.png" alt="">02 Answer</a>
+<a href="#compare"><img src="03-comparison.png" alt="">03 Compare</a></nav>
+<section><figure id="answer"><img src="02-answer.png" alt="45 days from the signed addendum and the next meeting below"></figure>
+<figure id="compare"><img src="03-comparison.png" alt="Signed amendment highlighted alongside the original and unsigned draft"></figure>
+<figure id="ask"><img src="01-question.png" alt="Hebrew case A-101 question field with two suggestions and sidebar on the right"></figure>
+<footer>Legal Desk · Design review <small>Static screens · Sample data</small></footer></section></main></html>

@@ -1,0 +1,9 @@
+Use https://github.com/saeedkhoury/legal-desk.git on branch codex/team-review. If needed, clone that branch into a fresh folder without disturbing existing work. On an existing clean review branch, fetch origin and fast-forward only. Verify branch and commit against origin/codex/team-review. Read from the remote branch directly if you have only GitHub access. Report the reviewed commit and any access limitations. No pushes or shared edits.
+
+I’m Lozan. Do L0 / T-30a research only. Read START-HERE.md, AGENTS.md, HANDOFF.md, docs/handoffs/lozan.md, docs/handoffs/spec-draft.md and docs/company/01-traceability.md. Return findings in chat without edits, ingestion, code, commits or publishing.
+
+Open both Hebrew candidate links in my handoff. For each give publisher, title, URL, actual access date, section, exact passage boundaries and reuse evidence. If reuse is unclear, give a link and local reconstruction instructions. Mark inaccessible or unconfirmed details pending. Separate agent checks from my personal verification.
+
+Validate AT-6 with an exact Hebrew question, supported expected answer and precise public citation. Check AT-7 against both selected excerpts. Expect NOT_ENOUGH_INFO and zero citations. Replace the question if either passage answers it. Keep case materials and MCP out of public mode.
+
+Return one report for Saeed with a source table, both test rows, any draft corrections, checks still needed from me, blockers, next action and a proposed changelog entry. Leave hours and T-42 to me. Wait for spec.md on main before L1.

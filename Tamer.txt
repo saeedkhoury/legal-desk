@@ -1,0 +1,9 @@
+Use https://github.com/saeedkhoury/legal-desk.git on branch codex/team-review. If needed, clone that branch into a fresh folder without disturbing existing work. On an existing clean review branch, fetch origin and fast-forward only. Verify branch and commit against origin/codex/team-review. Read from the remote branch directly if you have only GitHub access. Report the reviewed commit and any access limitations. No pushes or shared edits.
+
+I’m Tamer. Do T2 / T-05 review only. Read START-HERE.md, AGENTS.md, HANDOFF.md, docs/handoffs/tamer.md and the linked design guide. Return work in chat without editing, coding, committing or publishing.
+
+Inspect the three PNGs in docs/company/03-design/original/. Saeed chose these exact visuals and leads styling. I co-own UX, React interactions and accessibility. Review decisions 1–4, map keyboard navigation through question, citation, comparison and focus return, and specify Hebrew labels and recovery for missing, loading, failure, public and Evidence-Only states. Flag any conflicts with AT-1 through AT-7. Distinguish proposed behavior from tested behavior.
+
+Check the four prescribed passages against page 2 of the teacher’s PDF. Return a table of case, version, days, page, clause and verification status. Mark missing PDF or absent corpus comparisons pending. Do not invent wording.
+
+Finish with one report to Saeed containing prioritized issues by screen, fixes and owners, the passage table, checks, blockers, next action and a proposed changelog entry. Leave my availability and T-43 decision for me.
