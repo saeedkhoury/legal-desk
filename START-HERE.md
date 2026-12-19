@@ -1,19 +1,19 @@
 # Legal Desk · Team review · 19 December 2026
 
-Both reviews can start immediately on **codex/team-review**. Copy [Tamer’s prompt](Tamer.txt) or [Lozan’s prompt](Lozan.txt) into your agent. The first review is read-only. Return the report to Saeed in team chat with your weekly hours, unavailable days, whether 30 December works for a freeze and your answer on the proposed task transfer.
+Both reviews can start immediately on **main**. Copy [Tamer’s prompt](Tamer.txt) or [Lozan’s prompt](Lozan.txt) into your agent. The first review is read-only. Return the report to Saeed in team chat with your weekly hours, unavailable days, whether 30 December works for a freeze and your answer on the proposed task transfer.
 
-## Get the review branch
+## Get the current files
 
 From a parent folder, use a fresh checkout to keep existing work untouched.
 
 ```sh
-git clone --branch codex/team-review https://github.com/saeedkhoury/legal-desk.git legal-desk-review
+git clone --branch main https://github.com/saeedkhoury/legal-desk.git legal-desk-review
 cd legal-desk-review
 git status -sb
 git log -1 --oneline
 ```
 
-If already on a clean review branch, run `git pull --ff-only origin codex/team-review`. If the checkout is dirty or diverged, preserve it and clone into a new folder. No keys or installs are required.
+If already on a clean main branch, run `git pull --ff-only origin main`. If the checkout is dirty or diverged, preserve it and clone into a new folder. No keys or installs are required.
 
 Open the [three reference images](README.md) on GitHub or open [the gallery](docs/company/03-design/original/index.html) locally in a browser. Review the [workflow](HANDOFF.md) and [draft specification](docs/handoffs/spec-draft.md). The teacher’s PDF stays private. Use your course copy.
 

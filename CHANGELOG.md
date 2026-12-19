@@ -4,7 +4,7 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 
 ## Team review · 19 December 2026
 
-- S6 / T-05 · The [GitHub handoff](START-HERE.md) on codex/team-review replaces the archive. Tamer and Lozan can review independently from the same commit.
+- S6 / T-05 · The [GitHub handoff](START-HERE.md) on main replaces the archive. Tamer and Lozan can review independently from the same commit.
 
 - S6 / T-05 · [Review 04](START-HERE.md) records Saeed’s choice of the original three screens, checks team write access and provides two review prompts. T2 and L0 remain open.
 
@@ -15,7 +15,7 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 - **T-05** · Three Hebrew RTL design examples are available for review in the [design folder](docs/company/03-design/). The displayed timings and model results are examples. Design approval and application testing are pending.
 - **S6 / T-05, revision 2** · The Ask example now shows the cited 45-day answer and the separate meeting time together on the first screen at 1280×720 and 1440×900, with the comparison below and the full inspector on its own page. Technical codes are out of the main reading path, labels are descriptive Hebrew, yellow marks only the selected passage, and every example is labelled as sample data. Evidence: element positions measured at both sizes, plus real Tab, Enter, Space and Escape checks, are recorded in the [design handoff](docs/company/03-design/handoff.md). Design approval, Tamer's review and screen-reader checks are pending.
 - **S6 / T2** · Saeed and Tamer share UI/UX. Saeed leads visual direction, typography, layout and styling. Tamer leads React interactions, integration and accessibility. See the [team plan](docs/company/02-team-plan.md).
-- **Coordination** · Added shared agent instructions, a startup page, personal handoffs and a closing report format. Use the review branch for the current copies.
+- **Coordination** · Added shared agent instructions, a startup page, personal handoffs and a closing report format. Use main for the current copies.
 
 ## Planning history
 

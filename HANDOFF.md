@@ -14,7 +14,7 @@ Saeed, Lozan and Tamer can work in parallel on the three items below. Each agent
 
 ## Start a session
 
-On codex/team-review use [Tamer](Tamer.txt) or [Lozan](Lozan.txt). Saeed has selected the exact original screens. Tamer reviews interaction and Lozan verifies sources. Both can start immediately.
+On main use [Tamer](Tamer.txt) or [Lozan](Lozan.txt). Saeed has selected the exact original screens. Tamer reviews interaction and Lozan verifies sources. Both can start immediately.
 
 Paste one line into the agent working in **your own checkout**. Use the linked full prompts for the initial read-only reviews.
 

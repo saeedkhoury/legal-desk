@@ -3,7 +3,7 @@
 - Project type(s): Web (Hebrew RTL React/Vite UI) + System (Python backend, RAG, MCP server)
 - Track: Product (stages 0 and 8 skipped; 7 compressed to a submission checklist; 9 dropped)
 - Stage: 3 Design (started 2026-12-18; Stage 2 gate approved with an UNREVIEWED override the same day)
-- Next step · [Review 04](START-HERE.md). Saeed selected the original RTL screens. Tamer reviews interaction while Lozan verifies L0. Confirm hours, proposed 30 December freeze and transfers. Stage 2 documents are on the review branch. Design decision and verified sources precede spec.md, then plan.md, then implementation.
+- Next step · [Review 04](START-HERE.md). Saeed selected the original RTL screens. Tamer reviews interaction while Lozan verifies L0. Confirm hours, proposed 30 December freeze and transfers. Stage 2 documents are on main. Design decision and verified sources precede spec.md, then plan.md, then implementation.
 - Last updated: 2026-12-19
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet (opus for stage 2)
