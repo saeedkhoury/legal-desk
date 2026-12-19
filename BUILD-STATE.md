@@ -28,7 +28,7 @@
 
 ## Decisions
 
-- 2026-12-19 · Saeed requested hands-on UI/UX and styling alongside Tamer. The updated [team plan](docs/company/02-team-plan.md) splits T-05 and T-60 within their original estimates. It supersedes the earlier single-owner design assignment. The T-42 and T-43 transfers, teammate hours and freeze remain provisional. Design review is pending.
+- 2026-12-19 · Saeed requested hands-on UI/UX and styling alongside Tamer. The updated [team plan](docs/company/02-team-plan.md) splits T-05 and T-60 within their original estimates. It supersedes the earlier single-owner design assignment. The T-42 and T-43 transfers, teammate hours and freeze remain provisional. Saeed approved the revised design on 2026-12-19 (see Stage 3 design decisions below).
 - 2026-12-16: Team is 3 (Saeed Khoury, Lozan Amer, Tamer Ibrahem), which satisfies the brief's 3 to 4 rule.
 - 2026-12-16: Python (FastAPI) + React/Vite; Claude API for answers, local multilingual embeddings; Hebrew docs and UI (RTL).
 - 2026-12-16: Runs locally only on a desktop browser; no hosting.
@@ -59,6 +59,39 @@ Ordered by the roadmap (`docs/company/01-roadmap.md`). Original freeze target 28
 - Stretch: demo login, SQLite, multi-turn chat (only after 7/7 live and all P1 done at the 2026-12-27 checkpoint)
 ### Done
 - [x] Kickoff and brief approval (2026-12-16)
+
+## Stage 3 design decisions (Saeed, 2026-12-19)
+Source of truth: [saeed-visual-spec.md](docs/company/03-design/saeed-visual-spec.md) section 10 and the [design handoff](docs/company/03-design/handoff.md). The three original PNGs in `docs/company/03-design/original/` are the design basis. Treat font size and spacing as starting points; the teacher's text and legible citations take priority over exact line breaks.
+
+| # | Decision | Approved direction |
+|---|---|---|
+| D-1 | Type scale | Adopt the estimated scale (title about 56, answer about 32, date about 43) and retire 32 / 20 / 16. Start there and verify with an overlay. |
+| D-2 | Hebrew typeface | Self-host a licensed Hebrew sans. System sans and Arial are fallbacks. The face is not yet named. |
+| D-3 | Accent colour | `#0B54F0` (measured) in place of `#065FCE`. |
+| D-4 | Prompt-row chevrons on the Question screen | Mirror from ">" to "‹". |
+| D-5 | Active navigation item | Blue label on a pale fill with a selection bar. |
+| D-6 | "בדיקת מקורות" in the answer label row | End of the label row. |
+
+Gate history:
+- 2026-12-18: Stage 3 started under the Stage 2 unreviewed override. Editorial mockups were produced and later retired.
+- 2026-12-19: Saeed selected the original three screens (S6 / T-05). The visual spec was written and pushed in `51bd681`.
+- 2026-12-19: Tamer's T2 review was received against `51bd681` and reconciled by Codex into the design handoff and logs. Tamer's own sign-off is not recorded here.
+- 2026-12-19: Saeed approved the revised design including D-1 to D-6 (Approvals log).
+
+Stage 3 checklist:
+- [x] Original three screens are the only design basis; editorial HTML and v2 review are retired and are not published.
+- [x] Visual spec labels values as measured, derived, estimated or proposed.
+- [x] T2 review received and reconciled.
+- [x] D-1 to D-6 approved by Saeed.
+- [x] No application code, root `spec.md` or root `plan.md` exists.
+- [ ] Overlay of the built screens against the PNGs (nothing is built yet).
+- [ ] 1280 × 720 and 1440 × 900: answer, citation and meeting visible without scrolling, checked on a real screen and projector.
+- [ ] Contrast, focus and keyboard checks on the built UI (placeholder grey fails AA in the reference; spec proposes `#6B7280`).
+- [ ] States with no reference (hover, focus, loading, retry, missing evidence, no meeting, MCP unavailable, B-202, public results, Evidence-Only) and the Evidence Inspector reviewed by Tamer.
+- [ ] Hebrew typeface chosen, licence checked and self-hosted (D-2).
+- [ ] Lozan's L0 verified before S1.
+
+Next: Lozan finishes L0 and defines AT-6 and AT-7. Then Saeed writes root `spec.md` (S1, single-file commit), then Lozan writes root `plan.md` (L1, single-file commit). No implementation before both.
 
 ## Stage 2 decisions (gate advanced by override)
 - 2026-12-18: Stack and shape (ADR-001), separate MCP process over streamable HTTP with a stdio fallback (ADR-002), file-based KB with a case-filtered in-process index (ADR-003), local ONNX embeddings with a lexical hybrid, **provisional** until the pre-registered experiment (ADR-004), evidence-first answering where code decides facts and Claude narrates (ADR-005), clean-clone launcher `dev.py` with Python 3.11 to 3.13 and a prebuilt UI at the release candidate only (ADR-006), Haiku 5.5 for development and Sonnet 5.5 for final runs with a cost guard (ADR-007).
@@ -94,6 +127,7 @@ Ordered by the roadmap (`docs/company/01-roadmap.md`). Original freeze target 28
 | 2026-12-18 | Stage 1 deliverables (PRD, traceability, roadmap) approved; start Stage 2; assign each member work with at least one important push | docs/company/01-*.md | "Stage 1 approved, start Stage 2 also prepare part for every each of us to do , we need to make at least one important push for each so assign tasks to each of the members ." |
 | 2026-12-18 | Stage 2 gate approved with an UNREVIEWED override: proceed without an approved readiness review; start Stage 3 | Bound to SHA-256: `01-prd.md` `24aee95dbd95b3c1b5fe8ec3b77553d9c2b5cb70487617382f3dffa40f966153`; `01-roadmap.md` `45951767be660614afc42b4893f4f5bb6556f69dacca870ec336a924641ca540`; `02-architecture.md` `e2635e7d886fa70972d284a8dd6a5b0c4cc88e8ce48af72b6bf139602bec8b41`; `02-plan.md` `e83cfd30d744f21742509fa3dd6b1c40bfa362f5c061f9f65283385778542715`. Does not cover the team's hours, freeze or the T-42/T-43 move (still open) | "Record the unreviewed override and start Stage 3" |
 | 2026-12-19 | Stage 3 design approved by Saeed following T2 | [Design handoff](docs/company/03-design/handoff.md) and [D-1 through D-6](docs/company/03-design/saeed-visual-spec.md). L0 remains open. | “I approve the revised design.” |
+| 2026-12-19 | Publish this one docs update directly to `main` (level C, planning-docs exception): the ten reviewed paths only, no force push | The ten paths (BUILD-STATE.md, CHANGELOG.md, HANDOFF.md, README.md, START-HERE.md, docs/README.md, docs/company/03-design/handoff.md, docs/company/03-design/saeed-visual-spec.md, docs/handoffs/saeed.md, docs/handoffs/spec-draft.md) were first published in `5787026`. A follow-up commit adds the Stage 3 decisions section and this row to BUILD-STATE.md only. | “record the approval and push everything needed to main so my teammates can pull the latest changes while we wait for Lozan's report.” |
 | 2026-12-16 to 18 | Public repo created, pushed, made public (level C, done on the user's explicit request) | github.com/saeedkhoury/legal-desk, commit 6b5cef0 | "push it and make it public" |
 
 ## Model log
