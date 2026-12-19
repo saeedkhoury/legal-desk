@@ -13,8 +13,20 @@ In Claude Code, enter a command from the project root. Include the owner's name 
 | Reviewing Studio, keyboard behavior or the draft clause | [`/desk-design Tamer T2 follow-up`](.claude/skills/desk-design/SKILL.md) | Tamer handles interactions and accessibility. Saeed handles styling | Reproducible findings and proposed owners, with untested items marked |
 | Checking a requirement or reviewing run evidence | [`/desk-checks Saeed AT-2 AT-5`](.claude/skills/desk-checks/SKILL.md) | Lozan owns test reporting. Each member can inspect their area | Expected versus observed behavior, mode, evidence and missing checks |
 | Ending work, including a blocked session | [`/desk-handoff Tamer T2`](.claude/skills/desk-handoff/SKILL.md) | The current owner | A dated log entry and the next person's first action |
+| Reviewing web styling, glass surfaces, focus, contrast or the 1280 × 720 fit | [`/desk-glass Saeed Studio 1280 × 720`](.claude/skills/desk-glass/SKILL.md) | Saeed leads styling. Tamer leads behavior and accessibility | Findings against the approved Studio, split into approved, proposed and untested, with owners |
+| Reviewing retrieval, case isolation, conflict resolution, citations or the Evidence Inspector | [`/desk-rag Lozan AT-1 AT-5`](.claude/skills/desk-rag/SKILL.md) | Saeed owns retrieval. Lozan owns test reporting | Each rule verified, contradicted or untested, with the payload or trace that shows it |
+| Reviewing the meeting tool, its freshness or its failure handling | [`/desk-mcp Saeed AT-2`](.claude/skills/desk-mcp/SKILL.md) | Saeed owns the server. Lozan reports the run | Tool contract, Israel-time output, no-cache proof and failure states |
+| Checking S1, L1 or the Spec Kit feature flow | [`/desk-spec Lozan S1 draft`](.claude/skills/desk-spec/SKILL.md) | Saeed writes S1. Lozan reads it and writes L1. Tamer reads L1 | Required sections, single-file commit evidence and the Stage 4 Spec Kit gate. It writes neither file |
+| Before any commit or push | [`/desk-publish Saeed <paths>`](.claude/skills/desk-publish/SKILL.md) | The person who authorizes the publish | Staged names, privacy, links, protected files and secret-scan verdict, plus the exact commands |
+| Setting up a new checkout or finding why a command is missing | [`/desk-doctor Tamer`](.claude/skills/desk-doctor/SKILL.md) | Each member for their own machine | What is present, what is missing and the exact command the setup file prescribes |
 
 These are read-only workflows by instruction. They grant no extra permissions. They can be selected by Claude from their descriptions or invoked directly. Running one does not install plugins, execute the acceptance suite, update a shared log or publish anything.
+
+## Shared setup
+
+Set up Claude Code once per machine by following [docs/claude-setup.md](docs/claude-setup.md). It is the only place for setup commands, project-local skills, the Claude plugin set and the Spec Kit CLI instructions. Run only the commands that file lists, in its order. Then open Claude Code in the project root and run `/desk-doctor <your name>` to see what is present and what is missing. Spec Kit is initialized at Stage 4 (the scaffold, S2 and T-04). Do not run its init command earlier.
+
+If the setup file is not on your checkout yet, run `git fetch origin main` and `git merge --ff-only origin/main`, then read it again. A project command that does not appear after setup can still be followed by opening its linked SKILL.md and giving the same input in plain language.
 
 ## Current review round
 
@@ -26,7 +38,7 @@ Close with `/desk-handoff` and your name and task ID. Follow the log rules in HA
 
 ## Optional personal skills
 
-These names were found in Saeed's personal skills directory. Availability varies by machine. The five project workflows above work without them. Choose the smallest relevant aid and follow the active assignment.
+These names were found in Saeed's personal skills directory. Availability varies by machine. The eleven project workflows above work without them. Project-local copies and the licensed external dependencies are listed in [docs/claude-setup.md](docs/claude-setup.md). Choose the smallest relevant aid and follow the active assignment.
 
 | Skill | Job and when to use it |
 | --- | --- |

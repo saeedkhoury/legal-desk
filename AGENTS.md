@@ -1,6 +1,6 @@
 # Legal Desk agent instructions
 
-After reading HANDOFF.md, consult [SKILLS.md](SKILLS.md) for task-specific workflows. Agents without slash commands can read the linked SKILL.md directly.
+After reading HANDOFF.md, consult [SKILLS.md](SKILLS.md) for task-specific workflows. Agents without slash commands can read the linked SKILL.md directly. Set up Claude Code once with [docs/claude-setup.md](docs/claude-setup.md).
 
 [Start review 04](START-HERE.md) · [Original blue RTL gallery](docs/company/03-design/original/index.html). Use the three original screens and the current design handoff. The editorial HTML and v2 review are retired.
 

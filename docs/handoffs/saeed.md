@@ -21,6 +21,14 @@
 
 ## Work log · newest first
 
+**20 December 2026 · Saeed's agent · S6 / T-05 handoff support · Shared Claude environment published**
+
+- **What changed and why.** Added six read-only project workflows next to the five existing ones: `desk-glass` (web styling against the approved Studio, never iOS), `desk-rag`, `desk-mcp`, `desk-spec` (S1, L1 and the Stage 4 Spec Kit gate), `desk-publish` (pre-commit readiness) and `desk-doctor` (checks a checkout against docs/claude-setup.md). SKILLS.md lists all eleven and has a "Shared setup" section. SKILLS.md, AGENTS.md, CLAUDE.md and HANDOFF.md link [docs/claude-setup.md](../claude-setup.md). Tamer.txt and Lozan.txt now give the exact sync commands, the one-time setup step and the desk commands, with T2 and L0 still read-only.
+- **Verification.** Structural check of all eleven skills (folder name equals frontmatter name, description present), relative-link check of every changed file and a privacy scan of the staged diff. No live model run of the new skills and no teammate machine tested. `docs/claude-setup.md`, the project-local `/pro-build`, `/liquid-glass-design` and ECC skills, the plugin set and the Spec Kit CLI instructions are Saeed's parallel work and were not touched, staged or checked here. The project-local `liquid-glass-design` skill targets iOS 26 (SwiftUI and UIKit), so `desk-glass` bounds it to principles only.
+- **Delivery.** Published to `main` at Saeed's explicit instruction, limited to the named paths (commit ID given in chat). No message was sent to Tamer or Lozan. Until Saeed publishes docs/claude-setup.md, the links to it and `/desk-doctor` report setup as pending.
+- **Blocker.** docs/claude-setup.md is not on main yet. Lozan's verified L0 still gates S1. Hours, the 30 December freeze, the T-42 and T-43 transfers and the single sender are unconfirmed. Both tasks stay with Saeed.
+- **Next.** Saeed: publish docs/claude-setup.md and its dependencies, then verify a final clean clone with `/desk-doctor Saeed`. Tamer and Lozan: paste the updated prompt from Tamer.txt or Lozan.txt in your own checkout after setup.
+
 **20 December 2026 · Saeed · S6 / T-05 handoff support · Ready for review**
 
 - Added the [skills guide](../../SKILLS.md), five project skills and links in AGENTS.md and CLAUDE.md. Optional personal tools stay separate from shared workflows.

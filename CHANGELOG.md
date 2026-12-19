@@ -4,6 +4,8 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 
 ## Team review · 20 December 2026
 
+- S6 / T-05 handoff support · Extended the [skill catalog](SKILLS.md) from five to eleven project workflows: `desk-glass` (web styling against the approved Studio), `desk-rag`, `desk-mcp`, `desk-spec`, `desk-publish` and `desk-doctor`. All are read-only by instruction. SKILLS.md, AGENTS.md, CLAUDE.md, HANDOFF.md and both teammate prompts now link [docs/claude-setup.md](docs/claude-setup.md) for the one-time setup, and the prompts give exact commands. Evidence: structural checks and link checks only; no live model run and no teammate machine tested. Spec Kit initialization stays at Stage 4. L0 and T2 stay read-only. No application, `spec.md` or `plan.md`.
+
 - S6 / T-05 handoff support · Added the [skill catalog](SKILLS.md) and five Claude Code project workflows for assignment checks, public evidence, design review, acceptance checks and session handoffs. Claude Code listed all five during local initialization. Task ownership and planning order stay unchanged.
 
 - S6 / T-05 · Saeed's [prep packet](docs/handoffs/saeed-prep.md) collects Studio CSS tokens and checks for Tamer, a ten-point audit of the AT-1 to AT-5 draft (C1 to C10), blank L0 / AT-6 / AT-7 and clause §5 sheets, draft coordination prompts and a workload cross-check. Proposals only: nothing is approved by Tamer or Lozan, the reduced-motion, reduced-transparency, forced-colour and screen-reader checks have not run, and hours, the freeze and the T-42 / T-43 transfers are unconfirmed. L0 remains open. No application, `spec.md` or `plan.md`.
