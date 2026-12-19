@@ -2,7 +2,7 @@
 
 [My log](saeed.md) · [Design handoff](../company/03-design/handoff.md) · [Visual spec](../company/03-design/saeed-visual-spec.md) · [Working draft](spec-draft.md) · [Traceability](../company/01-traceability.md) · [Architecture](../company/02-architecture.md)
 
-**20 December 2026 · Local working notes for Saeed.** Tamer and Lozan have yet to review these proposals. T-42 and T-43 stay with Saeed. Section 2 lists edits to consider for S1. Section 5 adds a separate browser check and workload calculation.
+**20 December 2026 · Working notes for team review.** Tamer and Lozan have yet to review these proposals. T-42 and T-43 stay with Saeed. Section 2 lists edits to consider for S1. Section 5 adds a separate browser check and workload calculation.
 
 ---
 
