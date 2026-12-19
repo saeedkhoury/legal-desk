@@ -21,6 +21,13 @@
 
 ## Work log · newest first
 
+**20 December 2026 · Saeed · S6 / T-05 handoff support · Ready for review**
+
+- Added the [skills guide](../../SKILLS.md), five project skills and links in AGENTS.md and CLAUDE.md. Optional personal tools stay separate from shared workflows.
+- Claude Code 2.1.353 listed all five commands at initialization. All five passed structural validation. Checked catalog coverage, local links and diff whitespace. No live model runs or teammate machines tested.
+- Published to `main` at Saeed's explicit instruction as one docs commit of ten files: the five skills, SKILLS.md, the links in AGENTS.md, CLAUDE.md and CHANGELOG.md, and this log (commit ID given in chat). No message was sent to Tamer or Lozan. No application or planning deliverables changed. Lozan’s verified L0 still gates S1.
+- Next, Saeed can run `/desk-next Saeed` and compare the reported dependency with HANDOFF.md. Share these docs separately from S1 when authorized.
+
 **20 December 2026 · Saeed's agent · S6 / T-05 and planning prep · ready for review on main.**
 - **Follow-up check.** Section 5 records the successful 1280 × 720 simulated A-101 layout and keyboard check, plus revised workload figures before credit for completed work. The packet preserves both approved accents, separates health data from ingestion checks and keeps C10 outside S1. Only Lozan’s verified L0 blocks drafting S1.
 - **What changed and why.** Added [saeed-prep.md](saeed-prep.md), a working packet for the wait on Tamer's follow-up and Lozan's L0. It holds practical CSS tokens from the final Studio cascade (home versus case accent and focus, the Hebrew font stack, proposed live region), an audit of AT-1 to AT-5 in [spec-draft.md](spec-draft.md) with ten ready-to-apply corrections, a blank L0 / AT-6 / AT-7 verification sheet, a §5 checklist for Tamer and draft coordination prompts. Joint decisions are marked pending. Studio (32ccb9c), the draft, approved files and teammates' logs are untouched.

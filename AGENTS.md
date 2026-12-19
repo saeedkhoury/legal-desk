@@ -1,5 +1,7 @@
 # Legal Desk agent instructions
 
+After reading HANDOFF.md, consult [SKILLS.md](SKILLS.md) for task-specific workflows. Agents without slash commands can read the linked SKILL.md directly.
+
 [Start review 04](START-HERE.md) · [Original blue RTL gallery](docs/company/03-design/original/index.html). Use the three original screens and the current design handoff. The editorial HTML and v2 review are retired.
 
 Start every session by reading [HANDOFF.md](HANDOFF.md). Identify whose agent you are from the user's instruction or a confirmed assignment. If unclear, ask which of Saeed, Lozan or Tamer you represent before changing shared files. Never infer identity from the last commit.
