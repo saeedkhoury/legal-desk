@@ -11,12 +11,23 @@
 ## Next assignments in dependency order
 
 - S2 / T-04 after L1 · Scaffold, setup and start commands, API examples, CI and secret checks. Give Lozan the API stub and Tamer the example responses.
-- S6 / T-60 after S2 and T2 · Implement the approved local fonts, visual tokens and RTL layout CSS. Hand Tamer the stylesheet paths and example markup for T3. Lozan reviews this contribution.
+- S6 / T-60 after S2 (T2 review received; Tamer's runtime checks stay open) · Implement the approved local fonts, visual tokens and RTL layout CSS. Hand Tamer the stylesheet paths and example markup for T3. Lozan reviews this contribution.
 - S3 / T-10–12 after corpus and scaffold · Ingest case passages and verify case filtering before retrieval. Use Lozan’s T-51 set to evaluate retrieval.
 - S4 / T-40–42 · Resolve amendments, validate citations and provide Evidence-Only responses. Supply these to Tamer for T-43. Require AT-1–5 and R1 against the integrated API before merge.
 - S5 / T-64 after T-61 · Check that the inspector shows exactly the model-bound passages. Demonstrate DS-3, then reset the fixture. Prepare the release bundle before Tamer’s T5.
 
 ## Work log · newest first
+
+*Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
+
+**20 December 2026 · Saeed · Pre-L1 preparation · Ready for review, local only**
+
+- Updated [the prep packet](saeed-prep.md). A current-status block now replaces the old "L0 pending" and "S1 waits" instructions, and §3, §4, §6 and §7 are marked historical or ticked with evidence. New §8 is a worksheet for Lozan's revised L1 against `f9a86157` (one version for both reviews, the steps 11–15 cycle as component checks, stub harness and integrated gate, T-43 Tamer, T-42 pending agreement). §9 proposes API checks, §10 lists UI and Evidence Inspector checks with Tamer, and §11 holds the first T-04 pull request checklist and the pending decisions.
+- Verification: relative links and `git diff --check` on the two edited files. Nothing was run against an application. The revised plan has not been received, so the worksheet records the original digest and leaves the revised digest open. Recheck the step numbers on receipt. All API and UI checks are proposals and none has run.
+- Local readiness · Python 3.12.16 is available alongside the unsupported default 3.14. Use 3.12 for S2. Proposed changelog line — Prepared the L1 review worksheet, API checks and T-04 handoff.
+- Delivery: local edits to `saeed-prep.md` and this log only, unstaged. No message sent, nothing approved.
+- Blocker: Lozan's revised file and full hash. T-42 needs Lozan's agreement. Hours, freeze and sender are unconfirmed. `02-plan.md` still lists T-43 under Saeed while HANDOFF.md records Tamer's acceptance.
+- Next: Saeed, with Lozan's revised file, fill §8.1 and §8.2, then reply on that exact hash. Tamer reviews the same hash. Lozan publishes only root `plan.md` after both approvals.
 
 **20 December 2026 · Saeed · S1 complete, L1 review changes requested locally, T2 follow-up received**
 

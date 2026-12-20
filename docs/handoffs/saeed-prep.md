@@ -2,7 +2,9 @@
 
 [My log](saeed.md) · [Design handoff](../company/03-design/handoff.md) · [Visual spec](../company/03-design/saeed-visual-spec.md) · [Working draft](spec-draft.md) · [Traceability](../company/01-traceability.md) · [Architecture](../company/02-architecture.md)
 
-**20 December 2026 · Working notes for team review.** Tamer and Lozan have yet to review these proposals. T-42 and T-43 stay with Saeed. Section 2 records the draft review. See section 6 for prototype checks and the handoff to Tamer. Section 5 adds a separate browser check and workload calculation. Section 2.2a records the page 1 partial-answer follow-up and section 7 lists the remaining deliverables.
+**20 December 2026 · Current status (supersedes the earlier "pending" notes below).** S1 is on main in `6967c2b` ([spec.md](../../spec.md), single-file commit). Lozan personally verified both public sources and reuse terms in a private L0 report, and AT-6 and AT-7 were kept. L1 is **not** on main: Lozan's private draft `f9a86157` needs changes and Tamer passed §2 only, so neither full approval exists. Tamer accepted T-43 and the 30 December freeze target. T-42 stays with Saeed unless Lozan agrees, and remaining hours and the single sender are unconfirmed. Use §8 to §11 for live work. Sections 3.1, 3.2, 3.3, 4 and the closing paragraph of §6 predate these events and stay as **historical evidence**.
+
+*Earlier note, kept for context:* Section 2 records the draft review. See section 6 for prototype checks and the handoff to Tamer. Section 5 adds a separate browser check and workload calculation. Section 2.2a records the page 1 partial-answer follow-up and section 7 lists the remaining deliverables.
 
 ---
 
@@ -137,6 +139,8 @@ Recorded in the [working draft](spec-draft.md) and the [design handoff](../compa
 
 ### 2.3 Unverified assumptions to keep flagged
 
+*Status 20 December: the sources, AT-6 and AT-7 bullets are resolved by Lozan's private L0 and by S1. Hours, freeze and sender are still open (see §11). The list is the original record.*
+
 - **Sources.** The working draft now omits the unverified access date. Lozan must confirm each page, precise excerpt, actual date and reuse conditions.
 - **AT-6.** Check whether the selected passage supports both writing and advance notice. Preserve the source URL and passage identifier.
 - **AT-7.** Check the parking question against both complete excerpts. Replace it if either supplies an answer.
@@ -146,6 +150,8 @@ Recorded in the [working draft](spec-draft.md) and the [design handoff](../compa
 ---
 
 ## 3. Fill-in sheets and prompts
+
+> **Historical.** L0 is done (private report), Tamer's §5 report is received and S1 has landed. Do not re-send these sheets or prompts. What is still open is in §11.
 
 ### 3.1 L0 source verification (for Lozan to fill; nothing pre-filled)
 
@@ -194,6 +200,8 @@ Saeed sends these himself. Each asks for a written answer and records nothing as
 
 ## 4. Blockers and next actions
 
+> **Historical table**, written before L0 and S1. Current owners and blockers are in §8 and §11.
+
 | Owner | Blocker | Next |
 | --- | --- | --- |
 | Lozan | L0 is pending. | Fill 3.1 and return the verified links, passages, reuse notes and expected AT-6 and AT-7 outcomes to Saeed. |
@@ -206,10 +214,11 @@ Saeed sends these himself. Each asks for a written answer and records nothing as
 
 | Scenario | Saeed | Lozan | Tamer | Total |
 | --- | ---: | ---: | ---: | ---: |
-| Current assignments | 31 h | 22 h | 19 h | 72 h |
-| Only if Lozan takes T-42 and Tamer takes T-43 | 27.5 h | 24.5 h | 20 h | 72 h |
+| Before transfers | 31 h | 22 h | 19 h | 72 h |
+| Tamer takes T-43, Saeed retains T-42 | 30 h | 22 h | 20 h | 72 h |
+| If Lozan also takes T-42 | 27.5 h | 24.5 h | 20 h | 72 h |
 
-At the proposed 24 h each over 18–29 December, even the transfer scenario puts Saeed 3.5 h over and Lozan 0.5 h over. Before choosing a freeze, each person should subtract finished tasks, re-estimate partial tasks and compare remaining work with actual available hours from today. No transfer or freeze change is confirmed.
+At the proposed 24 h each over 18–29 December, even the transfer scenario puts Saeed 3.5 h over and Lozan 0.5 h over. Before choosing a freeze, each person should subtract finished tasks, re-estimate partial tasks and compare remaining work with actual available hours from today. When written, no transfer or freeze change was confirmed. Since then Tamer accepted T-43 and the 30 December target; T-42 and remaining hours stay unconfirmed.
 
 **Studio only, commit `32ccb9c`.** In the in-app browser at a measured 1280 × 720 CSS viewport, the A-101 combined question showed 45 days, the signed citation and the meeting. Their lower edges were approximately 251, 380 and 571 px. Document width was 1280 px. Enter on the citation opened the highlighted addendum. Escape returned focus to the signed version, then a second Escape returned it to the citation. On solid `#F6F9FF`, the case search ring `#2471DC` calculates to 4.45:1 and the landing form outline `#1454CD` to 6.26:1. These measurements do not establish contrast over every animated background or test a real model or MCP server.
 
@@ -243,18 +252,113 @@ On 20 December 2026, tested the unchanged [Studio preview](../company/03-design/
 
 > I reproduced a missing keyboard focus ring on the A-101 question field at 1280 × 720 with forced colours enabled. A temporary system-colour outline restored it. Please check this during your T2 review and tell me how you’d handle focus and announcements when an answer arrives. Please include your §5 evidence and flag anything you couldn't verify. No need to edit the preview.
 
-**Once L0 arrives**, compare both rows in §3.1 with the proposed questions and record any changes to wording or scope. Resolve missing or unsupported evidence before creating the root copy. Ask Lozan to review the exact text and record the reviewed revision. Keep this packet and the personal log out of the S1 commit.
+**Historical (L0 and S1 are done).** This paragraph said to reconcile the verified L0 rows with AT-6 and AT-7 before the root `spec.md`. That happened in `6967c2b`. Keep this packet and the personal log out of every planning commit.
 
 ## 7. Remaining deliverables checklist
 
-Due 5 January 2027 (aim for 4 January). Nothing below is confirmed done. Tick only with evidence, and keep keys, private material and the submission address out of the repo.
+Due 5 January 2027 (aim for 4 January). Tick only with evidence, and keep keys, private material and the submission address out of the repo.
 
-- ☐ L0 verified by Lozan (links, passages, dates, reuse notes, AT-6 and AT-7 outcomes), then S1 and L1 as separate single-file commits
-- ☐ Root `spec.md` and `plan.md`, each read by the next owner
+- ☑ L0 verified privately by Lozan and S1 landed in `6967c2b` as a single-file commit. ☐ L1 still to land as a separate single-file commit
+- ☑ Root `spec.md` on main. ☐ Root `plan.md`, approved by Saeed and Tamer on one hash, then published alone
 - ☐ Root `README.md` with setup, tested from a clean clone
 - ☐ `sources.md` and `test-results.md`, with failures recorded, R1 labelled extra
 - ☐ Source code and mock files (meeting fixtures only in the mock service)
 - ☐ Run AT-1 to AT-7 in live mode. Report keyless checks separately. The team targets three consecutive successful runs.
 - ☐ Rehearsal of AT-1, AT-2 and AT-5, and the three demo segments
 - ☐ Confirm one sender and recheck anonymous repository access. Send one email with all full names and one repository link using the subject on page 4. No ZIP or code attachments.
-- ☐ Open team decisions answered: hours, 30 December freeze, T-42 and T-43
+- ☐ Confirm remaining hours, the team freeze and T-42. Tamer accepted T-43.
+
+## 8. Worksheet · Lozan's revised L1 plan against `f9a86157`
+
+Keep both drafts outside Git. Record the revised hash below. Step numbers below come from my earlier review of `f9a86157`. Confirm every number against the revised file before using it.
+
+**8.1 Same version.** Fill in before reading.
+
+| Item | Record |
+| --- | --- |
+| Old file, SHA-256 | `f9a8615721c5ba533f810ac70860c55a86ad3ff36d6d2f294892072a46120761` (computed locally) |
+| Revised file, full SHA-256 from Lozan | |
+| Recomputed by me: `shasum -a 256 <file>` | ☐ matches Lozan's |
+| Recomputed by Tamer | ☐ matches |
+| Diff read: `diff -u <old> <new>` | ☐ every hunk matches Lozan's summary of changes |
+| Both reviews name the same full hash | ☐ Saeed ☐ Tamer |
+| After fetching main, verify the L1 commit belongs to origin/main, changes only `plan.md`, and its file and the main copy both match the approved digest | ☐ |
+
+Any edit after approval makes a new hash and voids both reviews. Nothing is approved here; approvals come from the two reviewers on the exact hash.
+
+**8.2 Findings to confirm closed.**
+
+| # | Finding on `f9a86157` | Expected in the revision | Result |
+| --- | --- | --- | --- |
+| 1 | Steps 11 to 15 form a merge cycle | Three layers: **component checks** (11 to 13 merge on their own component tests), **stub harness** (14 validated against the T-04 stub), **integrated gate** (15 needs 7, 12, 13 and 14; integrated checks run there). Step 14 needs 3, 6 and 7. Step 13 can use a meeting test double. Require AT-1–5 and R1 against the integrated API before merging 15. Report keyless checks separately. | ☐ pass ☐ change |
+| 2 | Citation scope unclear | Document lookup validates the selected case. Model references must match submitted passages. Public citations come only from the public collection. See §9. | ☐ |
+| 3 | Late responses | Plan names how a stale response is ignored (A to B to A). | ☐ |
+| 4 | Conditional MCP and retry | MCP only for case questions requesting a meeting, including retries and keyless mode. Retry resends the whole question in the same scope. | ☐ |
+| 5 | AT-3, AT-5, AT-7 and R1 assertions | Each is a named check with its payload or call assertion. R1 is extra, in T-50a, outside the seven. | ☐ |
+| 6 | Ownership | T-43 Tamer (accepted). T-42 Saeed, marked **pending Lozan's agreement**. Hours, freeze and sender marked provisional. | ☐ |
+| 7 | Agrees with S1 | No contradiction with [spec.md](../../spec.md): fixtures, public passage IDs, seven ATs. | ☐ |
+
+Record: the Saeed review and the Tamer review are written against the same hash, and I do not speak for Tamer.
+
+## 9. Proposed API checks (Tamer owns T-43 and Lozan owns T-50a)
+
+Proposals, not agreed. None has been run.
+
+| Area | Setup | Assertion |
+| --- | --- | --- |
+| Citation scope, case | `POST /api/ask` in A-101 | Expose or map the registered doc_id. Reject unknown or B-202 IDs in A-101. Validate model citations against submitted A-101 passages. Evidence-Only may show scoped excerpts with zero submissions |
+| Citation scope, public | AT-6 | Every citation is from the public collection with URL and passage ID `PUB-KZ-RESIGN:realize:b1` alone; no case ID is required or present; no case passage; no MCP call |
+| Freshness A to B to A | Ask in A, switch to B, switch back to A, with the first response delayed | Invalidate outstanding requests on scope changes, new questions and retries. Check a local sequence token and scope before rendering answers, errors or citation loads |
+| Freshness on retry | Meeting service down, then restored | Retry resends the whole question in the same scope, with a new MCP read ID and no earlier time; the document part is unchanged |
+| Conditional MCP | AT-4, AT-6, AT-7 | Zero MCP calls and no read ID. A case meeting-only question makes a fresh lookup and omits documents, citations and missing-source text |
+| AT-3 | B-202 combined question | 90 days cited to p. 1 §4, `NO_MEETING` with a fresh read ID. Allow labelled lookup time, forbid appointment time or service error |
+| AT-5 | A-101, B-202 mentioned in the question | 45 days. Require nonempty A-101-only retrieval and nonempty A-101-only outgoing passages. Compare the ordered capture at the model boundary with chunks_sent. Record exclusions with reasons |
+| AT-7 | Public mode, both passages loaded | `NOT_ENOUGH_INFO`, zero citations, visible missing-source text. No guessed amount or case passages. If BTL is absent, public questions still work with a warning and only AT-7 is blocked |
+| R1a to R1d | Spec R1 | Payment missing with zero citations beside the current meeting, `NO_MEETING` in B-202, new read ID after a fixture change, retry after outage |
+
+## 10. UI and Evidence Inspector checks with Tamer
+
+All pending, runtime. The approved Studio is simulated and proves none of these.
+
+| Check | Owner | Status |
+| --- | --- | --- |
+| Answer, citation and meeting visible at 1280 × 720 and 1440 × 900 | Saeed styles, Tamer integrates | ☐ |
+| R1 shows missing payment beside the meeting, as two parts | Tamer, Saeed reviews | ☐ |
+| Focus rings visible, including forced colours, and focus returns to the opener | Tamer | ☐ |
+| Live region announces searching, ready and failed once, with focus kept (§1.7) | Tamer decides | ☐ |
+| Heebo-first stack, home `#0B54F0`, case `#004FBE` | Saeed and Tamer | ☐ |
+| Question field edge: Tamer reported 2.0 to 2.6:1 on the prototype. Recheck against the 3:1 non-text minimum | Saeed | ☐ |
+| Inspector groups retrieved, submitted and excluded, with a reason for each exclusion. A draft submitted for comparison may be excluded as authority | Saeed (T-64), Tamer integrates | ☐ |
+| Inspector submitted list matches the captured passages in order (AT-5) | Saeed checks against Lozan’s harness | ☐ |
+| No model call shows zero submitted and no positive badge; public scope shows no case ID | Saeed | ☐ |
+
+## 11. After L1: first T-04 pull request, and pending decisions
+
+**Before T-04.** `plan.md` is on main and `git show --name-only` for its commit lists only that file. Both approvals are on the same hash.
+
+**Local readiness checked on 20 December.** Use Python 3.12.16 via `python3.12` or uv. The default `python3` is 3.14.0, outside the supported range. Node 22 and npm 10 are available. Verify author and committer use the GitHub noreply identity from `8540ed1` before committing.
+
+**T-04 first PR checklist** (scaffold only, no application logic; scope from [02-plan.md](../company/02-plan.md)).
+
+- ☐ Follow [team plan §7](../company/02-team-plan.md) after L1. Require PR review and block force pushes once authorized. Request Lozan’s review of S2. Require the stable `ci` check only after its first run on main.
+- ☐ `pyproject.toml` and lock, `dev.py`, `.env.example` with no real values
+- ☐ FastAPI skeleton and `GET /api/health` (mode, MCP reachability, fingerprint, `index_builds`)
+- ☐ OpenAPI with example responses for found, `NOT_FOUND`, `NO_MEETING`, a service error and Evidence-Only, plus an executable stub for Lozan and examples for Tamer. Include meeting-only and R1
+- ☐ pytest and ruff pass. CI runs lint, unit tests and the secret scan
+- ☐ `dev.py scan-secrets` and the pre-push hook, fail-closed
+- ☐ `.gitignore` covers the index, local public-source files and `.env`
+- ☐ Verify setup and start on a clean checkout. Document the target initial Kol Zchut-only state and local reconstruction of the BTL passage
+- ☐ Spec Kit initialised at Stage 4 per [docs/claude-setup.md](../claude-setup.md), version pinned and constitution reviewed
+- ☐ The PR merges alone, first, before any branch is brought up to date
+
+**Pending decisions** (nothing here is decided).
+
+| Decision | Owner | Note |
+| --- | --- | --- |
+| Approve the revised L1 on one hash | Saeed and Tamer | §8 |
+| T-42 transfer | Lozan agrees or Saeed keeps it | Stays with Saeed until Lozan says yes |
+| Remaining hours per person | Each, from today | §5 figures predate finished work |
+| 30 December freeze | Team | Tamer accepted the target; Lozan not recorded |
+| Single sender and repository access check | Team | Before 4 January |
+| Accent, font stack, live region | Saeed and Tamer | §1.5 to §1.7 |
+| Record conflict | Saeed | `02-plan.md` still lists T-43 under Saeed; HANDOFF.md says Tamer accepted it. Reconcile in a separate authorized change |
