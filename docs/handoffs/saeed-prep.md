@@ -2,7 +2,7 @@
 
 [My log](saeed.md) · [Design handoff](../company/03-design/handoff.md) · [Visual spec](../company/03-design/saeed-visual-spec.md) · [Working draft](spec-draft.md) · [Traceability](../company/01-traceability.md) · [Architecture](../company/02-architecture.md)
 
-**20 December 2026 · Working notes for team review.** Tamer and Lozan have yet to review these proposals. T-42 and T-43 stay with Saeed. Section 2 records the draft review. See section 6 for prototype checks and the handoff to Tamer. Section 5 adds a separate browser check and workload calculation.
+**20 December 2026 · Working notes for team review.** Tamer and Lozan have yet to review these proposals. T-42 and T-43 stay with Saeed. Section 2 records the draft review. See section 6 for prototype checks and the handoff to Tamer. Section 5 adds a separate browser check and workload calculation. Section 2.2a records the page 1 partial-answer follow-up and section 7 lists the remaining deliverables.
 
 ---
 
@@ -125,6 +125,16 @@ AT-1 to AT-5 align with the first five scenarios in the brief and the traceabili
 | C9 | 18, 23 | State that the premium interface is a product differentiator, not a brief requirement. | The brief says advanced UI design is not required; the draft should not read as if it were mandatory. |
 | C10 | Visual spec §12 | Recheck the landing and case title sizes separately and compare the active navigation indicator with D-5. Keep these as follow-up design questions outside S1. | Sections 1.2 and 1.8. |
 
+### 2.2a Follow-up after the teacher's page 1 partial-answer rule (20 December)
+
+Recorded in the [working draft](spec-draft.md) and the [design handoff](../company/03-design/handoff.md). Nothing here is verified live: **0 of 7 scenarios**, and Studio is simulated only.
+
+- **R1, extra regression (not AT-8):** מהם תנאי התשלום בהסכם ומתי הפגישה הבאה עם הלקוח? Both cases: payment missing with no citation, plus the current MCP result. Also checks a changed date, outage with retry, and the meeting kept when the document part is missing.
+- **AT-2:** only the external mock changes; a new MCP read; fingerprint and `index_builds` unchanged.
+- **AT-5:** nonempty scoped retrieval; read the actual submitted request; retrieved, submitted and excluded kept apart; zero B-202 or public passages.
+- **C4 follow-up.** All four draft passages matched the PDF page 2 text after removing whitespace, directional controls and an interleaved table label. Recheck the actual corpus once it exists.
+- **R1 preview.** A separate local candidate showed both results in Chrome for A-101 and B-202, including the changed A-101 date, calendar outage and retry. The approved Studio remains unchanged. Tamer's independent review and runtime tests are pending.
+
 ### 2.3 Unverified assumptions to keep flagged
 
 - **Sources.** The working draft now omits the unverified access date. Lozan must confirm each page, precise excerpt, actual date and reuse conditions.
@@ -209,7 +219,7 @@ On 20 December 2026, tested the unchanged [Studio preview](../company/03-design/
 
 | Check | Observation | Next action |
 | --- | --- | --- |
-| **High priority** · 1280 × 720, forced colours active | Tab to the A-101 question input. It matches `:focus-visible`, but the input and form have no outline. The form has no visible border or shadow. Tab again and Send has a 3 px outline. | Saeed to include a focus rule in S6 styling after planning. Tamer to retest keyboard focus in T3. |
+| **High priority** · 1280 × 720, forced colours active | Tab to the A-101 question input. It matches `:focus-visible`, but the input and form have no outline. The form has no visible border or shadow. Tab again and Send has a 3 px outline. | Saeed tested a separate local candidate outside Git. The approved `studio.html` is byte-identical and still shows this issue. Recheck open; Tamer to retest in T3. |
 | Result heading | The B-202 answer moves focus to the heading with no outline. | Tamer to choose between retaining focus with a persistent status announcement or moving focus with a visible indicator. Avoid duplicate announcements. |
 | Reduced motion | The active animation count dropped from one to zero. The sidebar light pseudo-element was hidden. | Check pointer movement and transitions on hardware. |
 | More contrast | Both sidebar and question field computed to solid #F6F9FF with #40526A borders and no backdrop filter. The background wall was hidden. | Check reduced transparency independently. |
@@ -234,3 +244,17 @@ On 20 December 2026, tested the unchanged [Studio preview](../company/03-design/
 > I reproduced a missing keyboard focus ring on the A-101 question field at 1280 × 720 with forced colours enabled. A temporary system-colour outline restored it. Please check this during your T2 review and tell me how you’d handle focus and announcements when an answer arrives. Please include your §5 evidence and flag anything you couldn't verify. No need to edit the preview.
 
 **Once L0 arrives**, compare both rows in §3.1 with the proposed questions and record any changes to wording or scope. Resolve missing or unsupported evidence before creating the root copy. Ask Lozan to review the exact text and record the reviewed revision. Keep this packet and the personal log out of the S1 commit.
+
+## 7. Remaining deliverables checklist
+
+Due 5 January 2027 (aim for 4 January). Nothing below is confirmed done. Tick only with evidence, and keep keys, private material and the submission address out of the repo.
+
+- ☐ L0 verified by Lozan (links, passages, dates, reuse notes, AT-6 and AT-7 outcomes), then S1 and L1 as separate single-file commits
+- ☐ Root `spec.md` and `plan.md`, each read by the next owner
+- ☐ Root `README.md` with setup, tested from a clean clone
+- ☐ `sources.md` and `test-results.md`, with failures recorded, R1 labelled extra
+- ☐ Source code and mock files (meeting fixtures only in the mock service)
+- ☐ Run AT-1 to AT-7 in live mode. Report keyless checks separately. The team targets three consecutive successful runs.
+- ☐ Rehearsal of AT-1, AT-2 and AT-5, and the three demo segments
+- ☐ Confirm one sender and recheck anonymous repository access. Send one email with all full names and one repository link using the subject on page 4. No ZIP or code attachments.
+- ☐ Open team decisions answered: hours, 30 December freeze, T-42 and T-43

@@ -21,6 +21,14 @@
 
 ## Work log · newest first
 
+**20 December 2026 · Saeed · S6 / T-05 · Audit follow-up ready for review**
+
+- Added R1 to the [working draft](spec-draft.md), [design handoff](../company/03-design/handoff.md) and [prep packet](saeed-prep.md). Missing payment evidence must be explicit alongside the calendar result. Clarified AT-2 freshness and AT-5 isolation evidence.
+- Verified all four page 2 quotes against PDF text after removing whitespace, directional controls and an interleaved table label. Checked local links and the seven acceptance rows. The approved Studio remains unchanged.
+- In a separate local review copy outside Git, tested R1 in Chrome at 1280 × 720 in both cases, a changed meeting, outage and retry, retained notice evidence, zero payment passages and public-mode separation. Tab focus showed a 3 px system outline under emulated forced colours. Tamer's independent review and all live acceptance checks remain open.
+- Delivery: this four-document handoff (design handoff, prep packet, this log and the working draft). See Git history for the delivery record. Proposed changelog entry · S6 / T-05 documents partial answers and stronger freshness and isolation checks.
+- Next, reconcile Lozan’s personally verified L0 rows with AT-6 and AT-7 before preparing S1 for review. Keep these notes out of the single-file specification commit.
+
 **20 December 2026 · Saeed · S6 / T-05 and T-01 preparation · Ready for team review**
 
 - Addressed C1–C9 in [the working draft](spec-draft.md). Kept AT-6 and AT-7 provisional and removed an unverified access date. Recorded C10 measurements, simulated scope changes and a tested forced-colours focus proposal in [the prep packet](saeed-prep.md#6-browser-findings-for-tamer).

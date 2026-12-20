@@ -46,6 +46,8 @@ The prototype's visible **מצב הדגמה** badge and dialog are prototype con
 2. **Typeface.** D-2 chose a self-hosted licensed Hebrew sans. The prototype embeds Heebo (OFL), but the case-screen font stack lists the system font first, so Heebo applies only where the system font lacks a glyph. Decide whether the build puts Heebo first.
 3. **Live regions.** There is no `aria-live` region for the loading-to-answer swap. Tamer decides the live-region pattern.
 
+**Status.** The approved `studio.html` stays byte-identical (SHA-256 above) and is simulated only. **0 of 7 acceptance scenarios (AT-1 to AT-7) are verified live.** Saeed tested a separate local candidate outside Git for the mixed payment-and-meeting question and for focus under forced colours. It is not the approved copy and nothing here approves it. Runtime checks and Tamer's rechecks stay pending.
+
 **Not verified.** Reduced-motion, reduced-transparency and contrast fallbacks in a browser. Firefox and Safari: the refractive blur is applied only when the user agent contains Chrome. Performance of the blur and displacement effects. Narrow screens below 1024 px (the brief is desktop only). The real Evidence Inspector: the prototype lists three passages without scores, payload match or metadata, so the inspector requirement below stands. The wording of the prototype's passages other than the addendum is not checked against the course brief.
 
 ## Approved visual decisions
@@ -74,7 +76,7 @@ Tamer recommends retaining all four interaction choices.
 
 Use the Question screen globe and case-selector chevrons throughout. Keep sample labels in the gallery frame. Use the course passages verbatim in the build, including the amendment to clause 4. The highlighted mock sentence is illustrative. Derive live status from the API.
 
-Make the answer’s evidence attribution a keyboard-accessible action labelled בדיקת מקורות. Open a separate inspector using the comparison layout. List the exact passages sent to the model in payload order on the right. Select one to read it on the left. Include case or public scope, document, version, signing status, page, clause, score and payload match. When generation was skipped, distinguish retrieved evidence from anything actually sent. Escape or חזרה לתשובה restores focus. Keep the comparison link dedicated to the three versions.
+Make the answer’s evidence attribution a keyboard-accessible action labelled בדיקת מקורות. Open a separate inspector using the comparison layout. List the exact passages sent to the model in payload order on the right. Select one to read it on the left. Include case or public scope, document, version, signing status, page, clause, score and payload match. Distinguish retrieved passages, submitted passages and exclusions. Explain each exclusion. A draft sent for comparison still appears in the submitted list even though it cannot govern the answer. In a scoped case every submitted passage carries that case ID, and the list is read from the actual request, never from retrieval. When generation was skipped, distinguish retrieved evidence from anything actually sent: zero submitted and no positive verification badge. Escape or חזרה לתשובה restores focus. Keep the comparison link dedicated to the three versions.
 
 On a short desktop viewport prioritize the answer, citation and meeting. Allow the composer to scroll into view without covering the meeting. Check the built version at both target sizes and with browser controls visible.
 
@@ -83,6 +85,18 @@ On a short desktop viewport prioritize the answer, citation and meeting. Allow t
 T2 covers loading, retry, missing evidence, no meeting, MCP unavailable, B-202, public results and Evidence-Only. Preserve valid document results on tool failure. Never show a live badge based on a screenshot or show a previous case while waiting. Isolate identifiers and dates in LTR spans. Test Tab, Enter, Escape, visible focus and return after implementation.
 
 These are static references. Mock text, sample dates, icons and mode labels illustrate layout. Use the [acceptance matrix](../01-traceability.md) and verified fixtures for content. Prior keyboard and layout results do not transfer. Saeed’s visual direction is settled. T2 review received. Runtime checks remain open.
+
+## Partial answers (teacher page 1)
+
+Question: מהם תנאי התשלום בהסכם ומתי הפגישה הבאה עם הלקוח? This is an extra regression, R1, defined in the [working draft](../../handoffs/spec-draft.md). It is not AT-8.
+
+- **Two independent parts.** The document part and the meeting part each show a result or an explicit missing or failed state. One never hides or replaces the other.
+- **Document part missing.** Payment terms are absent from both cases. Show an explicit statement that no source was found (לא נמצא מקור), no invented term and no citation. If the model call was skipped, show zero submitted passages and no verification badge. If the model abstained, keep the actual submitted passages visible and show zero citations.
+- **Meeting part, current each time.** A-101 shows the MCP result with Israel time. After only the external mock changes, a repeat shows the new date. B-202 shows an explicit no-meeting state, not an error.
+- **Outage.** Show a service error (השירות אינו זמין) with retry and no earlier time. The document part stays. After retry succeeds, show the current result.
+- **Both directions.** A tool outage keeps a supported document answer. A missing document part keeps a supported meeting.
+
+Treat these bullets as the requirement. The approved Studio is simulated and unchanged, and the separate local candidate is untracked, so neither proves them.
 
 ## Corpus review for T1 and T-11
 

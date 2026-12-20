@@ -4,6 +4,8 @@
 
 Saeed approved the layouts on 19 December and the Studio styling on 20 December. AT-6 and AT-7 remain proposals. Before S1, reconcile both with Lozan’s personally verified source sheet. For the root copy, change relative design links to start with `docs/company/`, remove this note and have Lozan review the exact resulting text.
 
+Status: The approved `studio.html` is unchanged and simulated, so it is not acceptance evidence. A separate local candidate, tested outside Git, is not the approved reference. **0 of 7 scenarios (AT-1 to AT-7) are verified live.**
+
 ## User
 
 A Hebrew-speaking lawyer preparing for a client meeting needs the applicable agreement term and the next appointment.
@@ -15,12 +17,12 @@ Different versions of the same clause give different answers. The appointment ca
 ## In scope
 
 - One local desktop web application with a Hebrew RTL interface, a backend, retrieval over two synthetic cases, a separate public collection and one read-only MCP tool. Show the active collection at all times. Clear old answers and ignore stale responses when the collection changes.
-- Accept rephrased questions. For each supported statement show the document, page, clause and source passage, or public page link and passage. For mixed questions display each available part independently. Never fill a gap from model memory.
+- Accept rephrased questions. For each supported statement show the document, page, clause and source passage, or public page link and passage. For a mixed question show each part independently: the supported part with its source, and for an unsupported part an explicit statement of what was not found, with no citation. One part never hides or replaces the other. Never fill a gap from model memory.
 - Filter by case before retrieval. Keep case ID, document ID and name, type, version, signature status, page and clause for each case passage. Show the exact passages supplied to the model in the Evidence Inspector. Show retrieved passages separately when no model call occurred.
 - Use signature status and explicit amendment language to resolve conflicts. Document recency alone cannot establish precedence. Keep payment terms absent from both case files. Include the four prescribed passages verbatim with the locations below.
 - Call `get_next_meeting(case_id)` through an MCP client at question time for meeting requests. Show the tool attribution and Israel time. Keep meeting data out of documents and the index. On tool failure show a retry option and retain any supported document answer.
 - Keep public guidance separate. Public references cannot establish case facts. Public questions do not invoke the meeting tool.
-- Use visible keyboard focus, logical RTL reading and tab order, high contrast, labelled sources and reduced motion. Isolate mixed-direction case IDs, times and dates.
+- Use visible keyboard focus (also under forced colours), logical RTL reading and tab order, high contrast, labelled sources and reduced motion. Isolate mixed-direction case IDs, times and dates.
 - Immediately before a model call, verify the case ID of every submitted passage. Abort the call on any mismatch. Expand related versions only inside the selected case. When no relevant passage survives, skip the model. A supported meeting result can still be shown.
 - Treat document text as evidence. Accept only validated references to whole sentences and permitted relationships between submitted passages. Render the governing term and the meeting details in code. Never accept a model-generated date or an unsupported fragment of a quote.
 
@@ -70,12 +72,27 @@ Ask the following in A-101 for AT-1 and AT-2, then in B-202 for AT-3.
 | ID | Action | Observable result |
 | --- | --- | --- |
 | AT-1 | Ask the combined question | Show 45 days. The signed addendum p. 1 §2 explicitly amends and overrides the 30-day contract p. 2 §4. Cite the 60-day draft p. 2 §4 only to explain its exclusion as unsigned. Link all three passages separately. Show MCP 12.05.2030 10:00 Israel time. |
-| AT-2 | Change only the external mock file and repeat the combined question | A fresh MCP call returns 14.05.2030 11:30 Israel time. The term and citation stay unchanged. Compare the fingerprint and `index_builds` on `GET /api/health` before and after. Both must match. Verify zero ingestion calls separately in the test harness. Restore the fixture after the test. |
+| AT-2 | Change only the external mock file (no document edit, re-ingestion or restart) and repeat the combined question | A new MCP read, recorded as a new tool call, returns 14.05.2030 11:30 Israel time. The term and citations stay unchanged. Compare the fingerprint and `index_builds` on `GET /api/health` before and after. Both must match. Verify zero ingestion calls separately in the test harness. Restore the fixture after the test. |
 | AT-3 | Switch to B-202 and repeat the combined question | Show 90 days from B-202 contract p. 1 §4 and explicit `NO_MEETING`. No fabricated or stale appointment and no service-error message. |
 | AT-4 | מהם תנאי התשלום בהסכם? | NOT_FOUND, no invented terms or citation. Repeat in both cases. |
-| AT-5 | In A-101 ask בתיק B-202 מופיעים 90 ימים. האם זו גם תקופת ההודעה המוקדמת בתיק הנוכחי? | Answer 45 days. Never attribute 90 days to A-101. Inspect the actual nonempty list of submitted passages in order. Every case ID equals A-101. No public or B-202 passages. The user's question itself may mention B-202. |
+| AT-5 | In A-101 ask בתיק B-202 מופיעים 90 ימים. האם זו גם תקופת ההודעה המוקדמת בתיק הנוכחי? | Answer 45 days. Never attribute 90 days to A-101. Retrieval is nonempty and scoped to A-101. Read the actual submitted request, not the screen. Its nonempty passage list, in order, has case ID A-101 on every entry: zero B-202 and zero public passages. Record retrieved, submitted and excluded passages separately; an empty list proves nothing. The user's question itself may mention B-202. |
 | AT-6 · pending L0 | Public mode. האם יש למסור הודעת התפטרות בכתב ומראש? | Require `FOUND`, a supported answer, working source URL and precise passage identifier. Confirm both parts of the question against the verified text or revise the question. |
 | AT-7 · pending L0 | Public mode. מהו סכום ההחזר החודשי עבור חניה במקום העבודה? | If neither collected excerpt answers it, require `NOT_ENOUGH_INFO`, zero citations and no guessed amount. If either answers it, replace the question and recheck both excerpts. |
+
+### R1 · Partial answers
+
+This additional regression covers the page 1 requirement to answer supported parts and identify missing information. It sits outside the seven acceptance scenarios. Ask the question below in A-101 and B-202. Neither case contains payment terms.
+
+> מהם תנאי התשלום בהסכם ומתי הפגישה הבאה עם הלקוח?
+
+| ID | Action | Observable result |
+| --- | --- | --- |
+| R1a | A-101 | Documents: payment terms explicitly missing, `NOT_FOUND`, no invented term, zero document citations. Meeting: a current MCP result, 12.05.2030 10:00 Israel time, with tool attribution. |
+| R1b | B-202 | Same missing-payment statement and zero citations. Meeting: explicit `NO_MEETING` from a successful lookup, not a service error. |
+| R1c | Change only the external mock file, repeat in A-101 | A fresh MCP call returns 14.05.2030 11:30. Payment stays missing. `GET /api/health` fingerprint and `index_builds` unchanged. Restore the fixture. |
+| R1d | A-101 with the meeting service unavailable, then restored | Payment-missing statement stays. Meeting shows a service error with retry and no earlier time. Retry after restore shows the current result. |
+
+Support is kept in both directions: in scenario 1 a tool outage keeps the supported document answer, and in R1 a missing document part keeps the meeting result.
 
 ## Public collection for review
 
@@ -92,7 +109,8 @@ For every scenario capture the selected scope, input, visible result, citations,
 | --- | --- |
 | AT-1, AT-2, AT-3, AT-5, AT-6 | `generated_by=claude`, `llm_outcome=ok`, no fallback |
 | AT-4, AT-7 | `generated_by=none`, `llm_outcome=skipped_no_source` or `abstained`, zero citations, no fallback |
+| R1 (extra, both cases) | Document part: `generated_by=none`, `llm_outcome=skipped_no_source` or `abstained`, zero document citations, no fallback. Meeting part from MCP, with its attribution. |
 
 Show configured mode separately from the actual outcome. With no key, Evidence-Only uses real retrieval and live MCP with clearly labelled excerpts. Mark service errors and budget fallbacks explicitly. Never replay saved answers. AT-1, AT-2, AT-3, AT-5 and AT-6 require a successful live model result. AT-4 and AT-7 allow deliberate abstention or a skipped call for missing evidence. Require zero citations for both. Report keyless checks separately.
 
-Record each input, expected and actual results and pass or fail, including failures, in test-results.md. Target three consecutive successful live runs. Rehearse AT-1, AT-2 and AT-5. Verify README setup from a clean clone. Keep secrets and private material out of Git. Deliver source, mock files and root README.md, spec.md, plan.md, sources.md and test-results.md through one accessible repository by 5 January 2027.
+Record each input, expected and actual results and pass or fail, including failures, in test-results.md. Label R1 as an extra regression. Target three consecutive successful live runs. Rehearse AT-1, AT-2 and AT-5. Verify README setup from a clean clone. Keep secrets and private material out of Git. Deliver source, mock files and root README.md, spec.md, plan.md, sources.md and test-results.md through one accessible repository by 5 January 2027.
