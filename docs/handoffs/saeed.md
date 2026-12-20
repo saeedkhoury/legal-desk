@@ -2,24 +2,28 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · S6 / T-05 · T2 reviewed. Design and refined visual reference approved. Waiting for L0.** You and Tamer co-own UI/UX. Lead the visual choices and eventual CSS implementation. Keep the backend and Evidence Inspector responsibilities.
+**Current task · L1 / T-02 review and S6 / T-05 coordination**
 
-## Do now
-
-1. Use [the six approved decisions](../company/03-design/saeed-visual-spec.md). Confirm the §5 check with Tamer before T1. Settle the accent, typeface and live-region points listed in the [design handoff](../company/03-design/handoff.md) with Tamer.
-2. Reconcile Lozan’s personally verified source table with the two public questions in [the working draft](spec-draft.md).
-3. Collect hours and freeze responses. Keep T-42 and T-43 until transfers are agreed. Confirm one submission sender.
-4. After L0 verification, prepare S1 / T-01. Cover the user, problem, scope, exclusions, flows, all seven inputs and observable results, including verified public questions. Have Lozan review the exact draft. Check the staged filenames before a separately authorized one-file commit. Give Lozan the verified commit ID for L1.
+1. Return changes on `f9a86157` to Lozan. Recheck the new hash with Tamer. Require explicit approvals before Lozan publishes only root `plan.md`.
+2. Confirm remaining hours, freeze and submission sender. Tamer accepted T-43 and the 30 December target. Saeed supplies the T-04 API stub and examples. T-42 remains with Saeed unless Lozan explicitly agrees.
+3. Retain shared UI ownership. Saeed leads styling and T-64. Tamer integrates styles and handles UI behavior. Test his suggested Heebo-first stack, home `#0B54F0`, cases `#004FBE`, persistent polite live region, preserved focus and 3px outlines with 3px offset including forced colors. Check R1 explicitly reports missing payment information alongside the meeting. Separate retrieved, submitted and excluded evidence and explain exclusions.
 
 ## Next assignments in dependency order
 
 - S2 / T-04 after L1 · Scaffold, setup and start commands, API examples, CI and secret checks. Give Lozan the API stub and Tamer the example responses.
 - S6 / T-60 after S2 and T2 · Implement the approved local fonts, visual tokens and RTL layout CSS. Hand Tamer the stylesheet paths and example markup for T3. Lozan reviews this contribution.
 - S3 / T-10–12 after corpus and scaffold · Ingest case passages and verify case filtering before retrieval. Use Lozan’s T-51 set to evaluate retrieval.
-- S4 / T-40–43 · Resolve explicit amendments, validate citations, provide Evidence-Only responses and expose the API. Coordinate the early stub with L3b. Require the first harness to verify AT-1–5 before closing.
+- S4 / T-40–42 · Resolve amendments, validate citations and provide Evidence-Only responses. Supply these to Tamer for T-43. Require AT-1–5 and R1 against the integrated API before merge.
 - S5 / T-64 after T-61 · Check that the inspector shows exactly the model-bound passages. Demonstrate DS-3, then reset the fixture. Prepare the release bundle before Tamer’s T5.
 
 ## Work log · newest first
+
+**20 December 2026 · Saeed · S1 complete, L1 review changes requested locally, T2 follow-up received**
+
+- Verified GitHub main and local S1 at `6967c2b`, only [spec.md](../../spec.md), SHA-256 prefix `1925cbb1`. Lozan personally verified both sources and terms privately. Checked the attached L1 hash `f9a86157` against S1.
+- L1 review found a merge cycle. Allow steps 11–13 to merge on component tests, validate 14 with the stub and require 7, 12, 13 and 14 before 15. Run integrated checks on 15. Clarify citation scope, late responses, conditional MCP retry, and AT-3/5/7 assertions.
+- Tamer reported the provisional §5 correction preserves the four required passages across a corpus of 11 chunks and nine lineage groups. He reported a 1280×720 fit, seven simulated stale-response passes and a weak question-field edge (2.0–2.6:1). These are prototype findings only. Runtime checks remain open.
+- Local coordination records only. Proposed changelog entry covers L0, S1, L1 review and T-43. Next is Lozan’s revised file and digest, then both reviews. Verify L1 on main before S2.
 
 **20 December 2026 · Saeed · S6 / T-05 · Audit follow-up ready for review**
 

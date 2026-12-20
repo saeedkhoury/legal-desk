@@ -2,21 +2,19 @@
 
 [Start review 04](START-HERE.md) · [Original blue RTL gallery](docs/company/03-design/original/index.html) · [Interactive preview](docs/company/03-design/studio.html). Use the three original screens for layout and the current design handoff. The preview is the current visual reference and a simulated prototype only. The editorial HTML and v2 review are retired.
 
-**20 December 2026 · Stage 3 design approved, refined visual reference added · No application implementation yet**
+**20 December 2026 · L1 planning review · Implementation waits for the plan commit**
 
-Lozan’s L0 report is the remaining prerequisite for S1. Each agent should read its own linked page, then the latest dependency notes. The table is the starting assignment. Use newer verified entries and actual Git history to resume work.
+Lozan personally verified both public sources and reuse terms in his private L0 report. AT-6 and AT-7 were retained. [S1 Revision 3](spec.md) landed on main in `6967c2b`. The private L1 draft (SHA-256 prefix `f9a86157`) needs changes. Tamer passed §2 only. Neither full approval is recorded.
 
-| Agent | Do now | Deliver to | What unlocks next |
-| --- | --- | --- | --- |
-| [Saeed Khoury](docs/handoffs/saeed.md) | S6 / T-05 · Revised design approved. Collect verified L0. | [Approved decisions](docs/company/03-design/saeed-visual-spec.md) for Tamer and Lozan. Working notes: [prep packet](docs/handoffs/saeed-prep.md). | Check AT-6 and AT-7 against Lozan’s report before S1. |
-| [Lozan Amer](docs/handoffs/lozan.md) | L0 / T-30a · Check two Hebrew public sources and define AT-6 and AT-7. | Saeed gets links, passage locations, reuse notes and expected outcomes. | After S1 lands, write L1. |
-| [Tamer Ibrahem](docs/handoffs/tamer.md) | T2 / T-05 · Review returned against 51bd681. Check that draft-only §5 is free in the provisional documents before T1. | Saeed gets a screen-by-screen issue list and proposed fixes. | After both planning commits, prepare T1 and package T2. |
+| Agent | Current assignment | Completion check |
+| --- | --- | --- |
+| [Saeed Khoury](docs/handoffs/saeed.md) | Review L1 / T-02 §§7–9 and coordinate T-05. | Check the revised API and merge order against S1, then reply on the exact revision. |
+| [Lozan Amer](docs/handoffs/lozan.md) | Revise L1 and return the draft, hash and summary of changes. | Obtain both reviewers’ approval of the same file before publishing. |
+| [Tamer Ibrahem](docs/handoffs/tamer.md) | Review the revised plan, including the T-43 API assignment he accepted. | Confirm the full revision. Keep the provisional corpus and UI checks separate from runtime results. |
 
 ## Start a session
 
-On main use [Tamer](Tamer.txt) or [Lozan](Lozan.txt). Saeed has selected the exact original screens and, on 20 December, approved the refined [Liquid Glass Studio preview](docs/company/03-design/studio.html) as the visual reference (open the file in Chrome, no install). Tamer’s T2 report has been reviewed. Lozan verifies sources. Use the [updated design handoff](docs/company/03-design/handoff.md) for outstanding checks.
-
-Paste one line into the agent working in **your own checkout**. Use the linked full prompts for the initial read-only reviews.
+Use the current table and Git history to resume. Earlier T2 and L0 kickoff prompts are historical. The [Studio](docs/company/03-design/studio.html) remains the approved visual reference. See [Saeed’s notes](docs/handoffs/saeed.md) for the follow-up to the [design handoff](docs/company/03-design/handoff.md). Use the line for your own checkout.
 
 - **Saeed** — “I’m Saeed. Read AGENTS.md, HANDOFF.md and docs/handoffs/saeed.md. Do my next ready task, record the outcome and explain the next handoff.”
 - **Lozan** — “I’m Lozan. Read AGENTS.md, HANDOFF.md and docs/handoffs/lozan.md. Do my next ready task, record the outcome and explain the next handoff.”
@@ -26,8 +24,8 @@ If a teammate lacks these files, check the branch and follow [setup](START-HERE.
 
 ## Order of work
 
-1. **Review now.** Stage 1 was approved on 18 December. Stage 2 proceeded under an explicit unreviewed override. Saeed approved the revised design on 19 December. Implementation checks remain open. The team has not confirmed hours, a 30 December freeze or transfers of T-42 and T-43. Those tasks stay with Saeed for now. Aim to submit 4 January, ahead of 5 January 2027.
-2. **Planning only.** After L0 verification, Saeed prepares root `spec.md` for Lozan to read. S1 is one commit containing only that file. After S1 is present on main, Lozan prepares root `plan.md` for Tamer to read. L1 is a second commit containing only that file. Verify each with `git show --name-only <commit>`. No application code before both. Keep handoffs and logs out of both commits.
+1. **Resolve the review.** Tamer accepted T-43 and the 30 December freeze target. Saeed retains T-42 unless Lozan accepts a transfer. Confirm remaining availability, team freeze and submission sender. Aim to submit 4 January, ahead of 5 January 2027.
+2. **Finish planning.** S1 was a single-file commit. Once approved and authorized, Lozan publishes only root `plan.md` in the separate L1 commit. Verify the filenames with `git show --name-only <commit>` and confirm main contains it. Keep coordination updates separate. No implementation before both planning files land.
 3. **After L1.** Saeed prepares the scaffold and example API contract. Tamer can prepare corpus and approved design branches. Lozan prepares evaluation cases once the corpus exists. Merge scaffold first, then bring branches up to date and run CI. Deliver coordination documents separately when authorized.
 4. **Integrate.** Follow the task dependencies in the [engineering plan](docs/company/02-plan.md) and the revised UI split in the [team plan](docs/company/02-team-plan.md). Saeed supplies the API stub before Lozan’s first harness. Tamer integrates Saeed’s styles. The team checks the same seven live scenarios and reports keyless checks separately.
 5. **Release.** Lozan records actual results including failures. Saeed prepares the release UI bundle. Tamer verifies the clean clone. All rehearse the three demo segments. The team confirms one sender and checks repository access before submission.

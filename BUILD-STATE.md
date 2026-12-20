@@ -3,7 +3,7 @@
 - Project type(s): Web (Hebrew RTL React/Vite UI) + System (Python backend, RAG, MCP server)
 - Track: Product (stages 0 and 8 skipped; 7 compressed to a submission checklist; 9 dropped)
 - Stage 3 Design approved by Saeed on 2026-12-19. Stage 2 advanced under an unreviewed override on 2026-12-18.
-- Next step · [Team handoff](START-HERE.md). Tamer’s T2 review against 51bd681 is incorporated. Await Lozan’s verified L0 sources and AT-6/7 before S1. Commit spec.md and plan.md separately before implementation. Confirm hours, proposed 30 December freeze and transfers separately.
+- Next step · [L1 review](HANDOFF.md). L0 privately verified. [S1 Revision 3](spec.md) published at `6967c2b`. Lozan revises the draft before Saeed and Tamer review it again. Tamer accepted T-43 and the 30 December target. T-42 stays with Saeed pending agreement.
 - Last updated: 2026-12-20
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet (opus for stage 2)
@@ -85,18 +85,18 @@ Stage 3 checklist:
 - [x] Visual spec labels values as measured, derived, estimated or proposed.
 - [x] T2 review received and reconciled.
 - [x] D-1 to D-6 approved by Saeed.
-- [x] No application code, root `spec.md` or root `plan.md` exists.
+- [x] S1 published alone. Application work waits for the separate root `plan.md` commit.
 - [ ] Overlay of the built screens against the PNGs (nothing is built yet).
 - [ ] 1280 × 720 and 1440 × 900: answer, citation and meeting visible without scrolling, checked on a real screen and projector.
 - [ ] Contrast, focus and keyboard checks on the built UI (placeholder grey fails AA in the reference; spec proposes `#6B7280`).
 - [ ] States with no reference (hover, focus, loading, retry, missing evidence, no meeting, MCP unavailable, B-202, public results, Evidence-Only) and the Evidence Inspector reviewed by Tamer.
-- [ ] Hebrew typeface chosen, licence checked and self-hosted (D-2). The prototype embeds Heebo (OFL) but lists the system font first on case screens.
-- [ ] Case-screen accent settled: `#004FBE` in the prototype against D-3 `#0B54F0`.
-- [ ] Live-region pattern for the loading-to-answer swap decided (Tamer).
-- [ ] Prototype fallbacks (reduced motion, reduced transparency, higher contrast, forced colors) tested in a browser. Only read from the CSS so far.
-- [ ] Lozan's L0 verified before S1.
+- [ ] Evaluate Tamer’s recommendations on the built UI. Check Heebo first across platforms and verify licensing. Test home `#0B54F0`, case `#004FBE`, a persistent polite live region and preserved focus.
+- [ ] Retest the question field in normal and forced colors. Tamer measured 2.0–2.6:1 on one edge. Check 3px outlines with 3px offset and test reduced motion, transparency and higher contrast.
+- [ ] Verify explicit R1 missing-payment text beside the meeting and separate retrieved, submitted and excluded evidence views with reasons for exclusions.
+- [x] Lozan reported personal verification of both sources and reuse terms before S1. The report stays private.
+- [x] Tamer confirmed §5 was free in both original A-101 documents and passed §2 of draft `f9a86157`. Validate the provisional corpus at runtime after L1.
 
-Next: Lozan finishes L0 and defines AT-6 and AT-7. Then Saeed writes root `spec.md` (S1, single-file commit), then Lozan writes root `plan.md` (L1, single-file commit). No implementation before both.
+Next up is Lozan’s revised L1. Resolve the API and test dependencies in [Saeed’s review notes](docs/handoffs/saeed.md) before publication.
 
 ## Stage 2 decisions (gate advanced by override)
 - 2026-12-18: Stack and shape (ADR-001), separate MCP process over streamable HTTP with a stdio fallback (ADR-002), file-based KB with a case-filtered in-process index (ADR-003), local ONNX embeddings with a lexical hybrid, **provisional** until the pre-registered experiment (ADR-004), evidence-first answering where code decides facts and Claude narrates (ADR-005), clean-clone launcher `dev.py` with Python 3.11 to 3.13 and a prebuilt UI at the release candidate only (ADR-006), Haiku 5.5 for development and Sonnet 5.5 for final runs with a cost guard (ADR-007).
