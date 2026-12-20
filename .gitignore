@@ -1,6 +1,10 @@
 # macOS
 .DS_Store
 
+# Per-developer Claude preferences and worktrees
+.claude/settings.local.json
+.claude/worktrees/
+
 # Teacher's course brief: course material containing a private contact address. Keep local only.
 docs/brief/
 

@@ -4,6 +4,8 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 
 ## Team review · 20 December 2026
 
+- S6 / T-05 · Completed [Claude setup](docs/claude-setup.md) with Pro-build and nine licensed ECC skills alongside eleven Legal Desk workflows. Updated [Tamer's prompt](Tamer.txt) and [Lozan's prompt](Lozan.txt). Command discovery passed with isolated settings. Tested the pinned Spec Kit initializer outside the project for Stage 4.
+
 - S6 / T-05 handoff support · Extended the [skill catalog](SKILLS.md) from five to eleven project workflows: `desk-glass` (web styling against the approved Studio), `desk-rag`, `desk-mcp`, `desk-spec`, `desk-publish` and `desk-doctor`. All are read-only by instruction. SKILLS.md, AGENTS.md, CLAUDE.md, HANDOFF.md and both teammate prompts now link [docs/claude-setup.md](docs/claude-setup.md) for the one-time setup, and the prompts give exact commands. Evidence: structural checks and link checks only; no live model run and no teammate machine tested. Spec Kit initialization stays at Stage 4. L0 and T2 stay read-only. No application, `spec.md` or `plan.md`.
 
 - S6 / T-05 handoff support · Added the [skill catalog](SKILLS.md) and five Claude Code project workflows for assignment checks, public evidence, design review, acceptance checks and session handoffs. Claude Code listed all five during local initialization. Task ownership and planning order stay unchanged.

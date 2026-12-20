@@ -1,25 +1,16 @@
-Use https://github.com/saeedkhoury/legal-desk.git on branch main. If you have no checkout, clone that branch into a fresh folder without disturbing existing work. On an existing clean main branch, fetch origin and fast-forward only. Read from the remote branch directly if you have only GitHub access. No pushes or shared edits.
+I’m Lozan. Use https://github.com/saeedkhoury/legal-desk.git on main. Preserve all existing local work. On a clean main branch in this repository, run git pull --ff-only origin main. Otherwise use a fresh clone in a new folder. Never reset or stash another person’s work. Report the reviewed SHA and verify it against origin/main. If only GitHub access is available, review main there and identify untested local checks.
 
-Run these in the project root. Stop and report if any step fails or the two commits differ:
-  git clone --branch main https://github.com/saeedkhoury/legal-desk.git legal-desk-review    (only if you have no checkout; then cd legal-desk-review)
-  git fetch origin main
-  git status -sb
-  git merge --ff-only origin/main    (only if the branch is clean)
-  git log -1 --oneline
-  git rev-parse HEAD origin/main     (both lines must match; report the commit as the reviewed commit)
+Start a fresh Claude Code session in the repository root. Read HANDOFF.md first, then AGENTS.md, docs/claude-setup.md and SKILLS.md. Use only the review section of setup. No plugin installation, Spec Kit initialization or application API key is needed. Run /desk-doctor Lozan. If slash commands are unavailable, follow each matching .claude/skills/<name>/SKILL.md directly with the same arguments. Keep all findings in chat.
 
-Set up Claude Code once by following docs/claude-setup.md. Run only the commands that file lists, in its order. Do not initialize Spec Kit; that waits for Stage 4. If the file is not on your checkout, say so, report setup as pending and continue by opening the linked SKILL.md files directly. Then open Claude Code in the project root and run:
-  /desk-doctor Lozan
-Choose workflows from SKILLS.md. The skills only read and report. They never edit, commit, push or message.
-
-I’m Lozan. Do L0 / T-30a research only. Read START-HERE.md, AGENTS.md, HANDOFF.md, SKILLS.md, docs/handoffs/lozan.md, docs/handoffs/spec-draft.md and docs/company/01-traceability.md. Return findings in chat without edits, ingestion, code, commits or publishing. Run, in order:
+Do L0 / T-30a research only. Read START-HERE.md, AGENTS.md, HANDOFF.md, SKILLS.md, docs/handoffs/lozan.md, docs/handoffs/spec-draft.md and docs/company/01-traceability.md. Return findings in chat without edits, ingestion, code, commits or publishing. Run, in order:
   /desk-next Lozan
   /desk-sources Lozan L0
   /desk-checks Lozan AT-6 AT-7
-  /desk-handoff Lozan L0
 
 Open both Hebrew candidate links in my handoff. For each give publisher, title, URL, actual access date, section, exact passage boundaries and reuse evidence. If reuse is unclear, give a link and local reconstruction instructions. Mark inaccessible or unconfirmed details pending. Separate agent checks from my personal verification. Use section 3.1 of docs/handoffs/saeed-prep.md as the blank sheet to fill in chat.
 
 Validate AT-6 with an exact Hebrew question, supported expected answer and precise public citation. Check AT-7 against both selected excerpts. Expect NOT_ENOUGH_INFO and zero citations. Replace the question if either passage answers it. Keep case materials and MCP out of public mode.
 
 Return one report for Saeed with a source table, both test rows, any draft corrections, checks still needed from me, blockers, next action and a proposed changelog entry. Leave hours and T-42 to me. Wait for spec.md on main before L1.
+
+Close with /desk-handoff Lozan L0. Include the dated log entry in chat. Leave the repository unchanged.

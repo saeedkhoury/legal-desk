@@ -24,9 +24,9 @@ These are read-only workflows by instruction. They grant no extra permissions. T
 
 ## Shared setup
 
-Set up Claude Code once per machine by following [docs/claude-setup.md](docs/claude-setup.md). It is the only place for setup commands, project-local skills, the Claude plugin set and the Spec Kit CLI instructions. Run only the commands that file lists, in its order. Then open Claude Code in the project root and run `/desk-doctor <your name>` to see what is present and what is missing. Spec Kit is initialized at Stage 4 (the scaffold, S2 and T-04). Do not run its init command earlier.
+Read [the setup guide](docs/claude-setup.md) and run `/desk-doctor <your name>` in a fresh session. There are 21 shared commands. The eleven desk workflows above cover the course tasks. The [bundled skills table](docs/claude-setup.md#what-a-clone-includes) lists Pro-build and nine ECC skills. Pro-build and the native Liquid Glass skill are manual. Use `/desk-glass` for the website. The full ECC plugin is optional. Spec Kit initialization belongs to Stage 4, after both planning commits.
 
-If the setup file is not on your checkout yet, run `git fetch origin main` and `git merge --ff-only origin/main`, then read it again. A project command that does not appear after setup can still be followed by opening its linked SKILL.md and giving the same input in plain language.
+On a clean main branch, update with `git pull --ff-only origin main`. Otherwise use a fresh clone. If a command is unavailable, read its SKILL.md directly with the same input.
 
 ## Current review round
 
@@ -42,7 +42,6 @@ These names were found in Saeed's personal skills directory. Availability varies
 
 | Skill | Job and when to use it |
 | --- | --- |
-| `pro-build` | Coordinate a planned stage transition. Resume the recorded stage without repeating kickoff. |
 | `using-superpowers` | Review the personal workflow conventions at session start. |
 | `brainstorming` | Explore an unresolved product choice before agreeing on requirements. |
 | `writing-plans` | Break approved requirements into steps. Lozan owns the L1 deliverable. |

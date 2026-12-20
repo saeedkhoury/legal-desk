@@ -21,6 +21,13 @@
 
 ## Work log · newest first
 
+**20 December 2026 · Saeed · S6 / T-05 · Shared setup ready for review**
+
+- Completed the setup referenced by `b7cdfef`. The [guide](../claude-setup.md) covers bundled Pro-build, nine ECC skills with licenses, optional full ECC and pinned Spec Kit setup. Updated both prompts, fixed three YAML descriptions and distinguished web styling from the native reference.
+- Claude Code discovered all 21 commands with isolated settings. Checked metadata, links, prompt commands and four protected planning hashes. The pinned Spec Kit CLI generated nine commands in a disposable directory. No live model tests or teammate machines checked.
+- Delivery is the separately authorized environment update on main. No teammate messages sent. No root planning files or application code changed. This resolves the setup dependency in the earlier entry below.
+- Tamer returns the T2 and §5 review. Lozan returns the personally verified L0 sheet. Saeed reconciles AT-6 and AT-7 before S1. Spec Kit initialization remains with S2 at Stage 4.
+
 **20 December 2026 · Saeed's agent · S6 / T-05 handoff support · Shared Claude environment published**
 
 - **What changed and why.** Added six read-only project workflows next to the five existing ones: `desk-glass` (web styling against the approved Studio, never iOS), `desk-rag`, `desk-mcp`, `desk-spec` (S1, L1 and the Stage 4 Spec Kit gate), `desk-publish` (pre-commit readiness) and `desk-doctor` (checks a checkout against docs/claude-setup.md). SKILLS.md lists all eleven and has a "Shared setup" section. SKILLS.md, AGENTS.md, CLAUDE.md and HANDOFF.md link [docs/claude-setup.md](../claude-setup.md). Tamer.txt and Lozan.txt now give the exact sync commands, the one-time setup step and the desk commands, with T2 and L0 still read-only.

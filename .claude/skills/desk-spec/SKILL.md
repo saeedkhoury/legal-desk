@@ -1,6 +1,6 @@
 ---
 name: desk-spec
-description: Check Legal Desk planning deliverables: S1 spec.md, L1 plan.md, the single-file commit rules, the brief's required sections and the Spec Kit feature flow, without writing either file.
+description: "Check Legal Desk planning deliverables: S1 spec.md, L1 plan.md, the single-file commit rules, the brief's required sections and the Spec Kit feature flow, without writing either file."
 ---
 
 Read HANDOFF.md first, then AGENTS.md and the assigned member's file under docs/handoffs/. Use the confirmed owner and requested scope from the conversation or this input — $ARGUMENTS

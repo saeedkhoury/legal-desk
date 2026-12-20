@@ -1,6 +1,6 @@
 ---
 name: desk-mcp
-description: Review the Legal Desk MCP server and meeting flow: one read-only get_next_meeting tool, no cache, Israel-time output, failure handling and the AT-2 date-change freshness test.
+description: "Review the Legal Desk MCP server and meeting flow: one read-only get_next_meeting tool, no cache, Israel-time output, failure handling and the AT-2 date-change freshness test."
 ---
 
 Read HANDOFF.md first, then AGENTS.md and the assigned member's file under docs/handoffs/. Use the confirmed owner and requested scope from the conversation or this input — $ARGUMENTS
