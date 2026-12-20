@@ -21,6 +21,13 @@
 
 ## Work log · newest first
 
+**20 December 2026 · Saeed · S6 / T-05 and T-01 preparation · Ready for team review**
+
+- Addressed C1–C9 in [the working draft](spec-draft.md). Kept AT-6 and AT-7 provisional and removed an unverified access date. Recorded C10 measurements, simulated scope changes and a tested forced-colours focus proposal in [the prep packet](saeed-prep.md#6-browser-findings-for-tamer).
+- Checked all four Hebrew passages and their locations against page 2 after normalizing PDF whitespace, direction markers and column breaks. Matched the two meeting timestamps. Verified 21 skills, protected planning hashes and the Studio digest. Browser tests used Chrome 159. Screen readers, reduced transparency, a physical projector, live retrieval and MCP remain untested.
+- This handoff covers only the draft, prep packet and this log. The approved preview and root deliverables remain unchanged. Tamer’s design feedback is independent of S1. T-42 and T-43 stay with Saeed.
+- Next, send the focus reproduction in §6 to Tamer. After Lozan personally verifies both source rows, reconcile AT-6 and AT-7, prepare S1 and request review of the exact text. Keep all preparation files separate from that commit.
+
 **20 December 2026 · Saeed · S6 / T-05 · Shared setup ready for review**
 
 - Completed the setup referenced by `b7cdfef`. The [guide](../claude-setup.md) covers bundled Pro-build, nine ECC skills with licenses, optional full ECC and pinned Spec Kit setup. Updated both prompts, fixed three YAML descriptions and distinguished web styling from the native reference.

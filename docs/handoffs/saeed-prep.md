@@ -2,7 +2,7 @@
 
 [My log](saeed.md) · [Design handoff](../company/03-design/handoff.md) · [Visual spec](../company/03-design/saeed-visual-spec.md) · [Working draft](spec-draft.md) · [Traceability](../company/01-traceability.md) · [Architecture](../company/02-architecture.md)
 
-**20 December 2026 · Working notes for team review.** Tamer and Lozan have yet to review these proposals. T-42 and T-43 stay with Saeed. Section 2 lists edits to consider for S1. Section 5 adds a separate browser check and workload calculation.
+**20 December 2026 · Working notes for team review.** Tamer and Lozan have yet to review these proposals. T-42 and T-43 stay with Saeed. Section 2 records the draft review. See section 6 for prototype checks and the handoff to Tamer. Section 5 adds a separate browser check and workload calculation.
 
 ---
 
@@ -85,15 +85,15 @@ The preview has two `role="status"` elements and no `aria-live` for the answer s
 
 Studio uses a sliding gradient pill and a blue active label at weight 640. Inactive labels use weight 480. The earlier D-5 selection bar is absent. Test the active state with reduced transparency and forced colours. Discuss an underline or bar with Tamer if the selection is hard to distinguish.
 
-### 1.9 Checks still to run (not run in this session)
+### 1.9 Verification status · 20 December
 
 | Check | How | Expected from the CSS | Result |
 | --- | --- | --- | --- |
-| Reduced motion | DevTools, Rendering, emulate `prefers-reduced-motion: reduce` | No animation, transition or pointer light | ☐ |
+| Reduced motion | DevTools, Rendering, emulate `prefers-reduced-motion: reduce` | No animation, transition or pointer light | Zero active animations and hidden sidebar light. Pointer tracking untested. |
 | Reduced transparency | Same panel, `prefers-reduced-transparency: reduce` | Solid `#F6F9FF`, 1 px `#40526A` border, no blur, aurora hidden | ☐ |
-| More contrast | Same panel, `prefers-contrast: more` | Same solid fallback | ☐ |
-| Forced colours | Same panel, `forced-colors: active` | **No rule exists.** Check native borders, selection cues and focus before proposing overrides. | ☐ |
-| Keyboard walk | Tab from the page start through every screen | Visible ring on every stop; Enter opens a citation; Escape closes and returns focus | ☐ only the answer screen was walked |
+| More contrast | Same panel, `prefers-contrast: more` | Same solid fallback | Verified on sidebar and question field |
+| Forced colours | Same panel, `forced-colors: active` | Visible focus independent of shadows | Field ring missing. See §6. |
+| Keyboard walk | Tab from the page start through every screen | Visible ring on every stop; Enter opens a citation; Escape closes and returns focus | Partial. Input, send, citation and source return checked |
 | Screen reader | VoiceOver, Safari or Chrome | Region announces searching, ready, failed | ☐ |
 | Browsers and widths | Firefox, Safari, 1024 and 1920 wide | Layout holds | ☐ |
 | Projector | The real device | Citation and meeting visible at about 600 px of height | ☐ |
@@ -104,13 +104,13 @@ Earlier measurement: answer, citation and meeting were fully visible at 1440×87
 
 ## 2. Audit of the working draft (AT-1 to AT-5)
 
-**Sources checked.** The teacher's brief (read from page images, pages 1 to 4, this session), [01-traceability.md](../company/01-traceability.md), [01-prd.md](../company/01-prd.md), [02-architecture.md](../company/02-architecture.md). Line numbers refer to [spec-draft.md](spec-draft.md). The draft stays untouched; apply these yourself.
+**Sources checked.** The teacher's brief (read from page images, pages 1 to 4, this session), [01-traceability.md](../company/01-traceability.md), [01-prd.md](../company/01-prd.md), [02-architecture.md](../company/02-architecture.md). Line numbers below refer to the draft at commit `e6ca309`. C1–C9 are addressed in the [working draft](spec-draft.md). C10 measurements appear in §6. No approved design file changed.
 
 ### 2.1 What agrees
 
 AT-1 to AT-5 align with the first five scenarios in the brief and the traceability rows on questions, values and passage locations (addendum p. 1 §2, contract p. 2 §4, draft p. 2 §4, B-202 p. 1 §4). The `+03:00` offset is right for 12.05.2030 and 14.05.2030 (checked with Python zoneinfo, and it matches the architecture). AT-4 and AT-7 carry NOT_FOUND and NOT_ENOUGH_INFO with no citation, as architecture requires.
 
-### 2.2 Ready-to-apply corrections
+### 2.2 Original review and disposition
 
 | # | Line | Correction | Why / reference |
 | --- | --- | --- | --- |
@@ -127,10 +127,9 @@ AT-1 to AT-5 align with the first five scenarios in the brief and the traceabili
 
 ### 2.3 Unverified assumptions to keep flagged
 
-- **Source dates (line 50).** "Accessed 19 December 2026" is a claim, not a record. Lozan writes the real access date when he opens each page.
-- **Source passages (lines 52 and 53).** The Kol Zchut bullet under תהליך מימוש הזכות and the BTL dismissal bullet are Saeed's locations. Whether the pages exist as named, whether the bullets say what AT-6 needs, and the reuse terms are all unverified until L0.
-- **AT-6 outcome (line 45).** "Answer affirmatively" assumes the passage supports an affirmative answer. Re-state it from the verified passage.
-- **AT-7 outcome (line 46).** "Neither selected passage specifies a parking reimbursement" must be checked against the whole retrieved passages, not only the chosen bullets.
+- **Sources.** The working draft now omits the unverified access date. Lozan must confirm each page, precise excerpt, actual date and reuse conditions.
+- **AT-6.** Check whether the selected passage supports both writing and advance notice. Preserve the source URL and passage identifier.
+- **AT-7.** Check the parking question against both complete excerpts. Replace it if either supplies an answer.
 - **Hours, freeze, ownership, sender.** The team has not confirmed about 14 hours per person per week, a Wednesday 30 December freeze, T-42 and T-43 transfers or the single sender. The plan keeps them with Saeed.
 - **Brief details.** The submission email's address is printed on page 4 of the brief and must not be copied into any repo file.
 
@@ -189,7 +188,7 @@ Saeed sends these himself. Each asks for a written answer and records nothing as
 | --- | --- | --- |
 | Lozan | L0 is pending. | Fill 3.1 and return the verified links, passages, reuse notes and expected AT-6 and AT-7 outcomes to Saeed. |
 | Tamer | Follow-up and §5 check pending. | Work through 3.2 and the three design points; decide the live-region pattern. |
-| Saeed | Only verified L0 blocks S1. | Reconcile AT-6 and AT-7, review C1–C9, prepare root `spec.md` with root-relative links, and have Lozan read the exact draft before a separate one-file commit. Keep C10 with Tamer. |
+| Saeed | Only verified L0 blocks S1. | Reconcile AT-6 and AT-7, use the updated draft, prepare root `spec.md` with root-relative links, and have Lozan read the exact draft before a separate one-file commit. Keep C10 with Tamer. |
 
 ## 5. Saeed’s cross-check · 20 December 2026
 
@@ -203,3 +202,35 @@ Saeed sends these himself. Each asks for a written answer and records nothing as
 At the proposed 24 h each over 18–29 December, even the transfer scenario puts Saeed 3.5 h over and Lozan 0.5 h over. Before choosing a freeze, each person should subtract finished tasks, re-estimate partial tasks and compare remaining work with actual available hours from today. No transfer or freeze change is confirmed.
 
 **Studio only, commit `32ccb9c`.** In the in-app browser at a measured 1280 × 720 CSS viewport, the A-101 combined question showed 45 days, the signed citation and the meeting. Their lower edges were approximately 251, 380 and 571 px. Document width was 1280 px. Enter on the citation opened the highlighted addendum. Escape returned focus to the signed version, then a second Escape returned it to the citation. On solid `#F6F9FF`, the case search ring `#2471DC` calculates to 4.45:1 and the landing form outline `#1454CD` to 6.26:1. These measurements do not establish contrast over every animated background or test a real model or MCP server.
+
+## 6. Browser findings for Tamer
+
+On 20 December 2026, tested the unchanged [Studio preview](../company/03-design/studio.html) served locally in an isolated Chrome 159 context. These are simulated UI checks. No live model, case index or MCP server was exercised.
+
+| Check | Observation | Next action |
+| --- | --- | --- |
+| **High priority** · 1280 × 720, forced colours active | Tab to the A-101 question input. It matches `:focus-visible`, but the input and form have no outline. The form has no visible border or shadow. Tab again and Send has a 3 px outline. | Saeed to include a focus rule in S6 styling after planning. Tamer to retest keyboard focus in T3. |
+| Result heading | The B-202 answer moves focus to the heading with no outline. | Tamer to choose between retaining focus with a persistent status announcement or moving focus with a visible indicator. Avoid duplicate announcements. |
+| Reduced motion | The active animation count dropped from one to zero. The sidebar light pseudo-element was hidden. | Check pointer movement and transitions on hardware. |
+| More contrast | Both sidebar and question field computed to solid #F6F9FF with #40526A borders and no backdrop filter. The background wall was hidden. | Check reduced transparency independently. |
+| C10 · 1440 × 900 | Landing heading 51 px. Case question heading 56.16 px. Active navigation label #003F9F at weight 640, other labels #101E32 at 480. Studio uses a sliding pill in place of the earlier bar. | Keep measurements distinct. Tamer to assess the selection cue under forced colours before changing D-5. |
+| Switch during loading | Submitted the combined question in A-101 and immediately selected B-202. B-202 remained empty after the simulated delay. Asking again showed 90 days, p. 1 §4 and no meeting. | Repeat after integration with actual out-of-order responses, including A → B → A. |
+| Inspector and public scope | B-202 Inspector identified one simulated passage and one highlight. Switching to public mode removed the mark and displayed the pending source state. | Verify the real submitted list against the captured request after integration. |
+| Local preview asset | The local server returned 404 for the default favicon. The Studio page loaded successfully. | Include an application icon in the future shell if desired. |
+
+**Tested proposal for the forced-colours issue.** A temporary style in the isolated tab restored a solid 3 px system-colour outline with a 3 px offset. With forced colours off, the form's computed outline was unchanged. The temporary rule was removed. The approved file hash is unchanged.
+
+```css
+@media (forced-colors: active) {
+  main form:focus-within {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+}
+```
+
+**Message for Tamer**
+
+> I reproduced a missing keyboard focus ring on the A-101 question field at 1280 × 720 with forced colours enabled. A temporary system-colour outline restored it. Please check this during your T2 review and tell me how you’d handle focus and announcements when an answer arrives. Please include your §5 evidence and flag anything you couldn't verify. No need to edit the preview.
+
+**Once L0 arrives**, compare both rows in §3.1 with the proposed questions and record any changes to wording or scope. Resolve missing or unsupported evidence before creating the root copy. Ask Lozan to review the exact text and record the reviewed revision. Keep this packet and the personal log out of the S1 commit.
