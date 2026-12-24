@@ -1,6 +1,32 @@
 # Legal Desk
 
-A Hebrew RTL assistant for checking case documents and upcoming meetings. Saeed approved the [revised design](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. Lozan verified the sources privately. The team is reviewing the implementation plan. The repository contains the team’s planning documents and visual references. No installation or API key is needed.
+A Hebrew RTL assistant for checking case documents and upcoming meetings. Saeed approved the [revised design](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. Lozan verified the sources privately. The [specification](spec.md) and [implementation plan](plan.md) are on main. This scaffold serves examples for UI and test development. It uses no real documents, index, MCP server, API key or model.
+
+## Run the example API
+
+Use Git, Python 3.12 and uv in a clean clone of the scaffold. Use `python3.12` or Windows `py -3.12` in place of `python` if needed.
+
+```sh
+python dev.py setup
+python dev.py test
+python dev.py start
+```
+
+Setup installs locked dependencies in .venv and a local Git pre-push hook. It refuses to overwrite custom hooks. Open [health](http://127.0.0.1:8000/api/health) and [the interactive API](http://127.0.0.1:8000/docs). In POST /api/ask choose an example, then Try it out and Execute. For R1 try this request.
+
+```json
+{"collection":"case:A-101","question":"מהם תנאי התשלום בהסכם ומתי הפגישה הבאה עם הלקוח?"}
+```
+
+Expect missing payment information and a separate scheduled meeting. Responses marked `is_stub` are examples even when simulating LIVE with `X-Stub-Generation: live`. Use [the contract tests](tests/test_api.py) for exact inputs. Stop with Ctrl+C. The Studio preview below runs separately.
+
+Before pushing a committed branch, run `python dev.py scan-secrets`. The manual check compares against freshly fetched origin/main. The hook checks outgoing branch updates to origin, using main for new branches. An empty range, unsupported ref, shallow history or failed read blocks the push. Review files manually too. This pattern scan cannot detect every secret or private document.
+
+## Planned release behavior
+
+Live mode will send questions and submitted passages to Claude. Use fictional data only. A clean installation will start with Kol Zchut alone and show an incomplete collection. AT-7 requires the additional local National Insurance passage. Once T-30/T-31 ship, open its link in sources.md, go to פיטורים → הודעה מוקדמת של המעסיק על הפיטורים, and copy the first bullet through its final full stop unchanged. Save it with the retrieval date in `data/public/local/btl-dismiss-notice-b1.md`, run `python dev.py sources` and restart. Keep this file out of Git. The sources command is planned for that stage.
+
+## Design references
 
 **[Start here](START-HERE.md)** · [Current assignments and prompts](HANDOFF.md) · [Seven scenarios](spec.md)
 
