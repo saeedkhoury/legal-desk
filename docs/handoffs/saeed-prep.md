@@ -2,7 +2,7 @@
 
 [My log](saeed.md) · [Design handoff](../company/03-design/handoff.md) · [Visual spec](../company/03-design/saeed-visual-spec.md) · [Working draft](spec-draft.md) · [Traceability](../company/01-traceability.md) · [Architecture](../company/02-architecture.md)
 
-**20 December 2026 · Current status (supersedes the earlier "pending" notes below).** S1 is on main in `6967c2b` ([spec.md](../../spec.md), single-file commit). Lozan personally verified both public sources and reuse terms in a private L0 report, and AT-6 and AT-7 were kept. L1 is **not** on main: Lozan's private draft `f9a86157` needs changes and Tamer passed §2 only, so neither full approval exists. Tamer accepted T-43 and the 30 December freeze target. T-42 stays with Saeed unless Lozan agrees, and remaining hours and the single sender are unconfirmed. Use §8 to §11 for live work. Sections 3.1, 3.2, 3.3, 4 and the closing paragraph of §6 predate these events and stay as **historical evidence**.
+**24 December 2026 · Current status.** Both single-file commits are verified on main. S1 is `6967c2b`. L1 Revision 3 is `714081d` with SHA-256 `d32056cc57da29391344b8d29c292e3611825feb415cd51234159df35f54adb1`. Earlier review worksheets are historical. Use §11 and the [current handoff](../../HANDOFF.md) for S2.
 
 *Earlier note, kept for context:* Section 2 records the draft review. See section 6 for prototype checks and the handoff to Tamer. Section 5 adds a separate browser check and workload calculation. Section 2.2a records the page 1 partial-answer follow-up and section 7 lists the remaining deliverables.
 
@@ -341,21 +341,21 @@ All pending, runtime. The approved Studio is simulated and proves none of these.
 **T-04 first PR checklist** (scaffold only, no application logic; scope from [02-plan.md](../company/02-plan.md)).
 
 - ☐ Follow [team plan §7](../company/02-team-plan.md) after L1. Require PR review and block force pushes once authorized. Request Lozan’s review of S2. Require the stable `ci` check only after its first run on main.
-- ☐ `pyproject.toml` and lock, `dev.py`, `.env.example` with no real values
-- ☐ FastAPI skeleton and `GET /api/health` (mode, MCP reachability, fingerprint, `index_builds`)
-- ☐ OpenAPI with example responses for found, `NOT_FOUND`, `NO_MEETING`, a service error and Evidence-Only, plus an executable stub for Lozan and examples for Tamer. Include meeting-only and R1
-- ☐ pytest and ruff pass. CI runs lint, unit tests and the secret scan
-- ☐ `dev.py scan-secrets` and the pre-push hook, fail-closed
-- ☐ `.gitignore` covers the index, local public-source files and `.env`
-- ☐ Verify setup and start on a clean checkout. Document the target initial Kol Zchut-only state and local reconstruction of the BTL passage
-- ☐ Spec Kit initialised at Stage 4 per [docs/claude-setup.md](../claude-setup.md), version pinned and constitution reviewed
+- ☑ `pyproject.toml` and lock, `dev.py`, `.env.example` with no real values
+- ☑ FastAPI skeleton and `GET /api/health` (mode, MCP reachability, fingerprint, `index_builds`)
+- ☑ OpenAPI with example responses for found, `NOT_FOUND`, `NO_MEETING`, a service error and Evidence-Only, plus an executable stub for Lozan and examples for Tamer. Include meeting-only and R1
+- ☑ pytest and ruff pass. CI workflow configured for lint, unit tests and the secret scan. Hosted run pending
+- ☑ `dev.py scan-secrets` and the pre-push hook, fail-closed
+- ☑ `.gitignore` covers the index, local public-source files and `.env`
+- ☑ Verify setup and start on a clean checkout. Document the target initial Kol Zchut-only state and local reconstruction of the BTL passage
+- ☑ Spec Kit initialised at Stage 4 per [docs/claude-setup.md](../claude-setup.md), version pinned. Saeed approved constitution 1.0.0 on 24 December 2026
 - ☐ The PR merges alone, first, before any branch is brought up to date
 
-**Pending decisions** (nothing here is decided).
+**Decisions and open questions**
 
 | Decision | Owner | Note |
 | --- | --- | --- |
-| Approve the revised L1 on one hash | Saeed and Tamer | §8 |
+| Revised L1 | Saeed and Tamer | Published at 714081d |
 | T-42 transfer | Lozan agrees or Saeed keeps it | Stays with Saeed until Lozan says yes |
 | Remaining hours per person | Each, from today | §5 figures predate finished work |
 | 30 December freeze | Team | Tamer accepted the target; Lozan not recorded |

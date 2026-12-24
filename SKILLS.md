@@ -24,7 +24,7 @@ These are read-only workflows by instruction. They grant no extra permissions. T
 
 ## Shared setup
 
-Read [the setup guide](docs/claude-setup.md) and run `/desk-doctor <your name>` in a fresh session. There are 21 shared commands. The eleven desk workflows above cover the course tasks. The [bundled skills table](docs/claude-setup.md#what-a-clone-includes) lists Pro-build and nine ECC skills. Pro-build and the native Liquid Glass skill are manual. Use `/desk-glass` for the website. The full ECC plugin is optional. Spec Kit initialization belongs to Stage 4, after both planning commits.
+Read [the setup guide](docs/claude-setup.md) and run `/desk-doctor <your name>` in a fresh session. There are 30 shared commands including nine Spec Kit commands. The eleven desk workflows above cover the course tasks. The [bundled skills table](docs/claude-setup.md#what-a-clone-includes) lists Pro-build and nine ECC skills. Pro-build and the native Liquid Glass skill are manual. Use `/desk-glass` for the website. The full ECC plugin is optional. The [Spec Kit guide](docs/claude-setup.md#github-spec-kit) covers the nine feature workflows included from S2.
 
 On a clean main branch, update with `git pull --ff-only origin main`. Otherwise use a fresh clone. If a command is unavailable, read its SKILL.md directly with the same input.
 

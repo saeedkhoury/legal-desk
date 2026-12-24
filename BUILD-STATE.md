@@ -3,8 +3,8 @@
 - Project type(s): Web (Hebrew RTL React/Vite UI) + System (Python backend, RAG, MCP server)
 - Track: Product (stages 0 and 8 skipped; 7 compressed to a submission checklist; 9 dropped)
 - Stage 3 Design approved by Saeed on 2026-12-19. Stage 2 advanced under an unreviewed override on 2026-12-18.
-- Next step · [L1 review](HANDOFF.md). L0 privately verified. [S1 Revision 3](spec.md) published at `6967c2b`. Lozan revises the draft before Saeed and Tamer review it again. Tamer accepted T-43 and the 30 December target. T-42 stays with Saeed pending agreement.
-- Last updated: 2026-12-20
+- Next step · [S2 / T-04](HANDOFF.md) scaffold review. L0 verified privately. S1 and L1 Revision 3 published at `6967c2b` and `714081d`. Tamer accepted T-43 and the 30 December target. T-42 stays with Saeed pending agreement.
+- Last updated: 2026-12-24
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet (opus for stage 2)
 - Spec mode: spec-kit (set up in stage 4)
@@ -47,7 +47,7 @@ Ordered by the roadmap (`docs/company/01-roadmap.md`). Original freeze target 28
 - [x] Stage 1 approved 18 December 2026
 - [x] Stage 2 advanced with unreviewed override. Retrieval experiment and M1 checks remain pending implementation.
 - [x] Stage 3 · Saeed approved the revised three-screen RTL design and D-1 through D-6 following Tamer’s T2 review. Runtime validation remains pending.
-- [ ] Root `spec.md`, then `plan.md`, each in its own commit before any implementation code
+- [x] Root spec.md and plan.md verified in separate commits before implementation.
 ### Next (spec-kit features, in order)
 - [ ] F1 Knowledge Base and case-filtered retrieval (M-05 to M-09)
 - [ ] F2 MCP meeting tool and client (M-10 to M-12)
@@ -96,7 +96,7 @@ Stage 3 checklist:
 - [x] Lozan reported personal verification of both sources and reuse terms before S1. The report stays private.
 - [x] Tamer confirmed §5 was free in both original A-101 documents and passed §2 of draft `f9a86157`. Validate the provisional corpus at runtime after L1.
 
-Next up is Lozan’s revised L1. Resolve the API and test dependencies in [Saeed’s review notes](docs/handoffs/saeed.md) before publication.
+S2 merges first. Verify the first main ci run before requiring it for T1.
 
 ## Stage 2 decisions (gate advanced by override)
 - 2026-12-18: Stack and shape (ADR-001), separate MCP process over streamable HTTP with a stdio fallback (ADR-002), file-based KB with a case-filtered in-process index (ADR-003), local ONNX embeddings with a lexical hybrid, **provisional** until the pre-registered experiment (ADR-004), evidence-first answering where code decides facts and Claude narrates (ADR-005), clean-clone launcher `dev.py` with Python 3.11 to 3.13 and a prebuilt UI at the release candidate only (ADR-006), Haiku 5.5 for development and Sonnet 5.5 for final runs with a cost guard (ADR-007).

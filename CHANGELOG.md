@@ -2,6 +2,10 @@
 
 Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared changes here. Record the date, task, impact and evidence. Move entries to a release only after verifying the relevant Git history. No application release yet.
 
+## Verified 24 December 2026
+
+- L1 / T-02 · [Plan Revision 3](plan.md) landed alone at `714081d` after S1. Verified published SHA-256 prefix `d32056cc`. S2 can start.
+
 ## Team review · 20 December 2026
 
 - S1 / T-01 · Published [spec.md](spec.md) Revision 3 alone in `6967c2b` after private L0 verification and Lozan’s PASS. L1 / T-02 remains under review. Tamer passed §2 of `f9a86157` and accepted T-43. See [current assignments](HANDOFF.md).

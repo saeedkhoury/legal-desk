@@ -2,9 +2,9 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · L1 / T-02 review and S6 / T-05 coordination**
+**Current task · S2 / T-04 scaffold**
 
-1. Return changes on `f9a86157` to Lozan. Recheck the new hash with Tamer. Require explicit approvals before Lozan publishes only root `plan.md`.
+1. Review the scaffold, coordinate repository protection and obtain Lozan’s review. After the first successful main run require ci before T1.
 2. Confirm remaining hours, freeze and submission sender. Tamer accepted T-43 and the 30 December target. Saeed supplies the T-04 API stub and examples. T-42 remains with Saeed unless Lozan explicitly agrees.
 3. Retain shared UI ownership. Saeed leads styling and T-64. Tamer integrates styles and handles UI behavior. Test his suggested Heebo-first stack, home `#0B54F0`, cases `#004FBE`, persistent polite live region, preserved focus and 3px outlines with 3px offset including forced colors. Check R1 explicitly reports missing payment information alongside the meeting. Separate retrieved, submitted and excluded evidence and explain exclusions.
 
@@ -19,6 +19,22 @@
 ## Work log · newest first
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
+
+**24 December 2026 · Saeed · S2 / T-04 · Publication and review**
+
+- Saeed approved constitution 1.0.0 and authorized protection of main, S2 publication and a review request to Lozan. The approved principles are unchanged.
+- Delivery branch is chore/scaffold. Check the open PR for the exact head, hosted ci run and review status. The 74 local checks cover example contracts and the scanner. Live acceptance remains pending.
+- Next — Lozan reviews the scaffold against plan.md §§7–8 and runs setup, tests and scan. Hold T1 until S2 merges and ci is required after a successful main run.
+- Proposed changelog — S2 adds the approved constitution, runnable API examples and automated quality checks.
+
+**24 December 2026 · Saeed · S2 / T-04 · Ready for local review**
+
+- Verified origin/main at 714081d. The separate root planning commits are 6967c2b and 714081d. The published plan matches Revision 3 in full. Tamer reports T1 at 8ced72f locally. Its files and runtime behavior remain unverified here.
+- Added the locked Python scaffold, example API and OpenAPI, launcher, tests, CI, pre-push check, Spec Kit and draft constitution. Keep the coordination changes separate from the scaffold when committing.
+- Verification on macOS using Python 3.12, both locally and in an isolated clean clone of the proposed files — setup, Ruff and 74 tests passed (68 API, six scanner). The clean snapshot passed the range scan. A disposable Git remote accepted a clean push and rejected a synthetic intermediate credential without printing it. Local HTTP checks confirmed 19 answer examples, partial public data, R1 NOT_FOUND plus SCHEDULED and a cross-case 404.
+- Delivery on chore/scaffold only. No PR, hosted CI, Linux or Windows run, live acceptance claim or change to main protection. The draft constitution awaits review. The coordination changes and local setup are separate from Tamer’s corpus.
+- Next — Saeed reviews the constitution and authorizes main protection and PR publication. Lozan reviews S2. After merge and the first green main run, require ci before Tamer opens T1. Saeed then starts S6 styling. S3 also needs T1.
+- Proposed changelog — S2 / T-04 adds a runnable example API, 19 answer examples, local checks, CI and Spec Kit. All 74 local tests passed.
 
 **20 December 2026 · Saeed · Pre-L1 preparation · Ready for review, local only**
 

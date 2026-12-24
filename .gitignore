@@ -12,3 +12,14 @@ docs/brief/
 .env
 .env.*
 !.env.example
+
+# Local development and generated indexes
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+data/index/
+data/public/local/
+node_modules/
