@@ -2,7 +2,7 @@
 
 ## Start a review today
 
-Open the repository root in VS Code. Use a **fresh Claude Code session** so the project commands load. Start with [HANDOFF.md](../HANDOFF.md), then [SKILLS.md](../SKILLS.md). Tamer uses [Tamer.txt](../Tamer.txt) and Lozan uses [Lozan.txt](../Lozan.txt). The current reviews need no plugin installation, application API key, application server or Spec Kit initialization.
+Open the repository root in VS Code. Use a **fresh Claude Code session** so the project commands load. Start with [HANDOFF.md](../HANDOFF.md), then [SKILLS.md](../SKILLS.md). Use the prompts in HANDOFF.md. Tamer.txt and Lozan.txt are historical kickoff prompts. For S2 use the [README](../README.md) to run the examples without a key.
 
 1. On a clean local main branch, run `git pull --ff-only origin main`. With changes or a different branch, preserve that checkout and use a fresh clone for review.
 2. Run `git status -sb` and `git log -5 --oneline`. Confirm the reviewed commit. Inspect the command list by typing `/desk-` in Claude Code.
@@ -47,7 +47,7 @@ Restart Claude Code and verify the installed version. The live marketplace can c
 
 ## GitHub Spec Kit
 
-**Prepared now.** The project uses [GitHub Spec Kit](https://github.com/github/spec-kit) for feature planning. The command below was tested in a disposable directory using `uvx`, Git and the pinned CLI revision. It creates a new directory named `legal-desk-spec-preview`. Run it outside the project only if you want to inspect the generated files.
+**Initialized in S2.** The nine commands and [approved constitution](../.specify/memory/constitution.md) are included. Teammates do not need to initialize again. The [MIT license](../.specify/LICENSE) accompanies the generated files. The following instructions document the original setup. The project uses [GitHub Spec Kit](https://github.com/github/spec-kit) for feature planning. The command below was tested in a disposable directory using `uvx`, Git and the pinned CLI revision. It creates a new directory named `legal-desk-spec-preview`. Run it outside the project only if you want to inspect the generated files.
 
 ```sh
 uvx --from git+https://github.com/github/spec-kit.git@8ecc1b88017b7fa048a482682d81ce0f8c18e577 specify init legal-desk-spec-preview --integration claude --script py --non-interactive
