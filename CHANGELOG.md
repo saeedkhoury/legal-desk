@@ -4,6 +4,8 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 
 ## Verified 24 December 2026
 
+- S6 / T-60 · Saeed approved the [RTL styling and preview](frontend/S6.md). React integration remains with Tamer in T3.
+- S2 / T-04 · [PR #2](https://github.com/saeedkhoury/legal-desk/pull/2) merged at 931b67b. [Main CI](https://github.com/saeedkhoury/legal-desk/actions/runs/51628314258) passed all 74 tests and ci became mandatory.
 - L1 / T-02 · [Plan Revision 3](plan.md) landed alone at `714081d` after S1. Verified published SHA-256 prefix `d32056cc`. S2 can start.
 
 ## Team review · 20 December 2026

@@ -1,0 +1,195 @@
+/* Keyboard focus and user-preference fallbacks. Keep this file last.
+ * !important is used only to beat inline styles set by the optics script
+ * and Studio's own !important fallbacks.
+ */
+
+/* Keyboard focus ------------------------------------------------------- */
+
+:is(a, button, select, summary, [tabindex]):focus-visible,
+#portal h1:focus-visible,
+main h1:focus-visible {
+  outline: var(--focus-width) solid var(--blue);
+  outline-offset: var(--focus-offset);
+}
+
+/* Text fields draw the ring on their rounded container. */
+main form:has(input:focus-visible),
+#portal form:has(input:focus-visible),
+#portal .find:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--blue);
+  outline-offset: var(--focus-offset);
+}
+
+/* No backdrop blur: opaque panels -------------------------------------- */
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  aside,
+  main form,
+  main .home form,
+  .glass:before,
+  dialog {
+    background: var(--solid-panel);
+  }
+}
+
+/* Reduced transparency or more contrast -------------------------------- */
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body,
+  body:not(.landing),
+  .landing #portal {
+    background: var(--solid-panel);
+  }
+
+  main,
+  main:has(.answer, .split) {
+    background: none;
+  }
+
+  aside:after,
+  main form:after,
+  aside nav:before {
+    display: none;
+  }
+
+  header :is(.icon, .deskhome, .status),
+  aside select,
+  #portal :is(form, select, .find),
+  .casegrid button,
+  .quiet {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: #fff;
+    border: 1px solid var(--solid-edge);
+  }
+
+  aside nav button[aria-current],
+  .tile[aria-pressed="true"] {
+    background: #daeaff;
+    box-shadow: inset -4px 0 var(--blue);
+  }
+
+  dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Reduced motion ------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Hold the highlight still even if the script keeps sending positions. */
+  aside,
+  main form,
+  .glass {
+    --lx: 14% !important;
+    --ly: 0% !important;
+  }
+
+  button:active,
+  .casegrid button:active,
+  main .send:hover,
+  main .send:active {
+    scale: none;
+    transform: none;
+  }
+
+  main .row:hover svg:last-child {
+    transform: none;
+  }
+}
+
+/* Forced colours (Windows High Contrast) ------------------------------- */
+
+@media (forced-colors: active) {
+  .aurora,
+  .sky,
+  :is(aside, main form, .source, .glass):before,
+  :is(aside, main form, .glass):after,
+  aside nav:before {
+    display: none;
+  }
+
+  /* Gradients survive forced colours, so remove them explicitly. */
+  .landing #portal,
+  main,
+  main:has(.answer, .split),
+  main .send,
+  #portal .send,
+  .brand svg,
+  .word svg {
+    background-image: none;
+  }
+
+  aside,
+  main form,
+  main .home form,
+  .source,
+  .paper,
+  .glass,
+  dialog,
+  #portal :is(form, select, .find),
+  .casegrid button,
+  aside select,
+  header :is(.icon, .deskhome, .status),
+  .send,
+  .quiet,
+  .primary {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: Canvas; /* opaque: forced colours keep the source alpha */
+    border: 1px solid;
+  }
+
+  /* Browsers do not force SVG colours. Follow the surrounding text instead. */
+  svg {
+    color: inherit !important;
+    box-shadow: none !important;
+  }
+
+  .casegrid svg:first-child,
+  .casegrid button + button svg:first-child {
+    fill: none;
+    stroke: currentColor;
+  }
+
+  aside nav button[aria-current],
+  .tile[aria-pressed="true"] {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .tile[aria-pressed="true"] :is(.role, small) {
+    color: inherit;
+  }
+
+  mark {
+    forced-color-adjust: none;
+    color: MarkText;
+    background: Mark;
+  }
+
+  /* The label carries the status. A filled or hollow dot supports it. */
+  .dot,
+  #portal .badge:before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .dot.off {
+    background: none;
+    border: 2px solid CanvasText;
+  }
+
+  :is(a, button, select, summary, [tabindex]):focus-visible,
+  #portal h1:focus-visible,
+  main h1:focus-visible,
+  main form:has(input:focus-visible),
+  #portal form:has(input:focus-visible),
+  #portal .find:has(input:focus-visible) {
+    outline-color: Highlight;
+  }
+}

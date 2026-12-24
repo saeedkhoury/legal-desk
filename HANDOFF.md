@@ -2,15 +2,15 @@
 
 [Start review 04](START-HERE.md) · [Original blue RTL gallery](docs/company/03-design/original/index.html) · [Interactive preview](docs/company/03-design/studio.html). Use the three original screens for layout and the current design handoff. The preview is the current visual reference and a simulated prototype only. The editorial HTML and v2 review are retired.
 
-**24 December 2026 · S2 scaffold**
+**24 December 2026 · S6 design approved by Saeed**
 
-L0 verified privately. [S1 Revision 3](spec.md) landed alone in `6967c2b`, then [L1 Revision 3](plan.md) alone in `714081d` (SHA-256 `d32056cc57da29391344b8d29c292e3611825feb415cd51234159df35f54adb1`). Check GitHub for S2 merge and CI before starting dependent work.
+[S1](spec.md) and [L1](plan.md) landed separately at `6967c2b` and `714081d`. [S2 merged](https://github.com/saeedkhoury/legal-desk/pull/2) at `931b67b`. Main requires an up-to-date branch, passing ci and one approval. Use GitHub for current PR and merge status.
 
 | Agent | Current assignment | Completion check |
 | --- | --- | --- |
-| [Saeed Khoury](docs/handoffs/saeed.md) | S2 / T-04 on chore/scaffold | Verify clean setup, API examples, tests and hook. Request Lozan’s review. Merge first. |
-| [Lozan Amer](docs/handoffs/lozan.md) | Review S2 when available | Check the contract and clean setup. Start T-20–22 after S2 and T-51 after T1. |
-| [Tamer Ibrahem](docs/handoffs/tamer.md) | T1 / T-03 prepared locally per Tamer at `8ced72f` | After S2 merges and ci is required, update data/mock-corpus and request both reviews. Runtime checks pending. |
+| [Saeed Khoury](docs/handoffs/saeed.md) | S6 / T-60 styling on feat/f4-visual-styles and T1 review | Obtain Lozan’s review. Reconcile T2 tokens with Tamer. S3 also needs T1. |
+| [Lozan Amer](docs/handoffs/lozan.md) | Review [S6](frontend/S6.md) and continue L2 separately | Check the standalone preview. Start T-51 after T1. |
+| [Tamer Ibrahem](docs/handoffs/tamer.md) | T1 / T-03 and separate T2 design handoff | Request both T1 reviews. After S6 merges, use the approved styles for T3. |
 
 ## Start a session
 
@@ -24,9 +24,9 @@ If a teammate lacks these files, check the branch and follow [setup](START-HERE.
 
 ## Order of work
 
-1. **Resolve the review.** Tamer accepted T-43 and the 30 December freeze target. Saeed retains T-42 unless Lozan accepts a transfer. Confirm remaining availability, team freeze and submission sender. Aim to submit 4 January, ahead of 5 January 2027.
-2. **Protect main.** Follow [team plan §7](docs/company/02-team-plan.md) with owner authorization. Require a PR, one approval and no force pushes before S2. Require ci after its first successful main run.
-3. **After L1.** Saeed prepares the scaffold and example API contract. Tamer can prepare corpus and approved design branches. Lozan prepares evaluation cases once the corpus exists. Merge scaffold first, then bring branches up to date and run CI. Deliver coordination documents separately when authorized.
+1. **Coordinate.** Tamer and Lozan accepted the 30 December target. Tamer owns T-43. Saeed retains T-42 unless Lozan agrees. Confirm remaining availability and the submission sender.
+2. **Review S6.** Open [frontend/preview.html](frontend/preview.html) in Chrome from the complete checkout. The preview uses simulated data. See [the integration notes](frontend/S6.md).
+3. **Keep branches separate.** Continue T1 and L2 independently. Follow [team plan §7](docs/company/02-team-plan.md) for checks before merging.
 4. **Integrate.** Follow the task dependencies in the [engineering plan](docs/company/02-plan.md) and the revised UI split in the [team plan](docs/company/02-team-plan.md). Saeed supplies the API stub before Lozan’s first harness. Tamer integrates Saeed’s styles. The team checks the same seven live scenarios and reports keyless checks separately.
 5. **Release.** Lozan records actual results including failures. Saeed prepares the release UI bundle. Tamer verifies the clean clone. All rehearse the three demo segments. The team confirms one sender and checks repository access before submission.
 
