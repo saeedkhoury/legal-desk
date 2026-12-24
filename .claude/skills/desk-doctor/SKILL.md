@@ -11,10 +11,10 @@ First read docs/claude-setup.md. It is the only source for setup commands, plugi
 Check each item and mark it present, missing or untested:
 - **Checkout.** On main, up to date with origin/main, clean apart from the owner's own work. Report `git status -sb` and the last five commits.
 - **Project skills.** Every folder under .claude/skills/desk-* has a SKILL.md whose frontmatter `name` equals the folder name and which has a one-line `description`. Each appears in the SKILLS.md table. AGENTS.md and CLAUDE.md link SKILLS.md, and the entry prompts link docs/claude-setup.md.
-- **Setup file.** Compare the checkout with the dependencies docs/claude-setup.md lists, in the order it lists them. Use read-only checks such as a version flag or a directory listing. Verify the eleven desk skills, Pro-build and nine bundled ECC skills. Label external plugins optional and Spec Kit initialization deferred until Stage 4. Their absence does not block review.
+- **Setup file.** Compare the checkout with the dependencies docs/claude-setup.md lists, in the order it lists them. Use read-only checks such as a version flag or a directory listing. Verify the eleven desk skills, Pro-build and nine bundled ECC skills. External plugins are optional. From S2 onward, check the nine speckit-* skills and .specify/memory/constitution.md.
 - **Slash commands.** Use available session evidence. If a command cannot be confirmed, mark discovery untested and proceed using its SKILL.md directly.
 - **Personal material.** No personal settings, local settings, keys, tokens or personal skill folders are tracked or staged. Environment variables hold keys, never files in the repo.
-- **Stage gate.** No Spec Kit scaffolding (for example a `.specify/` or `specs/` directory) exists before Stage 4, and the Spec Kit CLI is not initialised yet.
+- **Stage gate.** Verify that S1 and L1 landed separately before the Stage 4 scaffold. Feature files belong under specs/ and must preserve the root planning files.
 - **Gates intact.** No root spec.md or plan.md exists before S1 and L1, and the four hash-bound planning documents match BUILD-STATE.md.
 
 Return one table of items with status, evidence and owner, then the next action for each missing required item. Do not run it for them.
