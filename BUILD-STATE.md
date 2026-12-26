@@ -3,7 +3,7 @@
 - Project type(s): Web (Hebrew RTL React/Vite UI) + System (Python backend, RAG, MCP server)
 - Track: Product (stages 0 and 8 skipped; 7 compressed to a submission checklist; 9 dropped)
 - Stage 3 Design approved by Saeed on 2026-12-19. Stage 2 advanced under an unreviewed override on 2026-12-18.
-- Next step · [S2 / T-04](HANDOFF.md) scaffold review. L0 verified privately. S1 and L1 Revision 3 published at `6967c2b` and `714081d`. Tamer accepted T-43 and the 30 December target. T-42 stays with Saeed pending agreement.
+- Next step · [S6 / T-60 review](HANDOFF.md). Saeed approved the [Liquid Glass styling](frontend/S6.md) on 2026-12-24. S2 merged at 931b67b. T3 integration follows the S6 merge.
 - Last updated: 2026-12-24
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet (opus for stage 2)
@@ -96,7 +96,7 @@ Stage 3 checklist:
 - [x] Lozan reported personal verification of both sources and reuse terms before S1. The report stays private.
 - [x] Tamer confirmed §5 was free in both original A-101 documents and passed §2 of draft `f9a86157`. Validate the provisional corpus at runtime after L1.
 
-S2 merges first. Verify the first main ci run before requiring it for T1.
+S2 merged and ci is required on main. T1 and L2 can proceed independently.
 
 ## Stage 2 decisions (gate advanced by override)
 - 2026-12-18: Stack and shape (ADR-001), separate MCP process over streamable HTTP with a stdio fallback (ADR-002), file-based KB with a case-filtered in-process index (ADR-003), local ONNX embeddings with a lexical hybrid, **provisional** until the pre-registered experiment (ADR-004), evidence-first answering where code decides facts and Claude narrates (ADR-005), clean-clone launcher `dev.py` with Python 3.11 to 3.13 and a prebuilt UI at the release candidate only (ADR-006), Haiku 5.5 for development and Sonnet 5.5 for final runs with a cost guard (ADR-007).

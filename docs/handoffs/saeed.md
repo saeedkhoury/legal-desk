@@ -2,16 +2,16 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · S2 / T-04 scaffold**
+**Current task · S6 styling and T1 review after S2**
 
-1. Review the scaffold, coordinate repository protection and obtain Lozan’s review. After the first successful main run require ci before T1.
-2. Confirm remaining hours, freeze and submission sender. Tamer accepted T-43 and the 30 December target. Saeed supplies the T-04 API stub and examples. T-42 remains with Saeed unless Lozan explicitly agrees.
+1. Obtain Lozan’s review of the [approved S6 preview](../../frontend/preview.html) and reconcile T2 tokens with Tamer. Review T1 when submitted. S3 ingestion waits for T1.
+2. Tamer and Lozan accepted the 30 December target. Confirm remaining hours and submission sender. Tamer owns T-43. T-42 remains with Saeed unless Lozan explicitly agrees.
 3. Retain shared UI ownership. Saeed leads styling and T-64. Tamer integrates styles and handles UI behavior. Test his suggested Heebo-first stack, home `#0B54F0`, cases `#004FBE`, persistent polite live region, preserved focus and 3px outlines with 3px offset including forced colors. Check R1 explicitly reports missing payment information alongside the meeting. Separate retrieved, submitted and excluded evidence and explain exclusions.
 
 ## Next assignments in dependency order
 
-- S2 / T-04 after L1 · Scaffold, setup and start commands, API examples, CI and secret checks. Give Lozan the API stub and Tamer the example responses.
-- S6 / T-60 after S2 (T2 review received; Tamer's runtime checks stay open) · Implement the approved local fonts, visual tokens and RTL layout CSS. Hand Tamer the stylesheet paths and example markup for T3. Lozan reviews this contribution.
+- S2 / T-04 merged at 931b67b. See the verified handoff below.
+- S6 / T-60 · Design approved. Follow the [T3 integration notes](../../frontend/S6.md) after S6 merges.
 - S3 / T-10–12 after corpus and scaffold · Ingest case passages and verify case filtering before retrieval. Use Lozan’s T-51 set to evaluate retrieval.
 - S4 / T-40–42 · Resolve amendments, validate citations and provide Evidence-Only responses. Supply these to Tamer for T-43. Require AT-1–5 and R1 against the integrated API before merge.
 - S5 / T-64 after T-61 · Check that the inspector shows exactly the model-bound passages. Demonstrate DS-3, then reset the fixture. Prepare the release bundle before Tamer’s T5.
@@ -19,6 +19,35 @@
 ## Work log · newest first
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
+
+**26 December 2026 · Saeed · S6 / T-60 and T1 / T-03 review · Ready for review**
+
+- Tamer's Windows report on 8ca81e2 prompted two local fixes. Keep the home icon visible through 640px and strengthen unfocused glass field edges. See [S6](../../frontend/S6.md) for the macOS font comparison and proposals for T3 cleanup, status treatments and a case-scoped document list. No API change agreed or implemented.
+- Chrome 159 on macOS, headless, reduced motion, 2× pixel density. The icon measured 22 CSS pixels at 600, 601, 620 and 640, with text back at 641. Top-centre border samples on visible fields passed 3:1 at 1280 × 720, 1440 × 900 and 390 × 844. At 1280 × 720 the full AT-1 preview kept the citation and meeting visible. Escape returned to the citation, comparison and Inspector openers. Switching to B-202 cleared the displayed result. Local scaffold checks passed 74 tests. Real Windows contrast themes, screen reader and live integration remain open.
+- [T1 PR #4](https://github.com/saeedkhoury/legal-desk/pull/4) at 53f10fd passed static review. Six files match 8ced72f. Four mandatory Hebrew passages match the specification, seven distractors contain no payment terms, other day counts or meetings. Typed metadata links the three A-101 §4 versions via the addendum's §2 and draft reference. Draft-only §5 stays separate. Eleven passages, nine groups. Identical reset and live JSON have A-101 at 12.05.2030 10:00 Israel time and B-202 null. For T-10 test whole words or numeric day counts so תרשימים is not mistaken for ימים. Runtime checks await ingestion and MCP.
+- Saeed's [T1 approval](https://github.com/saeedkhoury/legal-desk/pull/4#pullrequestreview-6513395687) covers 53f10fd with ci green. Saeed authorized this S6 follow-up on [PR #3](https://github.com/saeedkhoury/legal-desk/pull/3). See the PR for the current head and checks. Next Lozan reviews the new PR #3 head. Tamer rechecks 601–640px, field borders and contrast themes on Windows. Neither PR is merged. Start S3 after T1 lands on main.
+- Proposed changelog · S6 / T-60 restores the compact home icon and improves field contrast while keeping the approved layout.
+
+**24 December 2026 · Saeed · S6 / T-60 styling · Ready for review**
+
+- Saeed approved the [S6 preview](../../frontend/S6.md) and authorized publication on feat/f4-visual-styles. S6 includes the stylesheet, Heebo with OFL, glass effects and simulated interactions. Original Studio unchanged. See the PR for the current head and checks.
+- Chrome 159 measurements of the question and combined answer matched Studio at 1280 × 720, 1440 × 900 and 390 × 844. Checked citation, comparison, Escape focus return, Inspector, R1, case search, A → B → A cancellation and reduced effects. No live API or MCP claims.
+- Next — Saeed and Tamer reconcile T2 tokens and verify Windows typography. Lozan reviews S6 before Tamer integrates the styles in T3. T1 remains independent.
+- Proposed changelog — S6 adds reusable Liquid Glass styles, local Hebrew type and an interactive RTL review page.
+
+**24 December 2026 · Saeed · S2 / T-04 · Merged**
+
+- [Lozan’s approval](https://github.com/saeedkhoury/legal-desk/pull/2#pullrequestreview-6498173654) covers 5fca6dd. [PR #2](https://github.com/saeedkhoury/legal-desk/pull/2) merged at 931b67b with the approved tree unchanged.
+- [Main push CI](https://github.com/saeedkhoury/legal-desk/actions/runs/51628314258) passed setup, scan, lint and 74 tests. GitHub protection readback confirms strict ci from GitHub Actions, one approval, admin enforcement, no force pushes or deletions. Live integration remains untested.
+- No scaffold blocker. Tamer can update T1 and request both reviews. Lozan can start L2 with isolated fixtures and request Tamer’s review. Keep the uv installation instructions on the documentation follow-up list.
+- Proposed changelog — S2 merged and mandatory ci enabled after the first green main run.
+
+**24 December 2026 · Saeed · S2 / T-04 · Ready for final review**
+
+- Published only pyproject.toml and uv.lock in 5fca6dd on [PR #2](https://github.com/saeedkhoury/legal-desk/pull/2). The SDK constraint is mcp==2.4.* and the lock selects 2.4.1. Existing package versions are unchanged.
+- Verified the lock and server/client imports locally. Local checks and [hosted CI](https://github.com/saeedkhoury/legal-desk/actions/runs/51613851124) passed lint, scan and 74 tests. Lozan’s transport sandbox is separate from L2 integration. Lozan and Tamer both accepted the 30 December freeze target.
+- Pending Lozan’s GitHub review of 5fca6dd. Keep main unchanged until review and authorized merge. Then verify the main run and require ci before T1.
+- Proposed changelog — T-04 locks the official MCP SDK for Lozan’s L2 work.
 
 **24 December 2026 · Saeed · S2 / T-04 · Publication and review**
 

@@ -1,0 +1,361 @@
+/* Studio layer 2 of 4: the home screen (#portal), shown while body.landing is set. */
+
+#portal {
+  display: none;
+}
+.landing :is(aside, main) {
+  display: none;
+}
+.landing #portal {
+  display: flex;
+  min-height: 100dvh;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 40px 22px;
+  color: #0c1e40;
+  font-size: 17px;
+  background: #bcd9ff;
+}
+.sky {
+  position: absolute;
+  inset: -15%;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 84% 10%, #fff0db 0%, transparent 40%),
+    radial-gradient(ellipse at 10% 85%, #6bf1ff, transparent 44%),
+    linear-gradient(128deg, #769dff 5%, #c5e1ff 32%, #eabfff 64%, #9493fa);
+  animation: flow 16s ease-in-out infinite alternate;
+}
+.sky:before,
+.sky:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  filter: blur(3px);
+}
+.sky:before {
+  background:
+    radial-gradient(
+      ellipse 74% 55% at 15% 0,
+      transparent 60%,
+      #fff7 82%,
+      #efffff 92%,
+      #b2f7ff 94%,
+      #85d7ff 96%,
+      #397eff99 100%,
+      transparent 101%
+    ),
+    radial-gradient(
+      ellipse 72% 68% at 76% 112%,
+      #798bff 50%,
+      #b87bff 78%,
+      #fec5f9 90%,
+      #fff5ed 95%,
+      #fff0 100%
+    );
+  transform: rotate(-17deg);
+}
+.sky:after {
+  background: radial-gradient(
+    ellipse 77% 45% at 60% 108%,
+    #bde4ff 28%,
+    #6573fc 64%,
+    #83b8ff 83%,
+    #d3fcff 94%,
+    #fff9 95%,
+    transparent 100%
+  );
+  transform: rotate(-24deg);
+  animation: wave 12s ease-in-out infinite alternate;
+}
+@keyframes flow {
+  to {
+    transform: translate(5%, -3%) rotate(6deg) scale(1.08);
+  }
+}
+@keyframes wave {
+  to {
+    transform: rotate(-14deg) translateY(-9%);
+  }
+}
+.glass {
+  --x: 12%;
+  --y: 0%;
+  width: min(805px, 100%);
+  position: relative;
+  border-radius: 42px;
+  padding: clamp(24px, 4vw, 48px);
+  box-shadow:
+    0 30px 90px #2b39872b,
+    0 5px 15px #4e619114;
+  isolation: isolate;
+}
+.glass:before,
+.glass:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+.glass:before {
+  background: #ffffffb8;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: url(#ripples) blur(15px) saturate(155%);
+  border: 1px solid #ffffffa8;
+  box-shadow:
+    inset 1.5px 2px 1px white,
+    inset -2px -2px 6px #fff9,
+    inset 0 0 36px #fff6;
+}
+.glass:after {
+  background: radial-gradient(
+    310px circle at var(--x) var(--y),
+    #fff9,
+    transparent
+  );
+  box-shadow: inset 1px 1px 1px white;
+}
+.glass:hover:after {
+  background: radial-gradient(
+    310px circle at var(--x) var(--y),
+    #fffd,
+    transparent
+  );
+}
+.flexline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.word {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 22px Arial;
+  letter-spacing: -0.7px;
+}
+.word svg,
+.star {
+  color: #1356e4;
+  width: 32px;
+  height: 32px;
+  stroke-width: 1.85;
+}
+#portal .badge {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #223758;
+  font-size: 15px;
+}
+#portal .badge:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #14776c;
+  border-radius: 50%;
+}
+#portal h1 {
+  font-size: clamp(32px, 4.6vw, 51px);
+  letter-spacing: -0.035em;
+  margin: clamp(30px, 5vh, 55px) 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#portal form {
+  display: block;
+  height: auto;
+  padding: 14px 18px 12px;
+  border-radius: 24px;
+  background: #ffffffc9;
+  border: 1px solid #91a0bb;
+  box-shadow: 0 5px 20px #3a53970b;
+}
+#portal form:focus-within,
+.find:focus-within {
+  outline: 2px solid #1454cd;
+  outline-offset: 2px;
+}
+#portal input {
+  font-size: 20px;
+  min-height: 44px;
+  color: #0d1d38;
+}
+#portal input::placeholder {
+  color: #41506a;
+}
+#portal select {
+  height: 38px;
+  font-size: 16px;
+  width: auto;
+  appearance: auto;
+  padding: 2px 9px;
+  border-radius: 11px;
+  background: #e5efff;
+  border: 1px solid #a4b6d2;
+}
+#portal .send {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  margin-top: 5px;
+  background: #104dda;
+}
+#portal .send:hover {
+  background: #093bb4;
+}
+#portal .examples {
+  display: flex;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  margin: 12px 3px 0;
+}
+#portal .examples button {
+  font-size: 16px;
+  color: #123980;
+  min-height: 32px;
+  gap: 6px;
+}
+.examples button:hover {
+  text-decoration: underline;
+}
+.cases {
+  margin: clamp(26px, 4vh, 42px) 0 16px;
+}
+.cases h2 {
+  font-size: 23px;
+  white-space: nowrap;
+}
+.find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--solid-edge);
+  border-radius: 24px;
+  padding: 0 13px;
+  width: min(48%, 230px);
+  background: #ffffff80;
+}
+#portal .find input {
+  font-size: 16px;
+  min-height: 38px;
+}
+.casegrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.casegrid button {
+  justify-content: flex-start;
+  background: #ffffff94;
+  box-shadow: inset 0 1px 1px white;
+  border: 1px solid #fff;
+  padding: 18px;
+  border-radius: 20px;
+  gap: 14px;
+}
+.casegrid button:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+.casegrid bdi {
+  display: block;
+  font-weight: 700;
+  font-size: 20px;
+}
+.casegrid small {
+  color: #334464;
+  font-size: 16px;
+}
+.casegrid svg:last-child {
+  margin-inline-start: auto;
+}
+.casegrid svg:first-child {
+  width: 42px;
+  height: 42px;
+  stroke: #1851c4;
+  fill: #c7ddff;
+  padding: 4px;
+}
+.casegrid button + button svg:first-child {
+  stroke: #5f3db8;
+  fill: #e1d6ff;
+}
+#portal [hidden] {
+  display: none;
+}
+#portal p {
+  margin-top: 12px;
+}
+.deskhome {
+  font-size: 16px;
+  color: #173e84;
+  margin-inline-start: auto;
+}
+@media (max-width: 600px) {
+  .landing #portal {
+    padding: 20px 12px;
+  }
+  .glass {
+    padding: 22px 18px;
+    border-radius: 30px;
+  }
+  .word {
+    font-size: 18px;
+  }
+  .word svg {
+    width: 25px;
+  }
+  .casegrid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .casegrid button {
+    padding: 11px 15px;
+  }
+  #portal .examples {
+    gap: 0 14px;
+  }
+  #portal .examples button {
+    font-size: 14px;
+  }
+  #portal form {
+    padding: 9px 12px;
+  }
+  #portal input {
+    font-size: 17px;
+  }
+  .cases h2 {
+    font-size: 19px;
+  }
+  .star {
+    width: 24px;
+  }
+  header .deskhome {
+    font-size: 0;
+  }
+  header .deskhome svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .sky:after {
+    animation: none;
+  }
+  .casegrid button:hover {
+    transform: none;
+  }
+  .glass:after {
+    display: none;
+  }
+}

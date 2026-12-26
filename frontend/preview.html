@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Legal Desk · S6 · תצוגה מקדימה</title>
+    <link rel="stylesheet" href="src/styles/visual.css" />
+    <link rel="stylesheet" href="preview/demo.css" />
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute; width: 0; height: 0"
+      aria-hidden="true"
+    >
+      <defs>
+        <filter
+          id="ripples"
+          x="-10%"
+          y="-10%"
+          width="120%"
+          height="120%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".011 .016"
+            numOctaves="2"
+            seed="7"
+            result="texture"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="texture"
+            scale="19"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <div aria-hidden="true" class="aurora"></div>
+    <div
+      id="announcement"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <section id="portal" aria-label="דף הבית">
+      <div class="sky"></div>
+      <div class="glass">
+        <div class="flexline">
+          <div class="word"><i data-symbol="logo"></i>Legal Desk</div>
+          <span class="badge">מצב הדגמה</span>
+        </div>
+        <h1 tabindex="-1">
+          איך אפשר לעזור?<svg
+            class="star"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+          >
+            <path
+              d="M13 5Q14 16 25 17Q14 18 13 29Q12 18 1 17Q12 16 13 5ZM25 1Q25 7 31 7Q25 7 25 13Q25 7 19 7Q25 7 25 1Z"
+              fill="currentColor"
+            />
+          </svg>
+        </h1>
+        <form id="question">
+          <input
+            required
+            maxlength="500"
+            aria-label="שאלה לעוזר"
+            placeholder="שאלו את העוזר על התיק…"
+            autocomplete="off"
+          />
+          <div class="flexline">
+            <select aria-label="מקור לתשובה">
+              <option value="A-101">תיק A-101</option>
+              <option value="B-202">תיק B-202</option>
+              <option value="public">מידע ציבורי</option></select
+            ><button
+              class="send"
+              aria-label="שליחת שאלה"
+              data-symbol="up"
+            ></button>
+          </div>
+        </form>
+        <div class="examples">
+          <button data-symbol="doc">תקופת ההודעה המוקדמת</button
+          ><button data-symbol="calendar">הפגישה הבאה</button>
+        </div>
+        <div class="flexline cases">
+          <h2>התיקים שלי</h2>
+          <label class="find"
+            ><i data-symbol="search"></i
+            ><input
+              type="search"
+              placeholder="חיפוש תיק…"
+              aria-label="חיפוש לפי מספר תיק"
+          /></label>
+        </div>
+        <div class="casegrid"></div>
+        <p role="status" hidden>לא נמצא תיק מתאים. נסו לחפש לפי מספר התיק.</p>
+      </div>
+    </section>
+    <aside aria-label="ניווט ראשי"></aside>
+    <main></main>
+    <dialog aria-labelledby="demo-title"></dialog>
+
+    <script src="src/glass.js"></script>
+    <script src="preview/demo.js"></script>
+  </body>
+</html>

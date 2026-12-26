@@ -1,0 +1,13 @@
+/* Legal Desk visual styles. Load only this file.
+ *
+ * Source: docs/company/03-design/studio.html (approved 20 December 2026).
+ * The four Studio layers keep their original order because they override each
+ * other. accessibility.css must stay last.
+ */
+@import url("./fonts.css");
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./home.css");
+@import url("./glass.css");
+@import url("./finish.css");
+@import url("./accessibility.css");

@@ -1,0 +1,39 @@
+/* Shared values. Component-only variables stay beside their component. */
+:root {
+  /* Colour: home screen and defaults */
+  --blue: #0b54f0;
+  --ink: #181c21;
+  --muted: #596371;
+  --line: #dfe1e6;
+  --edge: #788391;
+  --pane: #f6f7f9;
+
+  /* Layout and base type size */
+  --side: clamp(260px, 22.22vw, 340px);
+  --pad: clamp(30px, 3.35vw, 55px);
+  --unit: clamp(20px, 1.68vw, 25px);
+
+  /* Keyboard focus. The colour is --blue, which changes per screen. */
+  --focus-width: 3px;
+  --focus-offset: 3px;
+
+  /* Opaque panels for reduced transparency, more contrast or no blur.
+   * --solid-edge also outlines form controls on glass (3:1 or more). */
+  --solid-panel: #f6f9ff;
+  --solid-edge: #40526a;
+}
+
+/* Colour: case screens */
+body:not(.landing) {
+  --blue: #004fbe;
+  --ink: #131c2b;
+  --muted: #394c65;
+  --line: #27436330;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --pad: 18px;
+    --unit: 18px;
+  }
+}
