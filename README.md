@@ -22,6 +22,19 @@ Expect missing payment information and a separate scheduled meeting. Responses m
 
 Before pushing a committed branch, run `python dev.py scan-secrets`. The manual check compares against freshly fetched origin/main. The hook checks outgoing branch updates to origin, using main for new branches. An empty range, unsupported ref, shallow history or failed read blocks the push. Review files manually too. This pattern scan cannot detect every secret or private document.
 
+## Meeting server (MCP)
+
+`python dev.py start` now runs the meeting server on 127.0.0.1:8765 next to the API, and Ctrl+C stops both. Run it alone with `python dev.py mcp`. It exposes one read-only tool, `get_next_meeting(case_id)`, and reads `data/mock/meetings.json` again on every call. Set `LEGAL_DESK_MEETINGS_FILE` or `LEGAL_DESK_MCP_PORT` to use another file or port. The backend client reads `LEGAL_DESK_MCP_URL`. The example API does not call it yet: T-43 connects it.
+
+Change the meeting from outside the tool, with the server still running:
+
+```sh
+python dev.py set-meeting   # AT-2: A-101 moves to 14.05.2030 11:30
+python dev.py reset-demo    # restore the starting state from meetings.initial.json
+```
+
+Use `--file` to edit a copy instead, and `--case`, `--at "YYYY-MM-DD HH:MM"` or `--none` for other changes. Times are Israel time, and the offset comes from the time zone.
+
 ## Planned release behavior
 
 Live mode will send questions and submitted passages to Claude. Use fictional data only. A clean installation will start with Kol Zchut alone and show an incomplete collection. AT-7 requires the additional local National Insurance passage. Once T-30/T-31 ship, open its link in sources.md, go to פיטורים → הודעה מוקדמת של המעסיק על הפיטורים, and copy the first bullet through its final full stop unchanged. Save it with the retrieval date in `data/public/local/btl-dismiss-notice-b1.md`, run `python dev.py sources` and restart. Keep this file out of Git. The sources command is planned for that stage.
