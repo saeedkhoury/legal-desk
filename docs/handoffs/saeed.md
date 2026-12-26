@@ -20,6 +20,15 @@
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
 
+**26 December 2026 · Saeed · S3 step 8 / T-10 lint follow-up · Ready for review**
+
+- [Tamer’s review of 7764bab](https://github.com/saeedkhoury/legal-desk/pull/6#pullrequestreview-6514949810) confirmed the corpus, lineage and CRLF behavior on Linux and supported the fingerprint and `index_builds` choices. It found three sentences that the lint accepted.
+- The lint now rejects `ישלם`, `יממה`, `יממות` and `ישיבות` as whole words, including prefixed forms. `תרשימים` and the approved corpus still pass. No fixture changed.
+- Tamer’s three exact sentences were added first as failing tests in temporary copies of contract §2, with prefixed forms and two allowed controls. Python 3.12 on macOS · `python3.12 dev.py test` passed lint and 196 tests. The 61 KB tests cover 95% of `backend/kb`. Windows setup and the real embedding model remain untested.
+- Delivery on `feat/f1-knowledge-base`. See PR #6 for the current head and checks.
+- Next · Tamer confirms the three sentences are rejected. Lozan reviews step 8. T-40 waits for the merge.
+- Proposed changelog · None beyond the step 8 entry below.
+
 **26 December 2026 · Saeed · S3 step 8 / T-10 and T-11 · Ready for review**
 
 - Verified PR #5 at 089a539, #4 at 70c827f and #3 at 0b69e64 on main with successful CI. All six corpus files match 53f10fd. Tamer reported a Windows regression pass on 4ba0633. For T3, distinguish a rules-based answer from excerpts alone and state the fallback reason. Real assistive technology and React integration remain pending.

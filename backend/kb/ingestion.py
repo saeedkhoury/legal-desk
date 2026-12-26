@@ -74,15 +74,15 @@ RULES = {
     "B-202/contract.md": ("B202-CONTRACT", "contract", 1, True, 1, 4, 90),
 }
 MONTHS = "ינואר|פברואר|מרץ|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר"
-UNITS = "ימים|ימי|יום|יומיים|שבועיים|שבועות|שבוע|חודשיים|חודשים|חודש"
+UNITS = "ימים|ימי|יום|יומיים|יממה|יממות|שבועיים|שבועות|שבוע|חודשיים|חודשים|חודש"
 FORBIDDEN = re.compile(
     # Payment terms and meeting references.
     r"תשלו[םמ]|לשלם|משכורת|שכר|שקלים|₪|ש[״\"]ח|שכ[״\"]ט|תמורה|חשבונית|עמלה"
     r"|פגיש|פגש|ישיבה|מפגש|דיון ביומן|meeting|payment|salary|\bdays?\b"
     # Dates and clock times.
     rf"|\d+[./-]\d+[./-]\d+|\d{{1,2}}:\d{{2}}|\d\s*[בל]?(?:{MONTHS})"
-    # Whole time units with optional prefixes, so תרשימים is not read as ימים.
-    rf"|(?<![^\W\d_])[בלמהכוש]{{0,3}}(?:{UNITS})\b",
+    # Whole words with optional prefixes, so תרשימים is not read as ימים.
+    rf"|(?<![^\W\d_])[בלמהכוש]{{0,3}}(?:ישלם|ישיבות|{UNITS})\b",
     re.IGNORECASE,
 )
 # Vowel points, direction marks and zero-width characters could hide a term from the lint.

@@ -108,3 +108,37 @@ def test_errors_name_the_file(tmp_path, old, new):
     f.write_text(f.read_text(encoding="utf8").replace(old, new), encoding="utf8")
     with pytest.raises(ValueError, match="contract.md"):
         ingest(root)
+
+
+def with_sentence(tmp_path, sentence):
+    """Copy the corpus and put one sentence before the text of A-101 contract section 2."""
+    root = copytree(ROOT, tmp_path / "cases")
+    f = root / "A-101/contract.md"
+    text = f.read_text(encoding="utf8")
+    marker = "### סעיף 2\n"
+    assert text.count(marker) == 1
+    f.write_text(text.replace(marker, f"{marker}{sentence} "), encoding="utf8")
+    return root
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        # Tamer's three examples from the PR #6 review.
+        "המעסיק ישלם לעובד מאה דולרים.",
+        "העובד ימסור את המסמכים בתוך 14 יממות.",
+        "ישיבות הצוות יתקיימו במשרדי החברה.",
+        # The singular and prefixed forms.
+        "העובד ימסור את המסמכים בתוך יממה.",
+        "המעסיק ימסור הודעה וישלם לעובד.",
+        "המסמכים יוצגו בישיבות הצוות.",
+    ],
+)
+def test_prohibited_sentence_in_context(tmp_path, sentence):
+    with pytest.raises(ValueError, match="Prohibited content in A101-CONTRACT:p1:c2"):
+        ingest(with_sentence(tmp_path, sentence))
+
+
+@pytest.mark.parametrize("sentence", ["התיקייה כוללת תרשימים.", "העובד ישלים את המסמכים."])
+def test_similar_words_are_allowed(tmp_path, sentence):
+    assert len(ingest(with_sentence(tmp_path, sentence))) == 11
