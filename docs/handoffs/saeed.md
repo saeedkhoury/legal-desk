@@ -2,16 +2,16 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · S6 styling and T1 review after S2**
+**Current task · S3 / T-10 and T-11 · Ready for review**
 
-1. Obtain Lozan’s review of the [approved S6 preview](../../frontend/preview.html) and reconcile T2 tokens with Tamer. Review T1 when submitted. S3 ingestion waits for T1.
+1. Obtain Lozan’s and Tamer’s reviews of the step 8 pull request from `feat/f1-knowledge-base`. T-12 waits for both step 8 and T-51 to merge.
 2. Tamer and Lozan accepted the 30 December target. Confirm remaining hours and submission sender. Tamer owns T-43. T-42 remains with Saeed unless Lozan explicitly agrees.
 3. Retain shared UI ownership. Saeed leads styling and T-64. Tamer integrates styles and handles UI behavior. Test his suggested Heebo-first stack, home `#0B54F0`, cases `#004FBE`, persistent polite live region, preserved focus and 3px outlines with 3px offset including forced colors. Check R1 explicitly reports missing payment information alongside the meeting. Separate retrieved, submitted and excluded evidence and explain exclusions.
 
 ## Next assignments in dependency order
 
 - S2 / T-04 merged at 931b67b. See the verified handoff below.
-- S6 / T-60 · Design approved. Follow the [T3 integration notes](../../frontend/S6.md) after S6 merges.
+- S6 / T-60 · Merged at 0b69e64. Follow the [T3 integration notes](../../frontend/S6.md).
 - S3 / T-10–12 after corpus and scaffold · Ingest case passages and verify case filtering before retrieval. Use Lozan’s T-51 set to evaluate retrieval.
 - S4 / T-40–42 · Resolve amendments, validate citations and provide Evidence-Only responses. Supply these to Tamer for T-43. Require AT-1–5 and R1 against the integrated API before merge.
 - S5 / T-64 after T-61 · Check that the inspector shows exactly the model-bound passages. Demonstrate DS-3, then reset the fixture. Prepare the release bundle before Tamer’s T5.
@@ -19,6 +19,17 @@
 ## Work log · newest first
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
+
+**26 December 2026 · Saeed · S3 step 8 / T-10 and T-11 · Ready for review**
+
+- Verified PR #5 at 089a539, #4 at 70c827f and #3 at 0b69e64 on main with successful CI. All six corpus files match 53f10fd. Tamer reported a Windows regression pass on 4ba0633. For T3, distinguish a rules-based answer from excerpts alone and state the fallback reason. Real assistive technology and React integration remain pending.
+- Added strict case parsing, sentence offsets, corpus lint, index persistence, scoped hybrid ranking and post-filter lineage expansion under `backend/kb`, plus dependencies and two test files. The API still serves examples.
+- Pre-publication review fixed three gaps, each with a failing test first. The lint missed `ימי עבודה`, shekel abbreviations, written dates, clock times and hidden characters. Some parsing errors did not name the file. The index shared its vector array with the embedder.
+- Python 3.12 on macOS · `python3.12 dev.py test` passed lint and 188 tests. The 53 KB tests cover 95% of `backend/kb` with deterministic vectors. No model download, threshold tuning, outgoing payload capture or live acceptance run. Python 3.11, 3.13 and Windows were not run.
+- Known limits · The lock has no onnxruntime wheel for Intel Macs, so setup is expected to fail there. The lint is a word list and does not replace review of the wording. The fingerprint also covers metadata, beyond architecture §4.4, and loading a saved index does not increase `index_builds`.
+- Delivery on `feat/f1-knowledge-base`. See the PR for the current head and checks.
+- Next · Lozan and Tamer review. Lozan opens T-51 and Tamer verifies the labels. Keep holdout questions out of calibration. After both merge, Saeed starts T-12. T-40 can start after step 8.
+- Proposed changelog · S3 / T-10 and T-11 add checked case ingestion and case-scoped search with related versions.
 
 **26 December 2026 · Saeed · S6 / T-60 and T1 / T-03 review · Ready for review**
 
