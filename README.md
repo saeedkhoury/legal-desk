@@ -1,6 +1,6 @@
 # Legal Desk
 
-A Hebrew RTL assistant for checking case documents and upcoming meetings. Saeed approved the [revised design](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. Lozan verified the sources privately. The [specification](spec.md) and [implementation plan](plan.md) are on main. This scaffold serves examples for UI and test development. It uses no real documents, index, MCP server, API key or model.
+A Hebrew RTL assistant for checking case documents and upcoming meetings. Saeed approved the [revised design](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. Lozan verified the sources privately. The [specification](spec.md) and [implementation plan](plan.md) are on main. This scaffold serves examples for UI and test development. `dev.py start` also runs the real meeting server, but `/api/ask` stays an example stub with no documents, index, MCP call, API key or model until T-43 connects them.
 
 ## Run the example API
 
@@ -21,6 +21,19 @@ Setup installs locked dependencies in .venv and a local Git pre-push hook. It re
 Expect missing payment information and a separate scheduled meeting. Responses marked `is_stub` are examples even when simulating LIVE with `X-Stub-Generation: live`. Use [the contract tests](tests/test_api.py) for exact inputs. Stop with Ctrl+C. The Studio preview below runs separately.
 
 Before pushing a committed branch, run `python dev.py scan-secrets`. The manual check compares against freshly fetched origin/main. The hook checks outgoing branch updates to origin, using main for new branches. An empty range, unsupported ref, shallow history or failed read blocks the push. Review files manually too. This pattern scan cannot detect every secret or private document.
+
+## Meeting server (MCP)
+
+`python dev.py start` now runs the meeting server on 127.0.0.1:8765 next to the API, and Ctrl+C stops both. Run it alone with `python dev.py mcp`. It exposes one read-only tool, `get_next_meeting(case_id)`, and reads `data/mock/meetings.json` again on every call. Set `LEGAL_DESK_MEETINGS_FILE` or `LEGAL_DESK_MCP_PORT` to use another file or port. The backend client reads `LEGAL_DESK_MCP_URL`. The example API does not call it yet: T-43 connects it.
+
+Change the meeting from outside the tool, with the server still running:
+
+```sh
+python dev.py set-meeting   # AT-2: A-101 moves to 14.05.2030 11:30
+python dev.py reset-demo    # restore the starting state from meetings.initial.json
+```
+
+Use `--file` to edit a copy instead, and `--case`, `--at "YYYY-MM-DD HH:MM"` or `--none` for other changes. Times are Israel time, and the offset comes from the time zone.
 
 ## Planned release behavior
 
