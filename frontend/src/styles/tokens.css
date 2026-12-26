@@ -17,7 +17,8 @@
   --focus-width: 3px;
   --focus-offset: 3px;
 
-  /* Opaque panels for reduced transparency, more contrast or no blur */
+  /* Opaque panels for reduced transparency, more contrast or no blur.
+   * --solid-edge also outlines form controls on glass (3:1 or more). */
   --solid-panel: #f6f9ff;
   --solid-edge: #40526a;
 }

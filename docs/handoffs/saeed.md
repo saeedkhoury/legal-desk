@@ -20,6 +20,14 @@
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
 
+**26 December 2026 · Saeed · S6 / T-60 and T1 / T-03 review · Ready for review**
+
+- Tamer's Windows report on 8ca81e2 prompted two local fixes. Keep the home icon visible through 640px and strengthen unfocused glass field edges. See [S6](../../frontend/S6.md) for the macOS font comparison and proposals for T3 cleanup, status treatments and a case-scoped document list. No API change agreed or implemented.
+- Chrome 159 on macOS, headless, reduced motion, 2× pixel density. The icon measured 22 CSS pixels at 600, 601, 620 and 640, with text back at 641. Top-centre border samples on visible fields passed 3:1 at 1280 × 720, 1440 × 900 and 390 × 844. At 1280 × 720 the full AT-1 preview kept the citation and meeting visible. Escape returned to the citation, comparison and Inspector openers. Switching to B-202 cleared the displayed result. Local scaffold checks passed 74 tests. Real Windows contrast themes, screen reader and live integration remain open.
+- [T1 PR #4](https://github.com/saeedkhoury/legal-desk/pull/4) at 53f10fd passed static review. Six files match 8ced72f. Four mandatory Hebrew passages match the specification, seven distractors contain no payment terms, other day counts or meetings. Typed metadata links the three A-101 §4 versions via the addendum's §2 and draft reference. Draft-only §5 stays separate. Eleven passages, nine groups. Identical reset and live JSON have A-101 at 12.05.2030 10:00 Israel time and B-202 null. For T-10 test whole words or numeric day counts so תרשימים is not mistaken for ימים. Runtime checks await ingestion and MCP.
+- Saeed's [T1 approval](https://github.com/saeedkhoury/legal-desk/pull/4#pullrequestreview-6513395687) covers 53f10fd with ci green. Saeed authorized this S6 follow-up on [PR #3](https://github.com/saeedkhoury/legal-desk/pull/3). See the PR for the current head and checks. Next Lozan reviews the new PR #3 head. Tamer rechecks 601–640px, field borders and contrast themes on Windows. Neither PR is merged. Start S3 after T1 lands on main.
+- Proposed changelog · S6 / T-60 restores the compact home icon and improves field contrast while keeping the approved layout.
+
 **24 December 2026 · Saeed · S6 / T-60 styling · Ready for review**
 
 - Saeed approved the [S6 preview](../../frontend/S6.md) and authorized publication on feat/f4-visual-styles. S6 includes the stylesheet, Heebo with OFL, glass effects and simulated interactions. Original Studio unchanged. See the PR for the current head and checks.

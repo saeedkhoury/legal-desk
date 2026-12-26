@@ -65,6 +65,16 @@ main form:has(input:focus-visible),
     border: 1px solid var(--solid-edge);
   }
 
+  /* The solid border above replaces the glass edge. */
+  main form,
+  main .home form {
+    --ring: #33486824;
+  }
+
+  #portal select {
+    box-shadow: none;
+  }
+
   aside nav button[aria-current],
   .tile[aria-pressed="true"] {
     background: #daeaff;

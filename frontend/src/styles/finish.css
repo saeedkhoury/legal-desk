@@ -214,7 +214,7 @@ main form:after {
 }
 aside select {
   background: #2446780d;
-  border: 1px solid #2547751c;
+  border: 1px solid var(--solid-edge);
   border-radius: 100px;
   box-shadow:
     inset 0 1px 4px #24396812,
@@ -276,7 +276,9 @@ main form,
 main .home form {
   border-radius: 100px;
   padding-inline: 1.18em 0.69em;
-  --depth: 0 10px 30px -6px #17366429, 0 2px 5px #0026520c, 0 0 0 1px #33486824;
+  --ring: var(--solid-edge);
+  --depth:
+    0 10px 30px -6px #17366429, 0 2px 5px #0026520c, 0 0 0 1px var(--ring);
   background:
     linear-gradient(116deg, #caf1ff55, #ffffff7a 40%, #d2e2ff44), #ffffff70;
 }
@@ -285,6 +287,7 @@ main .home form {
 }
 main form:focus-within,
 main .home form:focus-within {
+  --ring: #33486824;
   box-shadow:
     var(--glint),
     var(--depth),
@@ -364,7 +367,7 @@ dialog::backdrop {
   box-shadow: none;
 }
 #portal form {
-  border: 1px solid #23426336;
+  border: 1px solid var(--solid-edge);
   background: #fff9;
   border-radius: 28px;
   box-shadow:
@@ -375,6 +378,7 @@ dialog::backdrop {
   border: none;
   border-radius: 40px;
   background: #dcecff;
+  box-shadow: inset 0 0 0 1px var(--solid-edge);
 }
 .casegrid button {
   box-shadow: none;
@@ -398,6 +402,10 @@ dialog::backdrop {
   header .deskhome {
     font-size: 0;
     gap: 0;
+  }
+  header .deskhome svg {
+    width: 22px;
+    height: 22px;
   }
   header {
     gap: 6px;
