@@ -1,6 +1,6 @@
 # Legal Desk
 
-A Hebrew RTL assistant for checking case documents and upcoming meetings. Saeed approved the [revised design](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. Lozan verified the sources privately. The [specification](spec.md) and [implementation plan](plan.md) are on main. This scaffold serves examples for UI and test development. It uses no real documents, index, MCP server, API key or model.
+A Hebrew RTL assistant for checking case documents and upcoming meetings. Saeed approved the [revised design](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. Lozan verified the sources privately. The [specification](spec.md) and [implementation plan](plan.md) are on main. This scaffold serves examples for UI and test development. `dev.py start` also runs the real meeting server, but `/api/ask` stays an example stub with no documents, index, MCP call, API key or model until T-43 connects them.
 
 ## Run the example API
 

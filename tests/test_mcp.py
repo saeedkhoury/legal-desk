@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 
 import anyio
+import httpx2
 import pytest
 from fastapi.testclient import TestClient
 from mcp import Client
@@ -324,3 +325,165 @@ def test_url_comes_from_the_environment(monkeypatch):
     assert mcp_client.server_url() == "http://127.0.0.1:8765/mcp"
     monkeypatch.setenv("LEGAL_DESK_MCP_URL", "http://127.0.0.1:9999/mcp")
     assert mcp_client.server_url() == "http://127.0.0.1:9999/mcp"
+
+
+# Review of PR #5 · retry classification and one accurate log entry per attempt
+
+
+READ = {"read_id": "r1", "read_at": "2026-12-26T09:00:00+00:00"}
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        TimeoutError(),
+        ConnectionRefusedError(),
+        ConnectionResetError(),
+        BrokenPipeError(),
+        httpx2.ConnectError("x"),
+        httpx2.ReadError("x"),
+        httpx2.ReadTimeout("x"),
+        ExceptionGroup("g", [ConnectionRefusedError(), httpx2.ConnectError("x")]),
+    ],
+)
+def test_timeouts_and_connection_failures_are_retryable(error):
+    assert mcp_client._is_retryable(error)
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        PermissionError(),
+        FileNotFoundError(),
+        OSError(),
+        httpx2.LocalProtocolError("x"),
+        httpx2.RemoteProtocolError("x"),
+        ValueError(),
+        ExceptionGroup("g", [ConnectionRefusedError(), FileNotFoundError()]),
+        ExceptionGroup("g", [ExceptionGroup("h", [TimeoutError(), PermissionError()])]),
+    ],
+)
+def test_other_errors_are_not_retryable(error):
+    assert not mcp_client._is_retryable(error)
+
+
+def run_with_reply(monkeypatch, reply=None, error=None, case_id="A-101"):
+    """Call the client with a fixed reply or error, and return the log entries it made."""
+    calls = []
+
+    async def fake(url, case, timeout):
+        calls.append(case)
+        if error is not None:
+            raise error
+        return reply
+
+    monkeypatch.setattr(mcp_client, "_call_once", fake)
+    mcp_client.CALL_LOG.clear()
+    try:
+        result = anyio.run(lambda: mcp_client.get_next_meeting(case_id, url="http://unused"))
+        raised = None
+    except BaseException as exc:  # noqa: BLE001 - the test inspects what propagated
+        result, raised = None, exc
+    return result, raised, list(mcp_client.CALL_LOG), calls
+
+
+def assert_one_failed_entry(log, calls):
+    assert len(calls) == 1 and len(log) == 1
+    assert log[0].outcome == "ERROR" and log[0].read_id is None and log[0].error
+
+
+@pytest.mark.parametrize(
+    "data, expected",
+    [
+        ({"status": "ERROR", "code": "UNKNOWN_CASE"}, mcp_client.UnknownCaseError),
+        ({"status": "ERROR", "code": "SOMETHING_NEW"}, mcp_client.UnexpectedToolReply),
+    ],
+)
+def test_tool_errors_are_logged_once_and_propagate(monkeypatch, data, expected):
+    _result, raised, log, calls = run_with_reply(monkeypatch, {"is_error": True, "data": data})
+    assert isinstance(raised, expected)
+    assert_one_failed_entry(log, calls)
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {"status": "SCHEDULED", "case_id": "A-101", **READ},  # no time
+        {
+            "status": "SCHEDULED",
+            "case_id": "A-101",
+            **READ,
+            "starts_at": "2030-05-12T10:00:00+03:00",
+        },
+        {
+            "status": "NO_MEETING",
+            "case_id": "A-101",
+            **READ,
+            "starts_at": "2030-05-12T10:00:00+03:00",
+            "timezone": "Asia/Jerusalem",
+        },
+        {
+            "status": "SCHEDULED",
+            "case_id": "B-202",
+            **READ,
+            "starts_at": "2030-05-12T10:00:00+03:00",
+            "timezone": "Asia/Jerusalem",
+        },  # wrong case
+        {"status": "NO_MEETING", "case_id": "A-101", "read_at": READ["read_at"]},  # no read_id
+        {"status": "MAYBE", "case_id": "A-101", **READ},
+    ],
+)
+def test_invalid_replies_are_never_logged_as_success(monkeypatch, data):
+    result, raised, log, calls = run_with_reply(monkeypatch, {"is_error": False, "data": data})
+    assert raised is not None and result is None
+    assert_one_failed_entry(log, calls)
+
+
+def test_programming_error_is_logged_once_and_propagates(monkeypatch):
+    _result, raised, log, calls = run_with_reply(monkeypatch, error=KeyError("bug"))
+    assert isinstance(raised, KeyError)
+    assert_one_failed_entry(log, calls)
+    assert log[0].error == "KeyError"
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        PermissionError(),
+        httpx2.LocalProtocolError("x"),
+        ExceptionGroup("g", [ConnectionRefusedError(), FileNotFoundError()]),
+    ],
+)
+def test_non_retryable_failures_are_not_retried(monkeypatch, error):
+    _result, raised, log, calls = run_with_reply(monkeypatch, error=error)
+    assert raised is error
+    assert_one_failed_entry(log, calls)
+
+
+def test_retryable_failures_are_logged_per_attempt(monkeypatch):
+    result, raised, log, calls = run_with_reply(monkeypatch, error=ConnectionRefusedError())
+    assert raised is None and result.status == "UNAVAILABLE"
+    assert len(calls) == 2 and [c.attempt for c in log] == [1, 2]
+    assert all(c.outcome == "UNAVAILABLE_RETRYABLE" and c.read_id is None for c in log)
+
+
+def test_success_is_logged_once_with_its_read_id(monkeypatch):
+    data = {
+        "status": "SCHEDULED",
+        "case_id": "A-101",
+        **READ,
+        "starts_at": "2030-05-12T10:00:00+03:00",
+        "timezone": "Asia/Jerusalem",
+    }
+    result, raised, log, _calls = run_with_reply(monkeypatch, {"is_error": False, "data": data})
+    assert raised is None and result.display == "12.05.2030 10:00"
+    assert len(log) == 1 and log[0].outcome == "SCHEDULED" and log[0].read_id == "r1"
+    assert log[0].error is None
+
+
+def test_damaged_file_is_logged_once_without_read_id(monkeypatch):
+    reply = {"is_error": True, "data": {"status": "ERROR", "code": "INVALID_MEETINGS_FILE"}}
+    result, raised, log, calls = run_with_reply(monkeypatch, reply)
+    assert raised is None and result.status == "UNAVAILABLE"
+    assert len(calls) == 1 and len(log) == 1
+    assert log[0].outcome == "INVALID_MEETINGS_FILE" and log[0].read_id is None

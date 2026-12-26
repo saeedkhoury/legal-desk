@@ -29,13 +29,18 @@ SOURCE = "mcp:get_next_meeting"
 ISRAEL = ZoneInfo("Asia/Jerusalem")
 UNAVAILABLE_MESSAGE = "שירות הפגישות אינו זמין כרגע. אפשר לנסות שוב."
 
-# Failures that mean the service could not be reached in time. Only these are retried.
-RETRYABLE = (TimeoutError, OSError, httpx2.TransportError)
+# Only a timeout or a failed connection is retried. Builtin ConnectionError covers refused,
+# reset and aborted connections and broken pipes, but not other OSErrors such as
+# PermissionError or FileNotFoundError. httpx2.NetworkError covers connect, read, write and
+# close failures, but not protocol errors such as LocalProtocolError.
+RETRYABLE = (TimeoutError, ConnectionError, httpx2.TimeoutException, httpx2.NetworkError)
 
 logger = logging.getLogger(__name__)
 
 MeetingResult = ScheduledMeeting | NoMeeting | UnavailableMeeting
-Outcome = Literal["SCHEDULED", "NO_MEETING", "UNAVAILABLE_RETRYABLE", "INVALID_MEETINGS_FILE"]
+Outcome = Literal[
+    "SCHEDULED", "NO_MEETING", "UNAVAILABLE_RETRYABLE", "INVALID_MEETINGS_FILE", "ERROR"
+]
 
 
 @dataclass(frozen=True)
@@ -55,6 +60,9 @@ CALL_LOG: deque[McpCall] = deque(maxlen=500)
 
 class UnknownCaseError(Exception):
     """The server rejected the case. The backend allowlist should make this impossible."""
+
+    def __str__(self) -> str:
+        return f"UNKNOWN_CASE: {self.args[0] if self.args else ''}"
 
 
 class UnexpectedToolReply(Exception):
@@ -84,8 +92,11 @@ def _is_retryable(error: BaseException) -> bool:
 
 
 def _describe(error: BaseException) -> str:
+    """Error type, plus the message for this module's own errors. Never a reply body."""
     if isinstance(error, BaseExceptionGroup):
         return "; ".join(_describe(inner) for inner in error.exceptions)
+    if isinstance(error, (UnknownCaseError, UnexpectedToolReply)):
+        return f"{type(error).__name__}: {error}"
     return type(error).__name__
 
 
@@ -119,44 +130,59 @@ def _unavailable() -> UnavailableMeeting:
 async def get_next_meeting(
     case_id: str, *, url: str | None = None, timeout: float = TIMEOUT_SECONDS
 ) -> MeetingResult:
-    """Ask the meeting server now. Never cached, never reuses an earlier result."""
+    """Ask the meeting server now. Never cached, never reuses an earlier result.
+
+    Each attempt is logged exactly once, after its reply has been fully validated. A
+    failed attempt is logged with its error and no read ID. Only timeouts and connection
+    failures are retried. Any other exception is logged and then propagates.
+    """
     url = url or server_url()
     for attempt in range(1, ATTEMPTS + 1):
         started = time.perf_counter()
         try:
             reply = await _call_once(url, case_id, timeout)
+            result, outcome = _interpret(case_id, reply)
         except BaseException as error:
-            if not _is_retryable(error):
-                raise
-            _log(case_id, attempt, started, "UNAVAILABLE_RETRYABLE", error=_describe(error))
-            continue
-
-        if reply["is_error"]:
-            code = reply["data"].get("code")
-            if code == "UNKNOWN_CASE":
-                raise UnknownCaseError(case_id)
-            if code == "INVALID_MEETINGS_FILE":
-                _log(case_id, attempt, started, "INVALID_MEETINGS_FILE", error=code)
-                return _unavailable()
-            raise UnexpectedToolReply(reply["data"])
-
-        data = _Reply.model_validate(reply["data"])
-        if data.case_id != case_id:
-            raise RuntimeError(f"meeting server answered for {data.case_id}, not {case_id}")
-        _log(case_id, attempt, started, data.status, read_id=data.read_id)
-        read = {"source": SOURCE, "read_id": data.read_id, "read_at": data.read_at}
-        if data.status == "NO_MEETING":
-            return NoMeeting(status="NO_MEETING", **read)
-        if data.starts_at is None or data.timezone is None:
-            raise RuntimeError("SCHEDULED reply without a time")
-        return ScheduledMeeting(
-            status="SCHEDULED",
-            starts_at=data.starts_at,
-            display=_display(data.starts_at),
-            timezone="Asia/Jerusalem",
-            **read,
-        )
+            retry = _is_retryable(error)
+            outcome = "UNAVAILABLE_RETRYABLE" if retry else "ERROR"
+            _log(case_id, attempt, started, outcome, error=_describe(error))
+            if retry:
+                continue
+            raise
+        read_id = getattr(result, "read_id", None)
+        error = "INVALID_MEETINGS_FILE" if outcome == "INVALID_MEETINGS_FILE" else None
+        _log(case_id, attempt, started, outcome, read_id=read_id, error=error)
+        return result
     return _unavailable()
+
+
+def _interpret(case_id: str, reply: dict) -> tuple[MeetingResult, Outcome]:
+    """Turn one tool reply into a result. Raises for anything that is not a valid answer."""
+    if reply["is_error"]:
+        code = reply["data"].get("code")
+        if code == "UNKNOWN_CASE":
+            raise UnknownCaseError(case_id)
+        if code == "INVALID_MEETINGS_FILE":
+            return _unavailable(), "INVALID_MEETINGS_FILE"
+        raise UnexpectedToolReply(f"error code {code!r}")
+    data = _Reply.model_validate(reply["data"])
+    if data.case_id != case_id:
+        raise UnexpectedToolReply(f"answer for {data.case_id}, not {case_id}")
+    read = {"source": SOURCE, "read_id": data.read_id, "read_at": data.read_at}
+    if data.status == "NO_MEETING":
+        if data.starts_at is not None or data.timezone is not None:
+            raise UnexpectedToolReply("NO_MEETING with a time")
+        return NoMeeting(status="NO_MEETING", **read), "NO_MEETING"
+    if data.starts_at is None or data.timezone is None:
+        raise UnexpectedToolReply("SCHEDULED without a time")
+    meeting = ScheduledMeeting(
+        status="SCHEDULED",
+        starts_at=data.starts_at,
+        display=_display(data.starts_at),
+        timezone="Asia/Jerusalem",
+        **read,
+    )
+    return meeting, "SCHEDULED"
 
 
 def _display(starts_at: datetime) -> str:
