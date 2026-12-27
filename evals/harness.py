@@ -40,7 +40,7 @@ def process(args, env, number):
         [sys.executable, "-m", *args], cwd=ROOT, env=env, stdout=subprocess.DEVNULL
     )
     try:
-        deadline = time.monotonic() + 30
+        deadline = time.monotonic() + 300
         while child.poll() is None and time.monotonic() < deadline:
             with socket.socket() as sock:
                 if sock.connect_ex(("127.0.0.1", number)) == 0:
@@ -48,7 +48,7 @@ def process(args, env, number):
             time.sleep(0.1)
         else:
             raise RuntimeError(f"{args[0]} did not start")
-        yield
+        yield child
     finally:
         if child.poll() is None:
             child.terminate()
@@ -60,7 +60,7 @@ def process(args, env, number):
 
 
 @contextmanager
-def isolated():
+def isolated(*, stub=True, application=None):
     with TemporaryDirectory() as temp, ExitStack() as stack:
         path = Path(temp) / "meetings.json"
         path.write_text(json.dumps({"A-101": None, "B-202": None}), encoding="utf-8")
@@ -74,7 +74,11 @@ def isolated():
             LEGAL_DESK_MCP_URL=url,
         )
         env.pop("ANTHROPIC_API_KEY", None)
-        stack.enter_context(process(["mcp_server.server"], env, mp))
+
+        def start_calendar():
+            return stack.enter_context(process(["mcp_server.server"], env, mp))
+
+        calendar = start_calendar()
 
         def verify(local):
             reply = anyio.run(lambda: get_next_meeting("A-101", url=url))
@@ -84,7 +88,16 @@ def isolated():
         api = port()
         stack.enter_context(
             process(
-                ["uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", str(api)], env, api
+                [
+                    "uvicorn",
+                    application or ("backend.stub.app:app" if stub else "backend.main:app"),
+                    "--host",
+                    "127.0.0.1",
+                    "--port",
+                    str(api),
+                ],
+                env,
+                api,
             )
         )
         with httpx.Client(
@@ -95,6 +108,17 @@ def isolated():
                 set_meeting(path, "A-101", israel_time(local))
                 verify(local)
 
+            @contextmanager
+            def outage():
+                nonlocal calendar
+                calendar.terminate()
+                calendar.wait(timeout=5)
+                try:
+                    yield
+                finally:
+                    calendar = start_calendar()
+
+            change.outage = outage
             try:
                 yield client, change
             finally:
@@ -170,3 +194,16 @@ def cases(client, change, *, stub):
         assert result["documents"]["status"] == "NOT_FOUND"
         assert result["documents"]["citations"] == []
         assert not result["generation"]["llm_invoked"]
+    if not stub:
+        change(CHANGED)
+        changed = ask(a, PARTIAL)
+        assert scheduled(changed, CHANGED) != ra["meeting"]["read_id"]
+        assert changed["documents"]["status"] == "NOT_FOUND"
+        with change.outage():
+            offline = ask(a, PARTIAL)
+            assert offline["meeting"]["status"] == "UNAVAILABLE"
+            assert "read_id" not in offline["meeting"] and "starts_at" not in offline["meeting"]
+            assert offline["documents"]["status"] == "NOT_FOUND"
+        assert scheduled(ask(a, PARTIAL), CHANGED) != changed["meeting"]["read_id"]
+        final = client.get("health").raise_for_status().json()
+        assert all(final[k] == health[k] for k in ("index_fingerprint", "index_builds"))

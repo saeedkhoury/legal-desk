@@ -329,3 +329,16 @@ class ErrorDetail(Contract):
 class ErrorResponse(Labelled):
     request_id: str
     error: ErrorDetail
+
+
+class DocumentItem(Contract):
+    doc_id: str
+    doc_name: str
+    doc_type: Literal["contract", "addendum", "draft"]
+    version: int
+    signed: bool
+
+
+class DocumentList(Labelled):
+    collection: CaseCollection
+    documents: list[DocumentItem]

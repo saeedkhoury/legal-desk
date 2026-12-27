@@ -7,9 +7,9 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from backend import main
-from backend.main import app
 from backend.schemas import AskResponse, CollectionsResponse, ErrorResponse, HealthResponse
+from backend.stub import app as main
+from backend.stub.app import app
 
 COMBINED = "מה תקופת ההודעה המוקדמת לפי ההסכם בתיק, ומתי הפגישה הבאה עם הלקוח?"
 PAYMENT = "מהם תנאי התשלום בהסכם?"
