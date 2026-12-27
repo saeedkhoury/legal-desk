@@ -17,6 +17,32 @@ points at a missing or wrong passage fails CI.
 
 44 rows are calibration and 20 are holdout (31%).
 
+## Pre-run split correction
+
+The previous grouping separated two identical B-202 retrieval inputs. Before
+any T-12 run, group by retrieval intent within each case and keep identical
+normalized document queries in one split even across cases. Retain the original
+text, labels and row order. Group storage separately from sharing in A-101.
+Keep B-202 recipient address separate from delivery channel. Shared clauses
+can still occur in both splits. This measures generalization to questions
+within a fixed corpus, not performance on unseen clauses.
+
+| Split | A-101 / B-202 | Positive | Conflict | Negative | Partial | Draft only |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Calibration | 23 / 21 | 24 | 4 | 14 | 2 | 0 |
+| Holdout | 10 / 10 | 10 | 2 | 6 | 0 | 2 |
+
+Each case contributes 14 calibration and 6 holdout answerable rows.
+A-101 has 8/2 negatives and B-202 has 6/4. All four payment inputs stay
+in calibration. Both draft-only queries stay in holdout together with the
+identical B-202 negative input. Report absent strata as N/A. Count duplicate
+retrieval inputs separately from the end-to-end scenarios. Do not treat
+the payment pairs as independent retrieval evidence.
+
+After independent verification and the checked_by patch, record the final
+commit and dataset SHA-256. Tune only on calibration in a fresh session
+without this curation history. Freeze settings before scoring holdout once.
+
 ## Fields
 
 One JSON object per line, UTF-8, no blank lines.
@@ -47,7 +73,7 @@ One JSON object per line, UTF-8, no blank lines.
 | conflict | `FOUND_CONFLICT_RESOLVED` | Uses the addendum (45 days). Lists the contract (`SUPERSEDED`) and draft (`UNSIGNED_EXCLUDED`) as excluded. | hit@3, governing choice, exclusion reasons |
 | draft_only | `NOT_FOUND` | The only source is the unsigned draft, so nothing is submitted. The draft is listed as `UNSIGNED_ONLY`. | correct refusal, exclusion reason |
 | negative | `NOT_FOUND` | No passage passes the relevance threshold. Nothing is cited. | false-answer rate |
-| partial | `NOT_FOUND` for the document part | Says the payment terms are not found and still gives the meeting from MCP. | refusal plus meeting present |
+| partial | `NOT_FOUND` for the document part | Show missing payment terms and zero document citations in both cases. R1a (A-101) expects SCHEDULED on 12 May 2030 at 10:00 Israel time with the baseline fixture. R1b (B-202) expects NO_MEETING. Both require a successful MCP read and a read ID. | document refusal and correct meeting state |
 
 hit@3 is measured on retrieval output, before lineage expansion.
 

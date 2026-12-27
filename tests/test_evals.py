@@ -2,6 +2,7 @@
 
 import json
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -197,3 +198,50 @@ def test_meeting_questions_strip_the_meeting_part():
         if row["asks_meeting"]:
             assert "פגישה" in row["question"]
             assert "פגישה" not in row["document_query"]
+
+
+def test_document_queries_do_not_cross_splits():
+    by_query = defaultdict(set)
+    by_case = defaultdict(set)
+    for row in ROWS:
+        query = unicodedata.normalize("NFKC", row["document_query"]).casefold()
+        query = "".join(c for c in query if unicodedata.category(c) != "Cf")
+        query = " ".join(re.findall(r"\w+", query))
+        assert query, row["id"]
+        by_query[query].add(row["split"])
+        by_case[row["collection"], query].add(row["group_id"])
+    assert all(len(parts) == 1 for parts in by_query.values())
+    assert all(len(groups) == 1 for groups in by_case.values())
+
+
+def test_reviewed_intent_families():
+    groups = {r["id"]: r["group_id"] for r in ROWS}
+    for case, ids in [
+        ("A101", "P06 P10"),
+        ("A101", "P07 P08 P09"),
+        ("A101", "D01 D02"),
+        ("B202", "P06 P07 P10"),
+        ("B202", "P11 P14 P15"),
+    ]:
+        assert len({groups[f"{case}-{i}"] for i in ids.split()}) == 1, (case, ids)
+
+
+def test_frozen_split_denominators():
+    assert Counter(r["split"] for r in ROWS) == {"calibration": 44, "holdout": 20}
+    for case in ("case:A-101", "case:B-202"):
+        kinds = Counter(
+            r["split"]
+            for r in ROWS
+            if r["collection"] == case and r["kind"] in ("positive", "conflict")
+        )
+        assert kinds == {"calibration": 14, "holdout": 6}
+    assert Counter(r["split"] for r in ROWS if r["kind"] == "negative") == {
+        "calibration": 14,
+        "holdout": 6,
+    }
+    assert Counter(r["split"] for r in ROWS if r["kind"] == "draft_only") == {"holdout": 2}
+    assert Counter(r["split"] for r in ROWS if r["kind"] == "partial") == {"calibration": 2}
+    assert Counter(r["collection"] for r in ROWS if r["split"] == "holdout") == {
+        "case:A-101": 10,
+        "case:B-202": 10,
+    }
