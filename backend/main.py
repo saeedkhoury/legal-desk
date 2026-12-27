@@ -1,180 +1,251 @@
-"""FastAPI application. S2 / T-04 serves labelled examples only."""
+"""Local application. The example-only API lives in backend.stub.app."""
 
-import logging
-from typing import Annotated
+import re
+import socket
+from contextlib import asynccontextmanager
+from pathlib import Path
+from urllib.parse import urlparse
+from uuid import uuid4
 
-from fastapi import Body, FastAPI, Header, Request
+from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from starlette.exceptions import HTTPException
+from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from backend import examples
-from backend.errors import ERRORS, build_error
-from backend.schemas import (
-    AskRequest,
-    AskResponse,
-    Collection,
-    CollectionsResponse,
-    DocumentResponse,
-    ErrorCode,
-    HealthResponse,
-)
-from backend.stub.service import (
-    GenerationScenario,
-    MeetingScenario,
-    NoExampleError,
-    PublicScenario,
-    ScopeCheckError,
-    build_answer,
-    build_collections,
-    build_health,
-    find_document,
-    new_identity,
-)
+from backend import mcp_client
+from backend import schemas as s
+from backend.errors import ERRORS
+from backend.kb import public
+from backend.kb.index import CaseIndex, LocalEmbedder
+from backend.kb.ingestion import ingest
+from backend.kb.public_search import PublicIndex
+from backend.kb.relevance import CASE_SETTINGS, retrieve
+from backend.kb.resolver import ResolutionError
+from backend.rag.answer import case_answer, public_answer
+from backend.rag.evidence_only import omit_documents
+from backend.rag.generation import configured_mode
 
-logger = logging.getLogger(__name__)
-
-STUB_HEADERS = {"X-Legal-Desk-Stub": "true"}
-DESCRIPTION = """
-**Example-only stub (S2 / T-04).** Every response is a fixed example with `is_stub: true` and the
-header `X-Legal-Desk-Stub: true`. There is no search, model call, MCP call or corpus behind it.
-Results from this build never count as acceptance passes.
-
-Only the listed example questions are answered. Any other valid question returns 501
-`STUB_NO_EXAMPLE`, so a missing example is never mistaken for a missing source.
-
-Optional request headers select an example state. They are not part of the contract and disappear
-with the stub:
-
-| Header | Values (default first) |
-| --- | --- |
-| `X-Stub-Generation` | `keyless`, `live`, `abstained`, `llm_error`, `invalid_output`, `budget_exhausted`, `scope_failure` |
-| `X-Stub-Meeting` | `scheduled`, `changed`, `unavailable` |
-| `X-Stub-Public` | `partial`, `complete` |
-"""
-
-GenerationHeader = Annotated[
-    GenerationScenario, Header(alias="X-Stub-Generation", include_in_schema=False)
-]
-MeetingHeader = Annotated[MeetingScenario, Header(alias="X-Stub-Meeting", include_in_schema=False)]
-PublicHeader = Annotated[PublicScenario, Header(alias="X-Stub-Public", include_in_schema=False)]
-
-app = FastAPI(
-    title="Legal Desk API (example-only stub)", version="0.1.0-stub", description=DESCRIPTION
+ROOT = Path(__file__).resolve().parents[1]
+MEETING = re.compile(r"(?:^|\s)ו?(?:ה?פגיש(?:ה|ות|ת)|meeting|appointment)\b", re.IGNORECASE)
+ONLY = re.compile(
+    r"(?:מתי|מה|יום|שעה|האם|יש|הבא(?:ה|ות)?|ה?מועד|ה?תאריך|של|לי|עם|הלקוח(?:ה)?|בתיק|לנו|נקבעה|ב?איזה|באיזו|בשעה|next|is|the|when|my)",
+    re.IGNORECASE,
 )
 
 
-class ApiError(Exception):
-    def __init__(self, code: ErrorCode):
-        super().__init__(code)
-        self.code = code
+def split_question(question):
+    match = MEETING.search(question)
+    if not match:
+        return question, False
+    rest = MEETING.sub(" ", question).strip()
+    if all(ONLY.fullmatch(w) for w in re.findall(r"\w+", rest)):
+        return None, True
+    parts = re.split(r"\s*[,?]\s*|\s+ו(?=מתי|מה|האם|באיז|כמה|מי)", question)
+    docs = [p.strip() for p in parts if p.strip() and not MEETING.search(p)]
+    return (" ".join(docs) + "?" if docs else question), True
 
 
-def error_response(code: ErrorCode, headers: dict[str, str] | None = None) -> JSONResponse:
+def source(record):
+    return {
+        "chunk_id": record.passage_id,
+        "publisher": record.publisher,
+        "page_title": record.title,
+        "url": record.url,
+        "section": record.section,
+        "bullet": record.bullet,
+        "access_date": record.access_date,
+        "license_note": record.license_note,
+    }
+
+
+class Service:
+    def __init__(self, encoder):
+        self.chunks = ingest(ROOT / "data/mock/cases")
+        self.index = CaseIndex(encoder, header=CASE_SETTINGS.header)
+        self.index.build(self.chunks)
+        self.state = public.load(ROOT / "data/public")
+        self.general = PublicIndex(self.state, encoder)
+
+    def collections(self):
+        loaded = [source(p.record) for p in self.state.passages]
+        missing = [
+            dict(
+                **source(self.state.records[k]),
+                reason="INVALID" if k in self.state.invalid else "MISSING",
+            )
+            for k in (*self.state.missing, *self.state.invalid)
+        ]
+        steps = ["בדקו את קובצי המקורות לפי sources.md והפעילו מחדש את השירות."] if missing else []
+        return s.CollectionsResponse(
+            is_stub=False,
+            cases=[
+                {"collection": "case:" + c, "case_id": c}
+                for c in sorted({p.case_id for p in self.chunks})
+            ],
+            public={
+                "collection": "public",
+                "status": self.state.status.upper(),
+                "loaded": loaded,
+                "missing": missing,
+                "notice": self.state.notice,
+                "recovery_steps": steps,
+            },
+        )
+
+    def inventory(self, collection):
+        return [p for p in self.chunks if p.collection == collection]
+
+    def documents(self, collection, question, mode, **transport):
+        if collection == "public":
+            result = self.general.search(question)
+            passages = [
+                s.RetrievedPublicPassage(
+                    **source(h.chunk.record),
+                    text=h.chunk.text,
+                    score=h.fused,
+                    passed_relevance=h in result.selected,
+                )
+                for h in result.retrieved
+            ]
+            return public_answer(passages, question, mode, **transport)
+        hits, selected, _ = retrieve(self.index, collection, question, CASE_SETTINGS)
+        return case_answer(
+            collection, hits, selected, self.inventory(collection), question, mode, **transport
+        )
+
+
+def summary(p):
+    return {key: getattr(p, key) for key in s.DocumentItem.model_fields}
+
+
+def error(code):
+    status, message = ERRORS[code]
     return JSONResponse(
-        build_error(code).model_dump(mode="json"),
-        status_code=ERRORS[code][0],
-        headers={**(headers or {}), **STUB_HEADERS},
+        {"is_stub": False, "request_id": str(uuid4()), "error": {"code": code, "message": message}},
+        status_code=status,
     )
 
 
-@app.middleware("http")
-async def label_stub(request: Request, call_next):
-    response = await call_next(request)
-    response.headers.update(STUB_HEADERS)
-    return response
+def create_app(encoder=None, *, capture=None):
+    @asynccontextmanager
+    async def lifespan(app):
+        app.state.service = Service(
+            encoder if encoder is not None else LocalEmbedder(CASE_SETTINGS.model)
+        )
+        yield
+
+    app = FastAPI(title="Legal Desk", lifespan=lifespan)
+    app.add_middleware(
+        TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver", "[::1]"]
+    )
+
+    @app.middleware("http")
+    async def restrict_ask(request, call_next):
+        if request.method == "POST" and request.url.path == "/api/ask":
+            length = request.headers.get("content-length", "")
+            if not length.isdecimal() or len(length) > 6 or int(length) > 8192:
+                return error("INVALID_REQUEST")
+            if request.headers.get("content-type", "").split(";")[0].strip() != "application/json":
+                return error("INVALID_REQUEST")
+        return await call_next(request)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request, exc):
+        fields = {e["loc"][-1] for e in exc.errors() if e["loc"]}
+        return error(
+            "INVALID_COLLECTION"
+            if "collection" in fields
+            else "INVALID_QUESTION"
+            if "question" in fields
+            else "INVALID_REQUEST"
+        )
+
+    @app.exception_handler(ResolutionError)
+    async def scope_error(request, exc):
+        return error("SCOPE_CHECK_FAILED")
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request, exc):
+        return error(exc.detail if exc.detail in ERRORS else "NOT_FOUND")
+
+    @app.exception_handler(Exception)
+    async def failed(request, exc):
+        return error("INTERNAL_ERROR")
+
+    @app.get("/api/health")
+    def health() -> s.HealthResponse:
+        index = app.state.service.index
+        server = urlparse(mcp_client.server_url())
+        try:
+            with socket.create_connection((server.hostname, server.port), timeout=0.3):
+                status = "REACHABLE"
+        except OSError:
+            status = "UNAVAILABLE"
+        return s.HealthResponse(
+            is_stub=False,
+            mode=configured_mode(),
+            mcp={"status": status},
+            index_fingerprint=index.fingerprint,
+            index_builds=index.index_builds,
+        )
+
+    @app.get("/api/collections")
+    def collections() -> s.CollectionsResponse:
+        return app.state.service.collections()
+
+    @app.get("/api/documents")
+    def documents(collection: s.CaseCollection) -> s.DocumentList:
+        items = {p.doc_id: summary(p) for p in app.state.service.inventory(collection)}
+        return s.DocumentList(
+            is_stub=False, collection=collection, documents=[items[k] for k in sorted(items)]
+        )
+
+    @app.get("/api/documents/{doc_id}")
+    def document(collection: s.CaseCollection, doc_id: str) -> s.DocumentResponse:
+        found = [p for p in app.state.service.inventory(collection) if p.doc_id == doc_id]
+        if not found:
+            raise HTTPException(404, "DOCUMENT_NOT_FOUND")
+        return s.DocumentResponse(
+            is_stub=False,
+            collection=collection,
+            **summary(found[0]),
+            passages=[{k: getattr(p, k) for k in s.DocumentPassage.model_fields} for p in found],
+        )
+
+    @app.post("/api/ask")
+    async def ask(body: s.AskRequest) -> s.AskResponse:
+        collection = body.collection
+        query, calendar = (
+            (body.question, False) if collection == "public" else split_question(body.question)
+        )
+        mode = configured_mode()
+        part = (
+            await run_in_threadpool(
+                app.state.service.documents, collection, query, mode, capture=capture
+            )
+            if query
+            else omit_documents()
+        )
+        meeting = await mcp_client.get_next_meeting(collection.split(":")[1]) if calendar else None
+        return s.AskResponse(
+            is_stub=False,
+            request_id=str(uuid4()),
+            mode=mode,
+            collection=collection,
+            generation=part.generation,
+            documents=part.documents,
+            meeting=meeting,
+            evidence=part.evidence,
+        )
+
+    bundle = ROOT / "frontend/dist"
+    if not (bundle / "index.html").exists():
+        bundle = ROOT / "frontend/release"
+    if (bundle / "index.html").exists():
+        app.mount("/", StaticFiles(directory=bundle, html=True), name="frontend")
+    return app
 
 
-@app.exception_handler(ApiError)
-async def handle_api_error(request: Request, error: ApiError) -> JSONResponse:
-    return error_response(error.code)
-
-
-@app.exception_handler(RequestValidationError)
-async def handle_invalid_request(request: Request, error: RequestValidationError) -> JSONResponse:
-    fields = {item["loc"][-1] for item in error.errors()}
-    if "collection" in fields:
-        return error_response("INVALID_COLLECTION")
-    if "question" in fields:
-        return error_response("INVALID_QUESTION")
-    return error_response("INVALID_REQUEST")
-
-
-@app.exception_handler(HTTPException)
-async def handle_http_error(request: Request, error: HTTPException) -> JSONResponse:
-    codes: dict[int, ErrorCode] = {404: "NOT_FOUND", 405: "METHOD_NOT_ALLOWED"}
-    code = codes.get(error.status_code)
-    if code is None:
-        code = "INVALID_REQUEST" if error.status_code < 500 else "INTERNAL_ERROR"
-    return error_response(code, error.headers)
-
-
-@app.exception_handler(Exception)
-async def handle_unexpected_error(request: Request, error: Exception) -> JSONResponse:
-    logger.error("Unhandled error", exc_info=error)
-    return error_response("INTERNAL_ERROR")
-
-
-@app.get("/api/health")
-def health() -> HealthResponse:
-    """Configured mode, MCP status and index state."""
-    return build_health()
-
-
-@app.get(
-    "/api/collections",
-    responses=examples.errors("INVALID_REQUEST"),
-)
-def collections(public: PublicHeader = "partial") -> CollectionsResponse:
-    """The two cases and the public collection, with loaded and missing public passages."""
-    return build_collections(public)
-
-
-@app.post(
-    "/api/ask",
-    responses=examples.errors(
-        "INVALID_QUESTION",
-        "INVALID_COLLECTION",
-        "INVALID_REQUEST",
-        "SCOPE_CHECK_FAILED",
-        "INTERNAL_ERROR",
-        "STUB_NO_EXAMPLE",
-    ),
-)
-def ask(
-    request: Annotated[AskRequest, Body(openapi_examples=examples.REQUEST_EXAMPLES)],
-    generation: GenerationHeader = "keyless",
-    meeting: MeetingHeader = "scheduled",
-    public: PublicHeader = "partial",
-) -> AskResponse:
-    """Answer one question in one collection. Retry resends the same request."""
-    try:
-        return build_answer(request, new_identity(), generation, meeting, public)
-    except NoExampleError as error:
-        raise ApiError("STUB_NO_EXAMPLE") from error
-    except ScopeCheckError as error:
-        raise ApiError("SCOPE_CHECK_FAILED") from error
-
-
-@app.get(
-    "/api/documents/{doc_id}",
-    responses=examples.errors("DOCUMENT_NOT_FOUND", "INVALID_COLLECTION"),
-)
-def document(doc_id: str, collection: Collection) -> DocumentResponse:
-    """Open a citation by registered ID, only inside its own case."""
-    found = find_document(doc_id, collection)
-    if found is None:
-        raise ApiError("DOCUMENT_NOT_FOUND")
-    return found
-
-
-generate_openapi = app.openapi
-
-
-def openapi_with_examples() -> dict:
-    if app.openapi_schema is None:
-        examples.attach_ok_examples(generate_openapi())
-    return app.openapi_schema
-
-
-app.openapi = openapi_with_examples
+app = create_app()

@@ -20,7 +20,7 @@ from fastapi.testclient import TestClient
 from mcp import Client
 
 from backend import mcp_client
-from backend.main import app
+from backend.stub.app import app
 from mcp_server import meetings, server
 
 ROOT = Path(__file__).resolve().parent.parent
