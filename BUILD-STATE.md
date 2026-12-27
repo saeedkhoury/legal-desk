@@ -3,8 +3,8 @@
 - Project type(s): Web (Hebrew RTL React/Vite UI) + System (Python backend, RAG, MCP server)
 - Track: Product (stages 0 and 8 skipped; 7 compressed to a submission checklist; 9 dropped)
 - Stage 3 Design approved by Saeed on 2026-12-19. Stage 2 advanced under an unreviewed override on 2026-12-18.
-- Next step · [S6 / T-60 review](HANDOFF.md). Saeed approved the [Liquid Glass styling](frontend/S6.md) on 2026-12-24. S2 merged at 931b67b. T3 integration follows the S6 merge.
-- Last updated: 2026-12-24
+- Next step · [Independent development](HANDOFF.md#independent-development). T-40 merged at 0c9766b. Saeed starts T-42. T-12 needs independently verified T-51 on main. The original Stage 2 hashes below remain historical evidence.
+- Last updated: 2026-12-27
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet (opus for stage 2)
 - Spec mode: spec-kit (set up in stage 4)
