@@ -2,11 +2,11 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · S4 / T-42 · Ready for review**
+**Current task · T-12 · Frozen results and documented limitation**
 
-1. Merge the Evidence-Only pull request from `feat/f3-evidence-only` once `ci` passes on its exact head, then check main CI. T-40 merged at 0c9766b. T-12 can proceed independently after Tamer verifies the labels and PR #7 merges.
-2. Tamer and Lozan accepted the 30 December target. Confirm remaining hours and submission sender. Tamer owns T-43. T-42 remains with Saeed unless Lozan explicitly agrees.
-3. Retain shared UI ownership. Saeed leads styling and T-64. Tamer integrates styles and handles UI behavior. Test his suggested Heebo-first stack, home `#0B54F0`, cases `#004FBE`, persistent polite live region, preserved focus and 3px outlines with 3px offset including forced colors. Check R1 explicitly reports missing payment information alongside the meeting. Separate retrieved, submitted and excluded evidence and explain exclusions.
+1. The registered fallback applies. See [retrieval report](../../evals/retrieval-report.md). Preserve the frozen holdout.
+2. Saeed continues the remaining integration in separate branches. The first public filter and React shell landed in PRs #13 and #14.
+3. T-41 follows T-12 on main. T-43 must keep evidence and meeting reads separate.
 
 ## Next assignments in dependency order
 
@@ -19,6 +19,18 @@
 ## Work log · newest first
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
+
+**27 December 2026 · Saeed · S3 step 9 / T-12 · Recorded fallback**
+
+- Started from f891e9c after [PR #7](https://github.com/saeedkhoury/legal-desk/pull/7) merged and [main CI passed](https://github.com/saeedkhoury/legal-desk/actions/runs/52168118824). The dataset hash matched `e587579f`.
+- Added the case relevance gate in `backend/kb/relevance.py` and the experiment tool in `tools/retrieval_eval.py`. Added the report, sealed settings, holdout totals and tests, and moved ADR-004 to Decided with a recorded limit. The API and stub are unchanged.
+- No candidate met every criterion. The protocol's fallback selects MiniLM hybrid with a wording-overlap requirement. Hit@3 after the gate was 25/28 on calibration and **9/12 (75%) on the holdout, below the 90% target**. Hit@3 before the gate was 28/28 and 12/12. No negative passed (0/16 and 0/6). Version groups were complete for all 11 clauses and the slowest embedding took 9.2 ms.
+- Settings were sealed as `fc943c92` before the only holdout run. Tuning used calibration rows only. No holdout row was displayed and nothing was retuned. The holdout is now used up.
+- mpnet-base was excluded because its official file is 1.11 GB. Neither it nor the unregistered quantized version was measured.
+- Verification on macOS after syncing 9a7541f. Lint and 479 tests passed. Real local embeddings ran. No paid calls or live acceptance claims.
+- Open points. The correct governing clause led for only 7 of 12 holdout questions, and at least three questions returned a found status led by the wrong clause. T-41 and T-43 need to handle this. The published score is still the fused ranking score, while the gate uses its own weighted score. `HANDOFF.md`, `BUILD-STATE.md` and the architecture stack table still describe T-12 as pending or provisional.
+- Next · T-41 and T-43 use `retrieve(index, collection, document_query, CASE_SETTINGS)`. Keep the case and public filters separate.
+- Proposed changelog · Filter weak case matches before answering, with measured limits on real questions.
 
 **27 December 2026 · Saeed · S4 step 13 / T-42 · Ready for review**
 
