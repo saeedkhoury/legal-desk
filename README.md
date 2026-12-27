@@ -37,7 +37,18 @@ Use `--file` to edit a copy instead, and `--case`, `--at "YYYY-MM-DD HH:MM"` or 
 
 ## Planned release behavior
 
-Live mode will send questions and submitted passages to Claude. Use fictional data only. A clean installation will start with Kol Zchut alone and show an incomplete collection. AT-7 requires the additional local National Insurance passage. Once T-30/T-31 ship, open its link in sources.md, go to פיטורים → הודעה מוקדמת של המעסיק על הפיטורים, and copy the first bullet through its final full stop unchanged. Save it with the retrieval date in `data/public/local/btl-dismiss-notice-b1.md`, run `python dev.py sources` and restart. Keep this file out of Git. The sources command is planned for that stage.
+Live mode will send questions and submitted passages to Claude. Use fictional data only.
+
+### Public sources
+
+A clean installation starts with the Kol Zchut passage alone, so the public collection is incomplete. AT-7 also needs the National Insurance passage, which cannot be stored in Git.
+
+1. Open its link in [sources.md](sources.md) and go to פיטורים → הודעה מוקדמת של המעסיק על הפיטורים.
+2. Copy the first bullet through its final full stop, unchanged.
+3. Create `data/public/local/btl-dismiss-notice-b1.md`. Start it with front matter that has `passage_id: "PUB-BTL-DISMISS:notice:b1"` and `retrieved:` with today's date, then paste the bullet on the next line. See sources.md for the exact layout.
+4. Run `python dev.py sources`, then restart.
+
+The command checks both passages against their recorded hashes, regenerates `sources.md` and reports which passages loaded, which are missing and which need a new human check. Keep the local file out of Git. The public index and public mode arrive with T-31.
 
 ## Design references
 
