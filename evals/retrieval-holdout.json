@@ -1,0 +1,47 @@
+{
+  "freeze_sha256": "fc943c9200d8521943c302150f9a9dfc9f629e7b5ad4acf7e48d261157e5de23",
+  "status": "complete",
+  "machine": "Darwin arm64, Python 3.12.16",
+  "rows": 20,
+  "metrics": {
+    "entry": [
+      12,
+      12
+    ],
+    "exit": [
+      9,
+      12
+    ],
+    "exit_by_case": {
+      "case:A-101": [
+        5,
+        6
+      ],
+      "case:B-202": [
+        4,
+        6
+      ]
+    },
+    "negatives_passed": [
+      0,
+      6
+    ],
+    "leading_topic_governs": [
+      7,
+      12
+    ],
+    "expected_status": [
+      18,
+      20
+    ]
+  },
+  "lineage": [
+    11,
+    11
+  ],
+  "embedding": {
+    "median_ms": 3.8,
+    "p95_ms": 4.3,
+    "max_ms": 4.5
+  }
+}
