@@ -39,15 +39,15 @@ def add_local(root: Path, text=FAKE, passage=public.BTL, retrieved="2026-12-27")
     )
 
 
-def test_clean_clone_has_kol_zchut_only():
-    state = public.load(DATA)
+def test_clean_clone_has_kol_zchut_only(root):
+    state = public.load(root)
     assert [p.chunk_id for p in state.passages] == [public.KZ]
     assert state.status == "partial"
     assert state.notice == "אוסף המקורות חלקי. התשובות מבוססות על כל־זכות בלבד."
 
 
-def test_kol_zchut_supports_writing_and_advance_with_no_number():
-    (passage,) = public.load(DATA).passages
+def test_kol_zchut_supports_writing_and_advance_with_no_number(root):
+    (passage,) = public.load(root).passages
     assert "בכתב" in passage.text
     assert "ומראש" in passage.text
     assert not re.search(r"\d", passage.text)
