@@ -1,6 +1,6 @@
 # Legal Desk · Implementation plan
 
-**L1 / T-02 · 23 December 2026 · Revision 3, draft for review by Saeed and Tamer**
+**L1 / T-02 · Revision 3 published 23 December 2026. Workflow amendment to §9 approved by Saeed on 27 December 2026.**
 
 This plan says how the team will build what [spec.md](spec.md) defines. If the two disagree, `spec.md` wins. Design reasons are in the [architecture](docs/company/02-architecture.md) and its [decision records](docs/company/adr/). Task IDs (`T-nn`) come from the [engineering plan](docs/company/02-plan.md).
 
@@ -340,7 +340,9 @@ Cancelling alone is not enough, because a response can arrive after the switch. 
 
 ## 9. Work order, owners and dependencies
 
-A step starts only when the steps it depends on are merged. Every step after the planning commits uses a branch and a pull request, reviewed by a different teammate.
+Start implementation from merged prerequisites listed below. While waiting, prepare checks or pick another ready task. Use a separate branch and pull request for each task or coherent group.
+
+**Independent development · 27 December 2026.** Peer feedback is asynchronous and optional. The author or Saeed may squash-merge an authorized, up-to-date PR after required `ci` passes on its exact head. Check for unresolved defects and verify the main run afterward. Follow [the shared procedure](HANDOFF.md#independent-development). This supersedes the peer sign-off rule in the [original engineering plan](docs/company/02-plan.md). Independent evaluation label checks, human source verification and second-machine release checks still apply.
 
 | # | Step | Tasks | Owner | Depends on |
 | --- | --- | --- | --- | --- |

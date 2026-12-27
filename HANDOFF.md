@@ -1,16 +1,25 @@
 # Legal Desk · Start here
 
-[Start review 04](START-HERE.md) · [Original blue RTL gallery](docs/company/03-design/original/index.html) · [Interactive preview](docs/company/03-design/studio.html). Use the three original screens for layout and the current design handoff. The preview is the current visual reference and a simulated prototype only. The editorial HTML and v2 review are retired.
+[Start here](START-HERE.md) · [Original blue RTL gallery](docs/company/03-design/original/index.html) · [Interactive preview](docs/company/03-design/studio.html). Use the three original screens for layout and the current design handoff. The preview is the current visual reference and a simulated prototype only. The editorial HTML and v2 review are retired.
 
-**24 December 2026 · S6 design approved by Saeed**
+## Independent development
 
-[S1](spec.md) and [L1](plan.md) landed separately at `6967c2b` and `714081d`. [S2 merged](https://github.com/saeedkhoury/legal-desk/pull/2) at `931b67b`. Main requires an up-to-date branch, passing ci and one approval. Use GitHub for current PR and merge status.
+Saeed approved this workflow on 27 December 2026. It replaces earlier PR sign-off instructions, including the historical engineering plan and older personal checklists. Use [plan §9](plan.md) for dependencies. Check GitHub and the latest owner log before starting. A review request alone never blocks work.
 
-| Agent | Current assignment | Completion check |
+1. Work on your own feature branch from updated main after prerequisites merge. If a dependency is pending, choose another ready task or prepare tests. Coordinate transfers before editing another owner’s work.
+2. Check the diff, run lint and automated tests, commit only intended paths, then run `python3.12 dev.py scan-secrets` before every push. Stop on any failure. Open a PR with task IDs, evidence, limitations and known risks. Ask for optional feedback when useful. Address concrete defects regardless of who finds them.
+3. Keep PRs mandatory on main with zero required approvals, strict required `ci`, administrator enforcement and no force pushes or deletions. The author or Saeed may squash-merge a ready, current PR after verifying the exact head and successful checks. Pin the merge to that SHA. Recheck after every update. No direct pushes or bypasses. Agents still need the user’s specific publication authorization.
+4. Verify the merge SHA and CI on main. Record the link, checks, remaining gaps and next owner. Label verification by a second person, human source checks, second-machine release testing and live acceptance evidence remain independent requirements.
+
+## Current assignments
+
+S1 and L1 landed separately at `6967c2b` and `714081d`. [S3 search](https://github.com/saeedkhoury/legal-desk/pull/6) and [T-40 resolution](https://github.com/saeedkhoury/legal-desk/pull/8) are on main at `72dca9e` and `0c9766b`.
+
+| Owner | Ready work | Completion check |
 | --- | --- | --- |
-| [Saeed Khoury](docs/handoffs/saeed.md) | S6 / T-60 styling on feat/f4-visual-styles and T1 review | Obtain Lozan’s review. Reconcile T2 tokens with Tamer. S3 also needs T1. |
-| [Lozan Amer](docs/handoffs/lozan.md) | Review [S6](frontend/S6.md) and continue L2 separately | Check the standalone preview. Start T-51 after T1. |
-| [Tamer Ibrahem](docs/handoffs/tamer.md) | T1 / T-03 and separate T2 design handoff | Request both T1 reviews. After S6 merges, use the approved styles for T3. |
+| [Saeed](docs/handoffs/saeed.md) | T-42 Evidence-Only. T-12 after verified T-51 merges. | Keyless isolation and conflict tests. Report calibration separately from the frozen holdout. |
+| [Lozan](docs/handoffs/lozan.md) | Refresh [T-51](https://github.com/saeedkhoury/legal-desk/pull/7) and coordinate with Tamer. T-30/T-31 can proceed independently. | Confirm each label has a real second check before merging T-51. T-50a follows T-51. |
+| [Tamer](docs/handoffs/tamer.md) | Verify T-51 labels and group separation. Continue T3 under specs/001-f4-ui-shell/. | Mark only checked rows. Test the RTL shell, keyboard behavior and stale responses. |
 
 ## Start a session
 
@@ -25,10 +34,8 @@ If a teammate lacks these files, check the branch and follow [setup](START-HERE.
 ## Order of work
 
 1. **Coordinate.** Tamer and Lozan accepted the 30 December target. Tamer owns T-43. Saeed retains T-42 unless Lozan agrees. Confirm remaining availability and the submission sender.
-2. **Review S6.** Open [frontend/preview.html](frontend/preview.html) in Chrome from the complete checkout. The preview uses simulated data. See [the integration notes](frontend/S6.md).
-3. **Keep branches separate.** Continue T1 and L2 independently. Follow [team plan §7](docs/company/02-team-plan.md) for checks before merging.
-4. **Integrate.** Follow the task dependencies in the [engineering plan](docs/company/02-plan.md) and the revised UI split in the [team plan](docs/company/02-team-plan.md). Saeed supplies the API stub before Lozan’s first harness. Tamer integrates Saeed’s styles. The team checks the same seven live scenarios and reports keyless checks separately.
-5. **Release.** Lozan records actual results including failures. Saeed prepares the release UI bundle. Tamer verifies the clean clone. All rehearse the three demo segments. The team confirms one sender and checks repository access before submission.
+2. **Integrate.** Use the [S6 preview](frontend/preview.html) and [integration notes](frontend/S6.md). The preview uses simulated data. Tamer owns T-43. Run AT-1 through AT-5 and R1 on its branch before merge. Report keyless checks separately.
+3. **Release.** Lozan records actual results. Saeed prepares the release bundle. Tamer checks the exact revision on a second machine. All rehearse and confirm one submission sender.
 
 ## End every session
 

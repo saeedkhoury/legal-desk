@@ -18,3 +18,5 @@ Check each item and mark it present, missing or untested:
 - **Gates intact.** No root spec.md or plan.md exists before S1 and L1, and the four hash-bound planning documents match BUILD-STATE.md.
 
 Return one table of items with status, evidence and owner, then the next action for each missing required item. Do not run it for them.
+
+When GitHub access permits, verify mandatory main PRs, zero required approvals, strict ci, administrator enforcement and disabled force pushes and deletions. Distinguish missing access from a failed check.

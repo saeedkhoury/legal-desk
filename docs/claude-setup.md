@@ -1,13 +1,8 @@
 # Legal Desk · Claude Code setup
 
-## Start a review today
+## Start a session
 
-Open the repository root in VS Code. Use a **fresh Claude Code session** so the project commands load. Start with [HANDOFF.md](../HANDOFF.md), then [SKILLS.md](../SKILLS.md). Use the prompts in HANDOFF.md. Tamer.txt and Lozan.txt are historical kickoff prompts. For S2 use the [README](../README.md) to run the examples without a key.
-
-1. On a clean local main branch, run `git pull --ff-only origin main`. With changes or a different branch, preserve that checkout and use a fresh clone for review.
-2. Run `git status -sb` and `git log -5 --oneline`. Confirm the reviewed commit. Inspect the command list by typing `/desk-` in Claude Code.
-3. Run `/desk-next Tamer`, `/desk-next Lozan` or `/desk-next Saeed`. Check the result against your personal log and the latest published evidence. A missing document or an unverified source remains pending.
-4. Finish with `/desk-handoff` followed by your name and task ID. Return the report to Saeed in chat. Do not commit a review log during the read-only round.
+Open the repository root in a fresh Claude Code session. Read [HANDOFF.md](../HANDOFF.md) and [SKILLS.md](../SKILLS.md). Tamer.txt and Lozan.txt are historical prompts. Run `/desk-doctor` and `/desk-next` with your name. Follow the [independent workflow](../HANDOFF.md#independent-development) and finish with `/desk-handoff`. For a read-only review return the log in chat.
 
 If a command is unavailable, confirm the repository root and open the matching `.claude/skills/<name>/SKILL.md` as plain instructions. Supply the same owner and task manually. A personal tool with the same name can differ from the repository version. Use the linked project file to resolve ambiguity. Never paste credentials into chat or commit local settings.
 

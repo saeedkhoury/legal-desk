@@ -28,13 +28,9 @@ Read [the setup guide](docs/claude-setup.md) and run `/desk-doctor <your name>` 
 
 On a clean main branch, update with `git pull --ff-only origin main`. Otherwise use a fresh clone. If a command is unavailable, read its SKILL.md directly with the same input.
 
-## Current review round
+## Independent development
 
-- **Saeed** — Start with `/desk-next Saeed`. When Lozan returns L0, attach the report and use `/desk-sources Saeed reconcile L0`. Resolve any unsupported claims before drafting S1.
-- **Tamer** — Use `/desk-design Tamer T2 follow-up` with [Studio](docs/company/03-design/studio.html) and the provisional documents if available. Report the §5 check and open design decisions from the [prep packet](docs/handoffs/saeed-prep.md).
-- **Lozan** — Use `/desk-sources Lozan L0`. Personally verify the two links and passages before signing off. Return section 3.1 of the packet in chat.
-
-Close with `/desk-handoff` and your name and task ID. Follow the log rules in HANDOFF.md. Only verified L0 blocks S1. S1 introduces root `spec.md` alone. L1 introduces root `plan.md` alone after S1 lands. Application work follows both commits and each task's dependencies.
+Run `/desk-next` with your name and use the [current queue](HANDOFF.md#current-assignments). Check plan §9 dependencies on GitHub. Use `/desk-publish` for readiness and `/desk-handoff` to record results. Follow [the merge procedure](HANDOFF.md#independent-development). Peer approval is optional. Label checks and release verification remain required.
 
 ## Optional personal skills
 

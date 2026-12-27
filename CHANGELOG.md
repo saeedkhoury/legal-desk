@@ -2,6 +2,11 @@
 
 Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared changes here. Record the date, task, impact and evidence. Move entries to a release only after verifying the relevant Git history. No application release yet.
 
+## 27 December 2026
+
+- Saeed enabled independent development. PRs and up-to-date CI remain mandatory, with asynchronous peer feedback. See [the workflow](HANDOFF.md#independent-development).
+- [T-40](https://github.com/saeedkhoury/legal-desk/pull/8) merged at `0c9766b`. [Main CI passed](https://github.com/saeedkhoury/legal-desk/actions/runs/52117298649). The resolver chooses signed overrides and excludes unsigned drafts. Mixed-topic false refusals still need measurement.
+
 ## Verified 24 December 2026
 
 - S6 / T-60 · Saeed approved the [RTL styling and preview](frontend/S6.md). React integration remains with Tamer in T3.

@@ -22,3 +22,5 @@ For the L1 draft or published plan.md:
 For Spec Kit: the CLI is initialised at Stage 4 (the scaffold, S2 and T-04), never before. Before that, report any Spec Kit scaffolding (for example a `.specify/` or `specs/` directory) as early. Afterwards each large feature runs on its own `feat/` branch through specify, clarify, plan, tasks, analyze, implement and converge, then a pull request. Feature documents live in `specs/NNN-name/` and never contradict the PRD or the architecture. A feature document does not replace root spec.md or plan.md.
 
 Report per item: expected, observed, evidence, status and next owner. If a draft is absent, say which deliverable is pending. Do not guess its content.
+
+Check original S1 and L1 using their introduction commits. A later authorized workflow amendment does not change their history. Follow current plan §9 for PRs.

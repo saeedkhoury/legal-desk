@@ -2,16 +2,16 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · S6 styling and T1 review after S2**
+**Current task · S4 / T-42 · Ready for review**
 
-1. Obtain Lozan’s review of the [approved S6 preview](../../frontend/preview.html) and reconcile T2 tokens with Tamer. Review T1 when submitted. S3 ingestion waits for T1.
+1. Merge the Evidence-Only pull request from `feat/f3-evidence-only` once `ci` passes on its exact head, then check main CI. T-40 merged at 0c9766b. T-12 can proceed independently after Tamer verifies the labels and PR #7 merges.
 2. Tamer and Lozan accepted the 30 December target. Confirm remaining hours and submission sender. Tamer owns T-43. T-42 remains with Saeed unless Lozan explicitly agrees.
 3. Retain shared UI ownership. Saeed leads styling and T-64. Tamer integrates styles and handles UI behavior. Test his suggested Heebo-first stack, home `#0B54F0`, cases `#004FBE`, persistent polite live region, preserved focus and 3px outlines with 3px offset including forced colors. Check R1 explicitly reports missing payment information alongside the meeting. Separate retrieved, submitted and excluded evidence and explain exclusions.
 
 ## Next assignments in dependency order
 
 - S2 / T-04 merged at 931b67b. See the verified handoff below.
-- S6 / T-60 · Design approved. Follow the [T3 integration notes](../../frontend/S6.md) after S6 merges.
+- S6 / T-60 · Merged at 0b69e64. Follow the [T3 integration notes](../../frontend/S6.md).
 - S3 / T-10–12 after corpus and scaffold · Ingest case passages and verify case filtering before retrieval. Use Lozan’s T-51 set to evaluate retrieval.
 - S4 / T-40–42 · Resolve amendments, validate citations and provide Evidence-Only responses. Supply these to Tamer for T-43. Require AT-1–5 and R1 against the integrated API before merge.
 - S5 / T-64 after T-61 · Check that the inspector shows exactly the model-bound passages. Demonstrate DS-3, then reset the fixture. Prepare the release bundle before Tamer’s T5.
@@ -19,6 +19,48 @@
 ## Work log · newest first
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
+
+**27 December 2026 · Saeed · S4 step 13 / T-42 · Ready for review**
+
+- [PR #8](https://github.com/saeedkhoury/legal-desk/pull/8) merged at 0c9766b with the same tree as 4d111c7. [Main CI passed](https://github.com/saeedkhoury/legal-desk/actions/runs/52117298649). T-42 started there and fast-forwarded to 7566826 after [PR #9](https://github.com/saeedkhoury/legal-desk/pull/9) published independent development. [Main CI passed](https://github.com/saeedkhoury/legal-desk/actions/runs/52117691950).
+- Added `backend/rag/evidence_only.py` and `backend/rag/generation.py`. They build the rule-based document part, the evidence lists and the generation record for every outcome. The governing clause is quoted first and whole, then each replaced or unsigned version with its reason. The schema, API, stub and interface are unchanged.
+- No source takes priority over a missing key. Draft-only and empty evidence return NOT_FOUND with zero citations. A failed call keeps the passages actually sent. Without a call the submitted list is empty and the payload fields are null. Bad scope, broken metadata and impossible states raise errors.
+- The missing-source text repeats the document part of the question, so R1 names the missing payment terms. T-43 must pass that part as `document_query`.
+- macOS Python 3.12.16. The tests first failed because `backend.rag` did not exist. All 66 focused tests passed with 100% statement and branch coverage of `backend/rag`. Full `python3.12 dev.py test` passed lint and 291 tests. Hits, model calls, meetings and public passages were test doubles. No real embeddings, paid call, live MCP call or acceptance scenario ran.
+- Review before publication found three gaps, fixed with regression tests that failed first. Submitted passages must now repeat allowed passages exactly, a search selection must appear in the retrieved list, and live mode rejects unexpected call values. T-41 still checks scope before sending.
+- Open points. The published score is the fused ranking score until T-12 settles the measure. A restored governing passage that search never retrieved appears in the citations but in none of the evidence lists. A second signed topic is retrieved but neither quoted nor given an exclusion reason. Tamer’s Hebrew feedback is welcome asynchronously. T-43 can load restored citation text and signing status through the scoped document endpoint by matching the chunk ID.
+- Delivery is the pull request from `feat/f3-evidence-only`. Saeed authorized the squash merge after green CI. After the merge, T-43 can use these functions and T-41 supplies the `Attempt` record. T-41 also needs T-12.
+- Proposed changelog · Answer from cited sources by rules when no model output is available, and record why.
+
+**27 December 2026 · Saeed · S4 step 11 / T-40 · Ready for review**
+
+- [PR #6](https://github.com/saeedkhoury/legal-desk/pull/6) merged at 72dca9e with the same tree as ea7cf20. Lozan approved that head and reported the Windows setup pass. [Main CI passed](https://github.com/saeedkhoury/legal-desk/actions/runs/52115093522).
+- Added the metadata resolver and its tests. All three notice seeds select the signed 45-day amendment. The signed base is superseded and the unsigned draft is excluded. A draft-only group has no authority. Scope violations and incomplete or ambiguous selections raise errors.
+- Mixed topics use the leading group for answer status to protect spec.md’s draft-only rule. This is stricter than plan §1 step 6. If an unrelated draft ranks first, a valid signed answer could be missed. Check false refusals during T-12. Search order never chooses the governing version within a group.
+- macOS Python 3.12.16. The initial notice tests failed to collect before the module existed. All 29 resolver tests passed with 100% module statement coverage. Full `python3.12 dev.py test` passed lint and 225 tests. Dates are absent from Chunk. No live API, payload, model, meeting or acceptance claims.
+- Separately, main plus [PR #7](https://github.com/saeedkhoury/legal-desk/pull/7) at 4008f08 passed 333 tests. All 41 group IDs stay within one split. All 64 checked_by values were null. Tamer independently verifies the labels and Lozan refreshes the branch. Raw Hit@3 ≥90% on calibration before tuning and filtered ≥90% at exit require 26/28 each. Evaluate both once after freeze on holdout (11/12 each). No retrieval experiment run.
+- Delivery is the pull request from `feat/f3-resolver`. Next, Lozan reviews the leading-group rule and exclusions. Completion requires peer review and green CI on the final head. T-42 follows merge. T-41 also needs T-12.
+- Proposed changelog · Resolve signed amendments, superseded clauses and unsigned drafts within the selected case.
+
+**26 December 2026 · Saeed · S3 step 8 / T-10 lint follow-up · Ready for review**
+
+- [Tamer’s review of 7764bab](https://github.com/saeedkhoury/legal-desk/pull/6#pullrequestreview-6514949810) confirmed the corpus, lineage and CRLF behavior on Linux and supported the fingerprint and `index_builds` choices. It found three sentences that the lint accepted.
+- The lint now rejects `ישלם`, `יממה`, `יממות` and `ישיבות` as whole words, including prefixed forms. `תרשימים` and the approved corpus still pass. No fixture changed.
+- Tamer’s three exact sentences were added first as failing tests in temporary copies of contract §2, with prefixed forms and two allowed controls. Python 3.12 on macOS · `python3.12 dev.py test` passed lint and 196 tests. The 61 KB tests cover 95% of `backend/kb`. Windows setup and the real embedding model remain untested.
+- Delivery on `feat/f1-knowledge-base`. See PR #6 for the current head and checks.
+- Next · Tamer confirms the three sentences are rejected. Lozan reviews step 8. T-40 waits for the merge.
+- Proposed changelog · None beyond the step 8 entry below.
+
+**26 December 2026 · Saeed · S3 step 8 / T-10 and T-11 · Ready for review**
+
+- Verified PR #5 at 089a539, #4 at 70c827f and #3 at 0b69e64 on main with successful CI. All six corpus files match 53f10fd. Tamer reported a Windows regression pass on 4ba0633. For T3, distinguish a rules-based answer from excerpts alone and state the fallback reason. Real assistive technology and React integration remain pending.
+- Added strict case parsing, sentence offsets, corpus lint, index persistence, scoped hybrid ranking and post-filter lineage expansion under `backend/kb`, plus dependencies and two test files. The API still serves examples.
+- Pre-publication review fixed three gaps, each with a failing test first. The lint missed `ימי עבודה`, shekel abbreviations, written dates, clock times and hidden characters. Some parsing errors did not name the file. The index shared its vector array with the embedder.
+- Python 3.12 on macOS · `python3.12 dev.py test` passed lint and 188 tests. The 53 KB tests cover 95% of `backend/kb` with deterministic vectors. No model download, threshold tuning, outgoing payload capture or live acceptance run. Python 3.11, 3.13 and Windows were not run.
+- Known limits · The lock has no onnxruntime wheel for Intel Macs, so setup is expected to fail there. The lint is a word list and does not replace review of the wording. The fingerprint also covers metadata, beyond architecture §4.4, and loading a saved index does not increase `index_builds`.
+- Delivery on `feat/f1-knowledge-base`. See the PR for the current head and checks.
+- Next · Lozan and Tamer review. Lozan opens T-51 and Tamer verifies the labels. Keep holdout questions out of calibration. After both merge, Saeed starts T-12. T-40 can start after step 8.
+- Proposed changelog · S3 / T-10 and T-11 add checked case ingestion and case-scoped search with related versions.
 
 **26 December 2026 · Saeed · S6 / T-60 and T1 / T-03 review · Ready for review**
 
