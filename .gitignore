@@ -23,3 +23,8 @@ __pycache__/
 data/index/
 data/public/local/
 node_modules/
+
+# Vite and browser test artifacts
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
