@@ -2,9 +2,9 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · S4 / T-40 · Ready for review**
+**Current task · S4 / T-42 · Ready for review**
 
-1. Obtain Lozan’s review of the resolver pull request from `feat/f3-resolver`. T-42 can start after its merge. T-12 can proceed independently after Tamer verifies the labels and PR #7 merges.
+1. Merge the Evidence-Only pull request from `feat/f3-evidence-only` once `ci` passes on its exact head, then check main CI. T-40 merged at 0c9766b. T-12 can proceed independently after Tamer verifies the labels and PR #7 merges.
 2. Tamer and Lozan accepted the 30 December target. Confirm remaining hours and submission sender. Tamer owns T-43. T-42 remains with Saeed unless Lozan explicitly agrees.
 3. Retain shared UI ownership. Saeed leads styling and T-64. Tamer integrates styles and handles UI behavior. Test his suggested Heebo-first stack, home `#0B54F0`, cases `#004FBE`, persistent polite live region, preserved focus and 3px outlines with 3px offset including forced colors. Check R1 explicitly reports missing payment information alongside the meeting. Separate retrieved, submitted and excluded evidence and explain exclusions.
 
@@ -19,6 +19,18 @@
 ## Work log · newest first
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
+
+**27 December 2026 · Saeed · S4 step 13 / T-42 · Ready for review**
+
+- [PR #8](https://github.com/saeedkhoury/legal-desk/pull/8) merged at 0c9766b with the same tree as 4d111c7. [Main CI passed](https://github.com/saeedkhoury/legal-desk/actions/runs/52117298649). T-42 started there and fast-forwarded to 7566826 after [PR #9](https://github.com/saeedkhoury/legal-desk/pull/9) published independent development. [Main CI passed](https://github.com/saeedkhoury/legal-desk/actions/runs/52117691950).
+- Added `backend/rag/evidence_only.py` and `backend/rag/generation.py`. They build the rule-based document part, the evidence lists and the generation record for every outcome. The governing clause is quoted first and whole, then each replaced or unsigned version with its reason. The schema, API, stub and interface are unchanged.
+- No source takes priority over a missing key. Draft-only and empty evidence return NOT_FOUND with zero citations. A failed call keeps the passages actually sent. Without a call the submitted list is empty and the payload fields are null. Bad scope, broken metadata and impossible states raise errors.
+- The missing-source text repeats the document part of the question, so R1 names the missing payment terms. T-43 must pass that part as `document_query`.
+- macOS Python 3.12.16. The tests first failed because `backend.rag` did not exist. All 66 focused tests passed with 100% statement and branch coverage of `backend/rag`. Full `python3.12 dev.py test` passed lint and 291 tests. Hits, model calls, meetings and public passages were test doubles. No real embeddings, paid call, live MCP call or acceptance scenario ran.
+- Review before publication found three gaps, fixed with regression tests that failed first. Submitted passages must now repeat allowed passages exactly, a search selection must appear in the retrieved list, and live mode rejects unexpected call values. T-41 still checks scope before sending.
+- Open points. The published score is the fused ranking score until T-12 settles the measure. A restored governing passage that search never retrieved appears in the citations but in none of the evidence lists. A second signed topic is retrieved but neither quoted nor given an exclusion reason. Tamer’s Hebrew feedback is welcome asynchronously. T-43 can load restored citation text and signing status through the scoped document endpoint by matching the chunk ID.
+- Delivery is the pull request from `feat/f3-evidence-only`. Saeed authorized the squash merge after green CI. After the merge, T-43 can use these functions and T-41 supplies the `Attempt` record. T-41 also needs T-12.
+- Proposed changelog · Answer from cited sources by rules when no model output is available, and record why.
 
 **27 December 2026 · Saeed · S4 step 11 / T-40 · Ready for review**
 
