@@ -1,6 +1,6 @@
 # Legal Desk: Team plan, who does what
 
-**Status: PROPOSAL for the team, updated 2026-12-19.** Saeed requested hands-on UI/UX ownership. Teammate assignments and hours await confirmation. Companion to [02-plan.md](02-plan.md) (task IDs `T-nn` come from there) and [01-team-review.md](01-team-review.md) (the demo script and the open questions).
+**Schedule estimates from 19 December 2026. Sections 3 and 7 updated on 27 December for independent development.** Current assignments are in [HANDOFF.md](../../HANDOFF.md). Saeed requested hands-on UI/UX ownership. Teammate assignments and hours await confirmation. Companion to [02-plan.md](02-plan.md) (task IDs `T-nn` come from there) and [01-team-review.md](01-team-review.md) (the demo script and the open questions).
 
 **Team:** Saeed Khoury · Lozan Amer · Tamer Ibrahem.
 
@@ -17,7 +17,7 @@ Each person owns substantial work. We aim for at least four merged pull requests
 | **Planned hours** | 31 (+1 rehearsal) | 28 (+1 rehearsal) | 24 (+1 rehearsal) |
 | **First push** | `spec.md` | `plan.md` | mock corpus |
 | **Demo segment** | DS-3 isolation and the Evidence Inspector (minutes 3 to 5) | DS-2 meeting update through the helper (minutes 2 to 3) | DS-1 combined answer and the conflict view (minutes 0 to 2) |
-| **PRs reviewed by** | Lozan | Tamer | Saeed |
+| **Optional reviewers** | Lozan | Tamer | Saeed |
 
 **Why this split.** The roadmap draft gave public sources to role C. We moved them to Lozan because the UI is the biggest block of work and Tamer owns the corpus and shares design with Saeed. If you prefer another split, swap, but keep the rule that each person owns at least one backend-visible deliverable and one demo segment.
 
@@ -52,9 +52,8 @@ The 3 hours moved from Tamer to Saeed are part of the existing 86 hours includin
 
 - **One feature or task group, one branch, one pull request.** The groups are the pushes in your table in section 5 (for example L2 is T-20 to T-22 in one pull request); every task ID in the group goes in the description's checklist. Branch names: `feat/<name>`, `docs/<name>`, `chore/<name>`.
 - **Commit messages:** `<type>: <description>` with the types `feat`, `fix`, `docs`, `test`, `chore`, `refactor`.
-- **Review rotation:** Saeed's pull requests are reviewed by Lozan, Lozan's by Tamer, Tamer's by Saeed. The reviewer reads the diff, runs the tests, and leaves written comments. An approval without a comment does not count.
-- **Dual review:** every code pull request also gets the Claude review and the Codex inspection described in the pro-build process; the findings go in the pull request description.
-- **Merge:** squash merge, after CI is green and the reviewer approves. The author clicks merge, not the reviewer. Squash keeps `main` readable and keeps the author on the commit.
+- **Optional feedback.** Suggested reviewers are Lozan for Saeed, Tamer for Lozan and Saeed for Tamer. Reviewer columns are suggestions. Record actual reviews only. Include automated checks and available code inspection findings in the PR. Resolve defects before merge.
+- **Merge.** Follow [independent development](../../HANDOFF.md#independent-development). The author or Saeed may squash-merge after up-to-date required CI passes. Preserve authorship and verify CI on main. No peer sign-off is required.
 - **Nobody pushes directly to `main`**, except the two planning commits in section 4. Once those two commits exist, Saeed turns on branch protection (section 7).
 - **No secrets, ever.** No API key, no real client data, no private file in any commit. The key is an environment variable (`ANTHROPIC_API_KEY`) on your own machine.
 - **Secret scan before every push (the repository is already public).** The scan covers **every commit you are about to push, merge commits included**, and **fails closed**: a scanner error, a missing `origin/main`, an empty range or a read failure all mean "do not push". Before the scaffold exists, run this from the repository root (it runs in a subshell, so a failure does not close your terminal) and push only if it ends with `scan clean`:
@@ -166,7 +165,7 @@ Both go straight to `main`, because they come before the branch protection. The 
 | Thu 24 Dec | **M1:** retrieval, public collection; AT-1 to AT-5 by script (target) | Saeed, Lozan |
 | Fri 25 to Sat 26 Dec | Weekend: rest or light catch-up only | all |
 | Sun 27 Dec | **M2** and the stretch checkpoint: UI, Inspector, citations, runner | all |
-| **Mon 28 Dec** | **Feature freeze** | all |
+| **Wed 30 Dec** | **Feature freeze** | all |
 | 29 Dec to Sat 2 Jan | Hardening, README, clean-clone test, rehearsals | all |
 | Sun 3 Jan | Release candidate tagged; repository link checked from a private window | Saeed, Tamer |
 | **Mon 4 Jan** | **Submission email, sent by a person** | the team's chosen sender |
@@ -181,10 +180,7 @@ gh api -X PUT repos/saeedkhoury/legal-desk/collaborators/<lozan-username> -f per
 gh api -X PUT repos/saeedkhoury/legal-desk/collaborators/<tamer-username> -f permission=push
 ```
 
-Branch protection is turned on in **two steps**, because the CI check cannot be required before the scaffold creates it:
-
-1. After `spec.md` and `plan.md` are on `main`: add a rule for `main` (Settings, Branches) that requires a pull request and one approval and blocks force pushes. Do **not** require a status check yet. The scaffold pull request (S2, T-04) is the only pull request merged under this step; it carries the CI workflow and is checked by its reviewer running the tests and the scan locally.
-2. After the scaffold is merged and its CI has run on `main` (the workflow also triggers on pushes to `main`, so merging S2 produces that run; the job is named `ci`): add `ci` as a required status check, choosing it from the list GitHub offers once it has run. Pull requests opened or updated after that run CI from the merge with `main`. A branch opened earlier (the corpus, the design commit) is brought up to date with `main` (the "Update branch" button) so CI runs on it before it merges. Until step 2, nothing but S2 merges.
+Current main protection from 27 December 2026 requires a PR with zero approvals, a current branch and successful `ci`. Enforce for administrators. Block force pushes and deletions. Preserve independent checks on evaluation labels and release readiness.
 
 ## 8. Contribution ledger (tick when merged)
 
@@ -213,5 +209,5 @@ Branch protection is turned on in **two steps**, because the CI check cannot be 
 
 - If one person falls behind, the others take the task, **and the pull request keeps both names** with a `Co-authored-by:` line in the commit message.
 - Nobody rewrites another person's pull request without telling them. Suggest changes as review comments.
-- At the freeze (28 Dec), each person confirms in the chat that their section is complete or names what is still open.
+- At the freeze (30 Dec), each person confirms their section is complete or names what remains open.
 - In the submission email, all three full names appear. The Git history shows who did what; this page is the plan, not the record.

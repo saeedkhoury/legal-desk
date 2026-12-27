@@ -11,3 +11,5 @@ Inspect git status -sb, git diff --stat, git diff --cached --stat and relevant c
 Follow the closing template in HANDOFF.md. Draft the dated personal entry in chat with owner, task, status, scope, checks and untested items, delivery evidence, blocker and next owner. Include an exact first action and observable completion condition. Provide a short copyable message for the recipient if requested.
 
 Keep read-only and single-file planning entries in chat. For other work identify the owner's log for the parent session to update. Never edit another member's log or imply a human approved a recommendation.
+
+Record the exact PR head, merge SHA and main CI separately. Optional peer feedback can arrive later. Report pending label verification and release checks independently.
