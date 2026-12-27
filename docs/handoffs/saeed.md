@@ -2,9 +2,9 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · S3 / T-10 and T-11 · Ready for review**
+**Current task · S4 / T-40 · Ready for review**
 
-1. Obtain Lozan’s and Tamer’s reviews of the step 8 pull request from `feat/f1-knowledge-base`. T-12 waits for both step 8 and T-51 to merge.
+1. Obtain Lozan’s review of the resolver pull request from `feat/f3-resolver`. T-42 can start after its merge. T-12 can proceed independently after Tamer verifies the labels and PR #7 merges.
 2. Tamer and Lozan accepted the 30 December target. Confirm remaining hours and submission sender. Tamer owns T-43. T-42 remains with Saeed unless Lozan explicitly agrees.
 3. Retain shared UI ownership. Saeed leads styling and T-64. Tamer integrates styles and handles UI behavior. Test his suggested Heebo-first stack, home `#0B54F0`, cases `#004FBE`, persistent polite live region, preserved focus and 3px outlines with 3px offset including forced colors. Check R1 explicitly reports missing payment information alongside the meeting. Separate retrieved, submitted and excluded evidence and explain exclusions.
 
@@ -19,6 +19,16 @@
 ## Work log · newest first
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
+
+**27 December 2026 · Saeed · S4 step 11 / T-40 · Ready for review**
+
+- [PR #6](https://github.com/saeedkhoury/legal-desk/pull/6) merged at 72dca9e with the same tree as ea7cf20. Lozan approved that head and reported the Windows setup pass. [Main CI passed](https://github.com/saeedkhoury/legal-desk/actions/runs/52115093522).
+- Added the metadata resolver and its tests. All three notice seeds select the signed 45-day amendment. The signed base is superseded and the unsigned draft is excluded. A draft-only group has no authority. Scope violations and incomplete or ambiguous selections raise errors.
+- Mixed topics use the leading group for answer status to protect spec.md’s draft-only rule. This is stricter than plan §1 step 6. If an unrelated draft ranks first, a valid signed answer could be missed. Check false refusals during T-12. Search order never chooses the governing version within a group.
+- macOS Python 3.12.16. The initial notice tests failed to collect before the module existed. All 29 resolver tests passed with 100% module statement coverage. Full `python3.12 dev.py test` passed lint and 225 tests. Dates are absent from Chunk. No live API, payload, model, meeting or acceptance claims.
+- Separately, main plus [PR #7](https://github.com/saeedkhoury/legal-desk/pull/7) at 4008f08 passed 333 tests. All 41 group IDs stay within one split. All 64 checked_by values were null. Tamer independently verifies the labels and Lozan refreshes the branch. Raw Hit@3 ≥90% on calibration before tuning and filtered ≥90% at exit require 26/28 each. Evaluate both once after freeze on holdout (11/12 each). No retrieval experiment run.
+- Delivery is the pull request from `feat/f3-resolver`. Next, Lozan reviews the leading-group rule and exclusions. Completion requires peer review and green CI on the final head. T-42 follows merge. T-41 also needs T-12.
+- Proposed changelog · Resolve signed amendments, superseded clauses and unsigned drafts within the selected case.
 
 **26 December 2026 · Saeed · S3 step 8 / T-10 lint follow-up · Ready for review**
 
