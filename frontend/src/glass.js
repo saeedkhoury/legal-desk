@@ -1,5 +1,5 @@
 // Studio optics. Mount once after the persistent shell, refresh after replacing navigation or forms.
-window.refreshDeskGlass = (() => {
+window.mountDeskGlass = () => {
   "use strict";
   const el = (selector) => document.querySelector(selector);
   const main = el("main"),
@@ -130,12 +130,18 @@ window.refreshDeskGlass = (() => {
     activePanel?.style.removeProperty("--ly");
     activePanel = null;
   }
-  motionOff.addEventListener("change", reset);
-  solid.addEventListener("change", () => {
-    reset();
-    optics();
-  });
-  document.documentElement.addEventListener("pointerleave", reset);
+  const lifetime = new AbortController();
+  const { signal } = lifetime;
+  motionOff.addEventListener("change", reset, { signal });
+  solid.addEventListener(
+    "change",
+    () => {
+      reset();
+      optics();
+    },
+    { signal },
+  );
+  document.documentElement.addEventListener("pointerleave", reset, { signal });
   document.addEventListener(
     "pointermove",
     (e) => {
@@ -152,8 +158,19 @@ window.refreshDeskGlass = (() => {
       panel.style.setProperty("--lx", e.clientX - bounds.left + "px");
       panel.style.setProperty("--ly", e.clientY - bounds.top + "px");
     },
-    { passive: true },
+    { passive: true, signal },
   );
 
-  return optics;
-})();
+  return {
+    refresh: optics,
+    dispose() {
+      lifetime.abort();
+      observer.disconnect();
+      reset();
+      for (const id of ["askLens", "railLens"]) el("#" + id)?.remove();
+      lensCache.clear();
+    },
+  };
+};
+if (!document.getElementById("root"))
+  window.refreshDeskGlass = window.mountDeskGlass().refresh;

@@ -1,0 +1,59 @@
+.entry {
+  display: contents;
+}
+main h1,
+dialog,
+.digest {
+  overflow-wrap: anywhere;
+}
+.exit {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+}
+.notice {
+  font-size: 1rem;
+  color: #71380c;
+  background: #fff5e2;
+  border-radius: 12px;
+  padding: 8px 14px;
+}
+.refs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+}
+.refs button:first-child {
+  flex-basis: 100%;
+  justify-content: flex-start;
+}
+.digest {
+  white-space: pre-line;
+  line-height: 1.45;
+}
+dialog {
+  max-height: 84dvh;
+  overflow: auto;
+}
+summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+summary:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-height: 760px) {
+  .answer .digest {
+    font-size: 17px;
+    line-height: 1.32;
+    margin: 5px 0;
+  }
+  .answer .meeting {
+    margin-top: 10px;
+  }
+  .answer .time {
+    font-size: 21px;
+  }
+}
