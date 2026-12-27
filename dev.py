@@ -65,7 +65,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "command",
-        choices=["setup", "start", "test", "scan-secrets", "mcp", "set-meeting", "reset-demo"],
+        choices=[
+            "setup",
+            "start",
+            "test",
+            "scan-secrets",
+            "mcp",
+            "set-meeting",
+            "reset-demo",
+            "sources",
+        ],
     )
     args, options = parser.parse_known_args()
     if args.command == "scan-secrets":
@@ -74,6 +83,8 @@ def main():
         return scan(options)
     if args.command in ("set-meeting", "reset-demo") and PYTHON.exists():
         return subprocess.call([PYTHON, "-m", "mcp_server.meetings", args.command, *options])
+    if args.command == "sources" and PYTHON.exists():
+        return subprocess.call([PYTHON, "-m", "backend.kb.public", *options])
     if options:
         parser.error("unexpected arguments")
     if args.command == "setup":
