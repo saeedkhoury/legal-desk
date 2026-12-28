@@ -102,7 +102,7 @@ def test_incomplete_response(monkeypatch):
 def test_no_evidence_means_no_generation(monkeypatch):
     from backend import main
 
-    monkeypatch.setenv("LEGAL_DESK_BGE", "semantic")
+    monkeypatch.setenv("LEGAL_DESK_BGE", "fields")
     client(monkeypatch, sem.NONE)
     monkeypatch.delenv("LEGAL_DESK_EXPERIMENTAL_RETRIEVAL", raising=False)
     monkeypatch.setattr(main, "verified_folder", lambda: None)
