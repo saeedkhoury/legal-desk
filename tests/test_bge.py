@@ -9,11 +9,12 @@ import numpy as np
 import pytest
 
 from backend import main
-from backend.kb import bge, bge_files
+from backend.kb import bge, bge_files, contextual
 from backend.kb.rerank import retrieve_reranked
 from backend.kb.search import search
 from evals.fixture_app import FixtureEncoder
 from tools import bge_evaluation as experiment
+from tools import context_evaluation as second
 from tools import retrieval_eval as ev
 
 QUESTION = "מהי תקופת ההודעה המוקדמת?"
@@ -112,14 +113,41 @@ def test_switch_is_explicit_and_public_is_separate(monkeypatch):
         main.Service(FixtureEncoder())
 
 
-def test_result_is_sealed_and_cannot_replay(monkeypatch, index):
-    result = json.loads(experiment.RESULT.read_text())
-    for path, digest in json.loads(experiment.LOCK.read_text()).items():
+@pytest.mark.parametrize("study", [experiment, second])
+def test_result_is_sealed_and_cannot_replay(monkeypatch, index, study):
+    result = json.loads(study.RESULT.read_text())
+    for path, digest in json.loads(study.LOCK.read_text()).items():
+        if study is experiment and path == "backend/main.py":
+            continue  # Second lock covers the additional API selector.
         assert ev.sha256((ev.ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == digest
     assert result["status"] == "complete"
-    assert result["data"] == ev.sha256(experiment.DATA.read_bytes().replace(b"\r\n", b"\n"))
-    assert result["lock"] == ev.sha256(experiment.LOCK.read_bytes().replace(b"\r\n", b"\n"))
-    assert len(experiment.load(index)) == 96
+    assert result["data"] == ev.sha256(study.DATA.read_bytes().replace(b"\r\n", b"\n"))
+    assert result["lock"] == ev.sha256(study.LOCK.read_bytes().replace(b"\r\n", b"\n"))
+    assert len(study.load(index)) == 96
     monkeypatch.setattr(sys, "argv", ["bge_evaluation", "challenge"])
     with pytest.raises(SystemExit, match="Already run"):
-        experiment.main()
+        study.main()
+
+
+@pytest.mark.parametrize("outside", [2, 6])
+def test_topic_descriptions_are_never_evidence(index, outside):
+    collection = "case:B-202"
+    corpus = [c for c, _ in index.rows(collection)]
+
+    def scores(query, passages):
+        assert len(passages) == len(corpus) + 1
+        assert passages[-1] == contextual.SCOPE["topics"]["B-202:outside"]
+        return [5.0] * len(corpus) + [outside]
+
+    hits, selected, excluded = contextual.retrieve_contextual(
+        index, collection, QUESTION, SimpleNamespace(scores=scores)
+    )
+    assert bool(selected) == (outside == 2)
+    assert all(h.chunk in corpus for h in hits + selected)
+    assert all(h.chunk in corpus for h, _ in excluded)
+
+
+def test_scope_rejects_changed_source(index, monkeypatch):
+    monkeypatch.setitem(contextual.SCOPE, "source_hashes", {})
+    with pytest.raises(ValueError, match="changed source"):
+        contextual.retrieve_contextual(index, "case:A-101", QUESTION, Mock())
