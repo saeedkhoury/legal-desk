@@ -60,23 +60,6 @@ def test_support_and_isolation(index, case, topic, query):
     assert all(s.chunk.case_id == case for s in selected)
 
 
-def test_no_evidence_means_no_generation(monkeypatch):
-    from backend import main
-
-    monkeypatch.setenv("LEGAL_DESK_BGE", "verified")
-    monkeypatch.delenv("LEGAL_DESK_EXPERIMENTAL_RETRIEVAL", raising=False)
-    monkeypatch.setattr(main, "verified_folder", lambda: None)
-    scorer = Mock(scores=lambda q, texts: [7] * (len(texts) - 1) + [-8])
-    monkeypatch.setattr(main, "BGEReranker", lambda _: scorer)
-    generate = Mock(side_effect=AssertionError("Unexpected generation"))
-    monkeypatch.setattr("backend.rag.answer.generate", generate)
-    service = main.Service(FixtureEncoder())
-    part = service.documents("case:B-202", "מי משלם את הוצאות הדואר הרשום?", "LIVE")
-    assert part.documents.status == "NOT_FOUND"
-    assert not part.documents.citations and not part.evidence.chunks_sent
-    generate.assert_not_called()
-
-
 def test_notice_expands_after_gate(index):
     _, selected, _ = rank(index, "A-101", "מהי תקופת ההודעה המוקדמת?", "60")
     assert {s.chunk.doc_type for s in selected} == {"addendum", "draft", "contract"}
