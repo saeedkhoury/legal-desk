@@ -19,11 +19,14 @@ from backend import mcp_client
 from backend import schemas as s
 from backend.errors import ERRORS
 from backend.kb import public
+from backend.kb.bge import BGEReranker
+from backend.kb.bge_files import verified_folder
 from backend.kb.hybrid_gate import retrieve_case
 from backend.kb.index import CaseIndex, LocalEmbedder
 from backend.kb.ingestion import ingest
 from backend.kb.public_search import PublicIndex
 from backend.kb.relevance import CASE_SETTINGS, retrieve
+from backend.kb.rerank import retrieve_reranked
 from backend.kb.resolver import ResolutionError
 from backend.rag.answer import case_answer, public_answer
 from backend.rag.evidence_only import omit_documents
@@ -65,6 +68,11 @@ def source(record):
 class Service:
     def __init__(self, encoder):
         self.experimental = os.getenv("LEGAL_DESK_EXPERIMENTAL_RETRIEVAL") == "1"
+        self.reranker = None
+        if os.getenv("LEGAL_DESK_BGE") == "1":
+            if self.experimental:
+                raise ValueError("Select one case retrieval experiment")
+            self.reranker = BGEReranker(verified_folder())
         self.chunks = ingest(ROOT / "data/mock/cases")
         self.index = CaseIndex(encoder, header=CASE_SETTINGS.header)
         self.index.build(self.chunks)
@@ -113,7 +121,9 @@ class Service:
                 for h in result.retrieved
             ]
             return public_answer(passages, question, mode, **transport)
-        if self.experimental:
+        if self.reranker is not None:
+            hits, selected, _ = retrieve_reranked(self.index, collection, question, self.reranker)
+        elif self.experimental:
             hits, selected, _ = retrieve_case(self.index, collection, question)
         else:
             hits, selected, _ = retrieve(self.index, collection, question, CASE_SETTINGS)
