@@ -8,6 +8,10 @@ Use the [release checklist](../../RELEASE.md) and [demo guide](../../DEMO.md). T
 
 ## Work log · newest first
 
+**28 December 2026 · Saeed · T-12 follow-up**
+
+Frozen at `05f06e3` before the [final comparison](../../evals/retrieval-followup.md). The 90% and zero-negative targets remain open. The API keeps the original default. Saeed owns the next evaluation with fresh, separately checked labels. Do not tune on these challenges. Release checks apply to the exact revision used.
+
 **28 December 2026 · Saeed · Integration and release preparation**
 
 - Tamer confirmed all 64 corrected rows. Recorded only checker attribution in PR #7. PRs #12–#19 cover the harness, public filter, interface, frozen case gate, generation, runtime API, report and citation presentation.

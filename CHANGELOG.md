@@ -4,6 +4,8 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 
 ## 28 December 2026
 
+- T-12 follow-up adds an opt-in Hebrew case filter and [paired evaluation](evals/retrieval-followup.md). The default and the original holdout are unchanged.
+
 - Integrated case and public retrieval, version-aware answers, Claude selection with a persistent spend guard, scoped document views and real calendar reads. See the [retrieval limitations](evals/retrieval-report.md).
 - Added [isolated acceptance results](test-results.md), expandable citations, the evidence inspector, an RTL browser test and a packaged UI. Live model verification is outstanding.
 - Added [demo instructions](DEMO.md) and [candidate checks](RELEASE.md).

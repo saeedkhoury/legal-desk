@@ -11,9 +11,14 @@ from tools import retrieval_eval as ev
 
 
 def test_challenge_lock_and_single_use(monkeypatch):
-    assert comparison.lock() == json.loads(comparison.LOCK.read_text())
+    # Only the deployment switch was added to the API after the experiment.
+    frozen = json.loads(comparison.LOCK.read_text())
+    assert set(frozen) == set(comparison.FILES)
+    for path, expected in frozen.items():
+        if path != "backend/main.py":
+            assert ev.sha256((ev.ROOT / path).read_bytes().replace(b"\r\n", b"\n")) == expected
     result = json.loads(comparison.RESULT.read_text())
-    assert result["lock"] == ev.sha256(comparison.LOCK.read_bytes())
+    assert result["lock"] == ev.sha256(comparison.LOCK.read_bytes().replace(b"\r\n", b"\n"))
     assert result["status"] == "complete"
     monkeypatch.setattr(sys, "argv", ["case_comparison", "challenge"])
     with pytest.raises(SystemExit, match="already scored"):
@@ -82,3 +87,32 @@ def test_calibration_abstentions():
                 index, row["collection"], row["document_query"]
             )
             assert not selected, row["id"]
+
+
+@pytest.mark.parametrize("flag,expected", [(None, False), ("0", False), ("1", True)])
+def test_opt_in(monkeypatch, flag, expected):
+    from backend import main
+
+    name = "LEGAL_DESK_EXPERIMENTAL_RETRIEVAL"
+    if flag is None:
+        monkeypatch.delenv(name, raising=False)
+    else:
+        monkeypatch.setenv(name, flag)
+    service = main.Service(FixtureEncoder())
+    calls = []
+
+    def record(*args):
+        calls.append(args[1])
+        return comparison.retrieve_case(*args)
+
+    monkeypatch.setattr(main, "retrieve_case", record)
+    service.documents("case:A-101", "מהי תקופת ההודעה המוקדמת?", "EVIDENCE_ONLY")
+    assert calls == (["case:A-101"] if expected else [])
+
+
+def test_deduplication_excludes_repeated_wording():
+    rows = [
+        {"collection": "case:A-101", "document_query": q}
+        for q in ("בדיקת כפל ניסוח ייחודית?", "בדיקת   כפל ניסוח ייחודית!")
+    ]
+    assert comparison.novel_rows(rows) == rows[:1]

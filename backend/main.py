@@ -1,5 +1,6 @@
 """Local application. The example-only API lives in backend.stub.app."""
 
+import os
 import re
 import socket
 from contextlib import asynccontextmanager
@@ -22,7 +23,7 @@ from backend.kb.hybrid_gate import retrieve_case
 from backend.kb.index import CaseIndex, LocalEmbedder
 from backend.kb.ingestion import ingest
 from backend.kb.public_search import PublicIndex
-from backend.kb.relevance import CASE_SETTINGS
+from backend.kb.relevance import CASE_SETTINGS, retrieve
 from backend.kb.resolver import ResolutionError
 from backend.rag.answer import case_answer, public_answer
 from backend.rag.evidence_only import omit_documents
@@ -63,6 +64,7 @@ def source(record):
 
 class Service:
     def __init__(self, encoder):
+        self.experimental = os.getenv("LEGAL_DESK_EXPERIMENTAL_RETRIEVAL") == "1"
         self.chunks = ingest(ROOT / "data/mock/cases")
         self.index = CaseIndex(encoder, header=CASE_SETTINGS.header)
         self.index.build(self.chunks)
@@ -111,7 +113,10 @@ class Service:
                 for h in result.retrieved
             ]
             return public_answer(passages, question, mode, **transport)
-        hits, selected, _ = retrieve_case(self.index, collection, question)
+        if self.experimental:
+            hits, selected, _ = retrieve_case(self.index, collection, question)
+        else:
+            hits, selected, _ = retrieve(self.index, collection, question, CASE_SETTINGS)
         return case_answer(
             collection, hits, selected, self.inventory(collection), question, mode, **transport
         )

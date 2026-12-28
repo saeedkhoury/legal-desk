@@ -30,6 +30,8 @@ The application selects the collection before scoring. It combines a local multi
 
 **Known retrieval limitation.** The [frozen experiment](evals/retrieval-report.md) found relevant passages in the top three for 12 of 12 answerable holdout questions. Filtering retained 9 of 12, below the 90% target. The correct governing topic ranked first for only 7 of 12. Always inspect citations. The application is a course prototype for synthetic records.
 
+**Experimental Hebrew filter.** Set `LEGAL_DESK_EXPERIMENTAL_RETRIEVAL=1` before starting the server to try it. Unset the variable and restart to restore the default. On a separate paired test, both retained 41/47 relevant results. The experiment admitted 10/24 unsupported requests versus 20/24 for the default. See the [comparison and limitations](evals/retrieval-followup.md).
+
 ## Public information
 
 A clean clone includes the verified Kol Zchut passage. National Insurance allows no text in this repository under the project’s reuse decision. The app displays a partial collection notice and AT-7 is blocked until the second passage is present.
