@@ -8,6 +8,10 @@ Use the [release checklist](../../RELEASE.md) and [demo guide](../../DEMO.md). T
 
 ## Work log · newest first
 
+**28 December 2026 · Saeed · T-12 unsupported questions**
+
+[Paired study](../../evals/guard-report.md) completed on a separate sample. Guarded BGE retained 52/57 with four false admissions versus five. A-101 alone was below 90%. Lint, 561 backend tests, frontend unit and browser tests, Chrome integration with local BGE and 11 Evidence-Only acceptance checks passed. Keep the new mode optional. Saeed should arrange independent human labeling of new questions before another release decision. Verify zero false admissions, retrieval and lineage without reopening scored sets. Live generation remains unverified.
+
 **28 December 2026 · Saeed · T-12 multilingual reranking**
 
 [Two frozen comparisons](../../evals/bge-report.md) completed. Contextual BGE reached 56/62 filtered hits and 5/32 false admissions. Keep it opt-in. Lint, 539 tests, both 11-check Evidence-Only runs and browser integration passed. Saeed owns independent human evaluation on new material before reconsidering deployment. Keep all scored samples closed.
