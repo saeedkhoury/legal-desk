@@ -1,3 +1,4 @@
+import { Supported } from "./excerpts";
 import { useRef, useLayoutEffect } from "react";
 import { Icon } from "./icons";
 
@@ -44,6 +45,18 @@ function Inspector({ answer }) {
               <summary>
                 {p.doc_name || p.publisher} · <bdi>{p.chunk_id}</bdi>
               </summary>
+              {p.case_id ? (
+                <p>
+                  תיק <bdi>{p.case_id}</bdi> · גרסה {p.version} ·{" "}
+                  {p.signed ? "חתום" : "לא חתום"} · עמוד {p.page} · סעיף{" "}
+                  {p.clause}
+                </p>
+              ) : (
+                <p>
+                  {p.page_title} · {p.section} · {p.access_date}
+                </p>
+              )}
+              {p.score === null && <p>ללא ציון חיפוש</p>}
               {p.reason && <p>{reasons[p.reason]}</p>}
               {p.origin === "related_version" && <p>גרסה קשורה</p>}
               {p.passed_relevance === false && <p>לא עבר את הסינון הראשוני</p>}
@@ -60,6 +73,9 @@ function Inspector({ answer }) {
 }
 export function Panel({ panel, close }) {
   const dialog = useRef(null);
+  useLayoutEffect(() => {
+    dialog.current?.querySelector("mark")?.scrollIntoView({ block: "nearest" });
+  }, [panel.doc]);
   useLayoutEffect(() => {
     const node = dialog.current,
       previous = document.activeElement;
@@ -126,7 +142,7 @@ export function Answer({ answer, inspect, cite, retry }) {
       )}
       {d && (
         <>
-          <p className="reason digest">{d.text}</p>
+          <Supported key={answer.request_id} answer={answer} />
           <div className="refs">
             {d.citations.map((c) =>
               c.doc_id ? (
@@ -146,7 +162,7 @@ export function Answer({ answer, inspect, cite, retry }) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {c.publisher} · {c.section} ↗
+                  {c.publisher} · {c.page_title} · {c.section} ↗
                 </a>
               ),
             )}
