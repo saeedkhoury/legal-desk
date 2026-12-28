@@ -22,6 +22,7 @@ from backend.kb import public
 from backend.kb.bge import BGEReranker
 from backend.kb.bge_files import verified_folder
 from backend.kb.contextual import retrieve_contextual
+from backend.kb.fields import retrieve_fields
 from backend.kb.guarded import retrieve_guarded
 from backend.kb.hybrid_gate import retrieve_case
 from backend.kb.index import CaseIndex, LocalEmbedder
@@ -72,8 +73,8 @@ class Service:
         self.experimental = os.getenv("LEGAL_DESK_EXPERIMENTAL_RETRIEVAL") == "1"
         self.reranker = None
         self.bge_mode = os.getenv("LEGAL_DESK_BGE", "0")
-        if self.bge_mode not in ("0", "1", "context", "guarded"):
-            raise ValueError("Expected LEGAL_DESK_BGE = 0, 1, context or guarded")
+        if self.bge_mode not in ("0", "1", "context", "guarded", "fields"):
+            raise ValueError("Expected LEGAL_DESK_BGE = 0, 1, context, guarded or fields")
         if self.bge_mode != "0":
             if self.experimental:
                 raise ValueError("Select one case retrieval experiment")
@@ -130,6 +131,7 @@ class Service:
             rank = {
                 "context": retrieve_contextual,
                 "guarded": retrieve_guarded,
+                "fields": retrieve_fields,
                 "1": retrieve_reranked,
             }[self.bge_mode]
             hits, selected, _ = rank(self.index, collection, question, self.reranker)

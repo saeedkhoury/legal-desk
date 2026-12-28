@@ -8,6 +8,10 @@ Use the [release checklist](../../RELEASE.md) and [demo guide](../../DEMO.md). T
 
 ## Work log · newest first
 
+**28 December 2026 · Saeed · T-12 field routing**
+
+On fresh Hebrew wording, field routing retained 32/38 relevant results for A-101 and 34/38 for B-202. It admitted 3/43 unsupported requests. This missed the combined target. [Audit](../../evals/fields-report.md) includes links to the unsuccessful experiments. Lint, backend tests, Chrome with real BGE and the 11 Evidence-Only checks passed. Keep the mode opt-in. Saeed should organize independent Hebrew question writing and label review before a release decision. Closed samples must not be rescored. Live generation remains unverified.
+
 **28 December 2026 · Saeed · T-12 unsupported questions**
 
 [Paired study](../../evals/guard-report.md) completed on a separate sample. Guarded BGE retained 52/57 with four false admissions versus five. A-101 alone was below 90%. Lint, 561 backend tests, frontend unit and browser tests, Chrome integration with local BGE and 11 Evidence-Only acceptance checks passed. Keep the new mode optional. Saeed should arrange independent human labeling of new questions before another release decision. Verify zero false admissions, retrieval and lineage without reopening scored sets. Live generation remains unverified.

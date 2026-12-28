@@ -1,0 +1,362 @@
+{
+  "status": "complete",
+  "lock": "d33c66c909a1ab5ed7d249b2f2f7e6aec698e114fa8f94af5b02508025d8326d",
+  "data": "8dc9ace0a1f77948ac9a299cbd09763d3bb0bcfcd42f8969c429daacccd60afa",
+  "ollama": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+  "semantic": {
+    "all": {
+      "entry": [
+        80,
+        80
+      ],
+      "exit": [
+        72,
+        80
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          35,
+          40
+        ],
+        "case:B-202": [
+          37,
+          40
+        ]
+      },
+      "leading": [
+        72,
+        80
+      ],
+      "negatives_passed": [
+        1,
+        48
+      ]
+    },
+    "fresh": {
+      "entry": [
+        75,
+        75
+      ],
+      "exit": [
+        67,
+        75
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          32,
+          37
+        ],
+        "case:B-202": [
+          35,
+          38
+        ]
+      },
+      "leading": [
+        67,
+        75
+      ],
+      "negatives_passed": [
+        1,
+        46
+      ]
+    },
+    "by_case": {
+      "case:A-101": {
+        "entry": [
+          37,
+          37
+        ],
+        "exit": [
+          32,
+          37
+        ],
+        "exit_by_case": {
+          "case:A-101": [
+            32,
+            37
+          ]
+        },
+        "leading": [
+          32,
+          37
+        ],
+        "negatives_passed": [
+          1,
+          23
+        ]
+      },
+      "case:B-202": {
+        "entry": [
+          38,
+          38
+        ],
+        "exit": [
+          35,
+          38
+        ],
+        "exit_by_case": {
+          "case:B-202": [
+            35,
+            38
+          ]
+        },
+        "leading": [
+          35,
+          38
+        ],
+        "negatives_passed": [
+          0,
+          23
+        ]
+      }
+    },
+    "false_admission_lines": [
+      49
+    ]
+  },
+  "guarded": {
+    "all": {
+      "entry": [
+        80,
+        80
+      ],
+      "exit": [
+        61,
+        80
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          30,
+          40
+        ],
+        "case:B-202": [
+          31,
+          40
+        ]
+      },
+      "leading": [
+        61,
+        80
+      ],
+      "negatives_passed": [
+        3,
+        48
+      ]
+    },
+    "fresh": {
+      "entry": [
+        75,
+        75
+      ],
+      "exit": [
+        56,
+        75
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          27,
+          37
+        ],
+        "case:B-202": [
+          29,
+          38
+        ]
+      },
+      "leading": [
+        56,
+        75
+      ],
+      "negatives_passed": [
+        2,
+        46
+      ]
+    },
+    "by_case": {
+      "case:A-101": {
+        "entry": [
+          37,
+          37
+        ],
+        "exit": [
+          27,
+          37
+        ],
+        "exit_by_case": {
+          "case:A-101": [
+            27,
+            37
+          ]
+        },
+        "leading": [
+          27,
+          37
+        ],
+        "negatives_passed": [
+          0,
+          23
+        ]
+      },
+      "case:B-202": {
+        "entry": [
+          38,
+          38
+        ],
+        "exit": [
+          29,
+          38
+        ],
+        "exit_by_case": {
+          "case:B-202": [
+            29,
+            38
+          ]
+        },
+        "leading": [
+          29,
+          38
+        ],
+        "negatives_passed": [
+          2,
+          23
+        ]
+      }
+    },
+    "false_admission_lines": [
+      108,
+      120
+    ]
+  },
+  "anchored": {
+    "all": {
+      "entry": [
+        80,
+        80
+      ],
+      "exit": [
+        70,
+        80
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          34,
+          40
+        ],
+        "case:B-202": [
+          36,
+          40
+        ]
+      },
+      "leading": [
+        70,
+        80
+      ],
+      "negatives_passed": [
+        1,
+        48
+      ]
+    },
+    "fresh": {
+      "entry": [
+        75,
+        75
+      ],
+      "exit": [
+        65,
+        75
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          31,
+          37
+        ],
+        "case:B-202": [
+          34,
+          38
+        ]
+      },
+      "leading": [
+        65,
+        75
+      ],
+      "negatives_passed": [
+        1,
+        46
+      ]
+    },
+    "by_case": {
+      "case:A-101": {
+        "entry": [
+          37,
+          37
+        ],
+        "exit": [
+          31,
+          37
+        ],
+        "exit_by_case": {
+          "case:A-101": [
+            31,
+            37
+          ]
+        },
+        "leading": [
+          31,
+          37
+        ],
+        "negatives_passed": [
+          1,
+          23
+        ]
+      },
+      "case:B-202": {
+        "entry": [
+          38,
+          38
+        ],
+        "exit": [
+          34,
+          38
+        ],
+        "exit_by_case": {
+          "case:B-202": [
+            34,
+            38
+          ]
+        },
+        "leading": [
+          34,
+          38
+        ],
+        "negatives_passed": [
+          0,
+          23
+        ]
+      }
+    },
+    "false_admission_lines": [
+      49
+    ]
+  },
+  "lineage": [
+    11,
+    11
+  ],
+  "classifier_calls": 31,
+  "timings_ms": {
+    "ranking": [
+      572.6,
+      806.9,
+      897.9
+    ],
+    "decision": [
+      0.4,
+      2279.4,
+      10832.1
+    ],
+    "classifier": [
+      1860.1,
+      3165.9,
+      10821.6
+    ]
+  }
+}
