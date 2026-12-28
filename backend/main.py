@@ -18,10 +18,11 @@ from backend import mcp_client
 from backend import schemas as s
 from backend.errors import ERRORS
 from backend.kb import public
+from backend.kb.case_search import retrieve_case
 from backend.kb.index import CaseIndex, LocalEmbedder
 from backend.kb.ingestion import ingest
 from backend.kb.public_search import PublicIndex
-from backend.kb.relevance import CASE_SETTINGS, retrieve
+from backend.kb.relevance import CASE_SETTINGS
 from backend.kb.resolver import ResolutionError
 from backend.rag.answer import case_answer, public_answer
 from backend.rag.evidence_only import omit_documents
@@ -110,7 +111,7 @@ class Service:
                 for h in result.retrieved
             ]
             return public_answer(passages, question, mode, **transport)
-        hits, selected, _ = retrieve(self.index, collection, question, CASE_SETTINGS)
+        hits, selected, _ = retrieve_case(self.index, collection, question)
         return case_answer(
             collection, hits, selected, self.inventory(collection), question, mode, **transport
         )
