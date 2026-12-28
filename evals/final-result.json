@@ -1,0 +1,178 @@
+{
+  "status": "complete",
+  "lock": "821afd8323cc4c3105e292079ce740a3a7ecbd12a3cbcf25af0b62d0c18e6b3e",
+  "baseline": {
+    "entry": [
+      47,
+      48
+    ],
+    "exit": [
+      42,
+      48
+    ],
+    "exit_by_case": {
+      "case:A-101": [
+        20,
+        24
+      ],
+      "case:B-202": [
+        22,
+        24
+      ]
+    },
+    "leading": [
+      39,
+      48
+    ],
+    "negatives_passed": [
+      20,
+      24
+    ]
+  },
+  "rules": {
+    "entry": [
+      47,
+      48
+    ],
+    "exit": [
+      41,
+      48
+    ],
+    "exit_by_case": {
+      "case:A-101": [
+        21,
+        24
+      ],
+      "case:B-202": [
+        20,
+        24
+      ]
+    },
+    "leading": [
+      40,
+      48
+    ],
+    "negatives_passed": [
+      8,
+      24
+    ]
+  },
+  "candidate": {
+    "entry": [
+      47,
+      48
+    ],
+    "exit": [
+      42,
+      48
+    ],
+    "exit_by_case": {
+      "case:A-101": [
+        21,
+        24
+      ],
+      "case:B-202": [
+        21,
+        24
+      ]
+    },
+    "leading": [
+      41,
+      48
+    ],
+    "negatives_passed": [
+      10,
+      24
+    ]
+  },
+  "lineage": [
+    11,
+    11
+  ],
+  "novel": {
+    "baseline": {
+      "entry": [
+        46,
+        47
+      ],
+      "exit": [
+        41,
+        47
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          19,
+          23
+        ],
+        "case:B-202": [
+          22,
+          24
+        ]
+      },
+      "leading": [
+        38,
+        47
+      ],
+      "negatives_passed": [
+        20,
+        24
+      ]
+    },
+    "rules": {
+      "entry": [
+        46,
+        47
+      ],
+      "exit": [
+        40,
+        47
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          20,
+          23
+        ],
+        "case:B-202": [
+          20,
+          24
+        ]
+      },
+      "leading": [
+        39,
+        47
+      ],
+      "negatives_passed": [
+        8,
+        24
+      ]
+    },
+    "candidate": {
+      "entry": [
+        46,
+        47
+      ],
+      "exit": [
+        41,
+        47
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          20,
+          23
+        ],
+        "case:B-202": [
+          21,
+          24
+        ]
+      },
+      "leading": [
+        40,
+        47
+      ],
+      "negatives_passed": [
+        10,
+        24
+      ]
+    }
+  }
+}

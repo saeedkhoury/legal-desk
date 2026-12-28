@@ -1,0 +1,19 @@
+# T-12 follow-up · paired Hebrew challenge
+
+Keep the original evaluation and all 20 spent holdout rows sealed. Develop using the existing 44 calibration rows only. A fresh Claude Code session independently writes 3 Hebrew questions per signed governing clause and 6 near misses per case from the mock corpus. Lock all 36 rows, candidate and scorer before inspecting the questions. Check labels against the corpus before scoring. Keep every row and report any duplicate wording. This is a synthetic phrasing test on familiar topics. A second human has not checked it.
+
+Compare both versions once on identical questions. Count top-three search seeds after filtering, before expansion to related versions. Any member of the target lineage is relevant. Also report the first governing passage, negatives admitted and lineage completeness. Target at least 22 of 24 answerable, zero negatives admitted, 11/11 lineage groups. Record misses even if the target fails. Do not tune on this challenge. Retain the old holdout result regardless of outcome. A future formal estimate requires new independently human-verified questions.
+
+Use the same MiniLM weights and index. The locked command is `python -m tools.case_comparison challenge`. It refuses to overwrite results. Calibration is repeatable with `python -m tools.case_comparison calibration`.
+
+## Independent second candidate
+
+The first candidate failed its criteria and was removed. Its implementation, scorer and lock are archived at commit `08b21f8` on the feature branch. The archived result remains in [challenge-result.json](challenge-result.json). One prompt repeated a calibration question. A draft-only query counted as negative even though the original protocol tests draft rejection separately. One indirect departure question asked about starting another job, beyond what the clause establishes. All 36 remain in the totals.
+
+For the second attempt, separate fresh Claude Code sessions implement a corpus-based candidate and author [48 Hebrew questions](unseen.tsv). Neither session may consult prior challenges or held-out text. Only the implementation session can use calibration data. Four questions per governing signed clause and eight negatives per case. Same metrics, target at least 29/32 post-filter, zero negatives through and 11/11 lineage. Freeze the implementation, input, model identity and scorer before review. Report all results including overlap, and keep failures. The commands above now select this second candidate. The developer sees labels only after freezing. Machine review alone does not constitute independent human verification.
+
+## Final comparison
+
+The rules-only filter locked at `2ce1a38` kept 28/32, up from 20/32, and admitted 0/16 negatives. One direct definition repeated a calibration prompt and an earlier challenge prompt. The next candidate preserves its selections and adds a similarity-based fallback. The original corpus, index, model and ranking stay fixed. No more candidate selection rounds. Two separate Claude Code CLI sessions without file tools receive the mock corpus. The developer session additionally gets the search modules. Neither receives evaluation examples.
+
+Use 6 questions per governing clause (direct and indirect) and 12 negatives per case, from [the final set](final.tsv). Compare baseline, rules-only and hybrid on all rows. Also report the subset with no matching normalized question in earlier datasets. The primary generalization check is this deduplicated subset, with at least 90% after the gate, zero admitted negatives and 11/11 complete version groups. Normalize punctuation, case and spaces within each collection. No pruning for difficulty or model outcome. Overlapping topic families are unavoidable for eight signed governing clauses, so results apply to phrasing on this corpus alone. Report calibration and all three challenges separately. The paired commands now refer to this final comparison.

@@ -1,0 +1,64 @@
+{
+  "status": "complete",
+  "lock": "f87ea8e697cad3bcbaf56cb2ac96bd77d98b1e2ebd56c757ea3a1a33b4d46b68",
+  "baseline": {
+    "entry": [
+      32,
+      32
+    ],
+    "exit": [
+      20,
+      32
+    ],
+    "exit_by_case": {
+      "case:A-101": [
+        10,
+        16
+      ],
+      "case:B-202": [
+        10,
+        16
+      ]
+    },
+    "leading": [
+      17,
+      32
+    ],
+    "negatives_passed": [
+      3,
+      16
+    ]
+  },
+  "candidate": {
+    "entry": [
+      32,
+      32
+    ],
+    "exit": [
+      28,
+      32
+    ],
+    "exit_by_case": {
+      "case:A-101": [
+        14,
+        16
+      ],
+      "case:B-202": [
+        14,
+        16
+      ]
+    },
+    "leading": [
+      28,
+      32
+    ],
+    "negatives_passed": [
+      0,
+      16
+    ]
+  },
+  "lineage": [
+    11,
+    11
+  ]
+}
