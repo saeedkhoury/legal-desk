@@ -18,9 +18,9 @@ from backend import mcp_client
 from backend import schemas as s
 from backend.errors import ERRORS
 from backend.kb import public
-from backend.kb.case_search import retrieve_case
 from backend.kb.index import CaseIndex, LocalEmbedder
 from backend.kb.ingestion import ingest
+from backend.kb.intent_search import retrieve_case
 from backend.kb.public_search import PublicIndex
 from backend.kb.relevance import CASE_SETTINGS
 from backend.kb.resolver import ResolutionError

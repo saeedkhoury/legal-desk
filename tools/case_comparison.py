@@ -5,20 +5,21 @@ import csv
 import json
 from collections import Counter
 
-from backend.kb.case_search import retrieve_case
+from backend.kb.intent_search import retrieve_case
+
 from backend.kb.relevance import CASE_SETTINGS, retrieve
 from backend.kb.resolver import resolve
 from tools import retrieval_eval as ev
 
-DATA = ev.ROOT / "evals/blind-v2.tsv"
-LOCK = ev.ROOT / "evals/challenge-lock.json"
-RESULT = ev.ROOT / "evals/challenge-result.json"
+DATA = ev.ROOT / "evals/unseen.tsv"
+LOCK = ev.ROOT / "evals/unseen-lock.json"
+RESULT = ev.ROOT / "evals/unseen-result.json"
 FILES = (
     *ev.CODE,
-    "backend/kb/case_search.py",
+    "backend/kb/intent_search.py",
     "backend/main.py",
     "tools/case_comparison.py",
-    "evals/blind-v2.tsv",
+    "evals/unseen.tsv",
     "evals/retrieval-settings.json",
     "evals/retrieval-holdout.json",
     "evals/cases.jsonl",
@@ -61,9 +62,9 @@ def challenge(index):
             )
     counts = Counter((r["collection"], r["governing"]) for r in rows)
     if (
-        len(rows) != 36
+        len(rows) != 48
         or len(counts) != 10
-        or any(n != (3 if target else 6) for (_, target), n in counts.items())
+        or any(n != (4 if target else 8) for (_, target), n in counts.items())
     ):
         raise ValueError("Unexpected challenge distribution")
     return rows
@@ -78,6 +79,10 @@ def score(index, rows, fn):
     for r in rows:
         collection = r["collection"]
         hits, selected, _ = fn(index, collection, r["document_query"])
+        if len(hits) > 3 or any(h.chunk.collection != collection for h in hits):
+            raise ValueError("Invalid candidate scope or depth")
+        if any(s.origin == "search" and s.chunk not in [h.chunk for h in hits] for s in selected):
+            raise ValueError("Unranked seed")
         corpus = [c for c, _ in index.rows(collection)]
         lead = resolve(collection, [s.chunk for s in selected], corpus).leading
         seeds = ev.ids(s.chunk for s in selected if s.origin == "search")
@@ -108,10 +113,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["calibration", "challenge"])
     args = parser.parse_args()
+    if args.split == "challenge" and (RESULT.exists() or lock() != json.loads(LOCK.read_text())):
+        raise SystemExit("Changed inputs or already scored")
     index = ev.build(ev.LocalEmbedder(CASE_SETTINGS.model), CASE_SETTINGS.header)
     if args.split == "challenge":
-        if lock() != json.loads(LOCK.read_text()) or RESULT.exists():
-            raise SystemExit("Changed inputs or already scored")
         frozen = json.loads(ev.FROZEN.read_text())
         if (
             ev.model_files(index.embedder) != frozen["model_files"]
