@@ -4,6 +4,7 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 
 ## 28 December 2026
 
+- T-12 added the optional guarded BGE mode. [Fresh Hebrew verification](evals/guard-report.md) measured 52/57 supported hits and 40/44 correct rejections. The default and prior evaluations are unchanged.
 - T-12 added optional local multilingual reranking. [Two Hebrew evaluations](evals/bge-report.md) show improved retrieval and remaining false admissions. Default unchanged.
 
 - T-12 follow-up adds an opt-in Hebrew case filter and [paired evaluation](evals/retrieval-followup.md). The default and the original holdout are unchanged.

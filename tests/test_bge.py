@@ -15,6 +15,7 @@ from backend.kb.search import search
 from evals.fixture_app import FixtureEncoder
 from tools import bge_evaluation as experiment
 from tools import context_evaluation as second
+from tools import guard_evaluation as guard
 from tools import retrieval_eval as ev
 
 QUESTION = "מהי תקופת ההודעה המוקדמת?"
@@ -113,21 +114,31 @@ def test_switch_is_explicit_and_public_is_separate(monkeypatch):
         main.Service(FixtureEncoder())
 
 
-@pytest.mark.parametrize("study", [experiment, second])
+@pytest.mark.parametrize("study", [experiment, second, guard])
 def test_result_is_sealed_and_cannot_replay(monkeypatch, index, study):
     result = json.loads(study.RESULT.read_text())
     for path, digest in json.loads(study.LOCK.read_text()).items():
-        if study is experiment and path == "backend/main.py":
-            continue  # Second lock covers the additional API selector.
+        if study is not guard and path == "backend/main.py":
+            continue  # The latest lock covers the evolving mode selector.
         source = (ev.ROOT / path).read_bytes().replace(b"\r\n", b"\n")
-        if path == "backend/kb/bge.py":
+        if study is not guard and path == "backend/kb/bge.py":
             # Recover the exact evaluated bytes across the scanner-related attribute rename.
             source = source.replace(b"self.encoder", b"self.tokenizer")
         assert ev.sha256(source) == digest
     assert result["status"] == "complete"
     assert result["data"] == ev.sha256(study.DATA.read_bytes().replace(b"\r\n", b"\n"))
     assert result["lock"] == ev.sha256(study.LOCK.read_bytes().replace(b"\r\n", b"\n"))
-    assert len(study.load(index)) == 96
+    rows = study.load(index)
+    assert len(rows) == (112 if study is guard else 96)
+    if study is guard:
+        fresh = study.novel(rows)
+        for kind, minimum in [("positive", 48), ("negative", 36)]:
+            assert sum(r["kind"] == kind for r in fresh) >= minimum
+        for method in ("context", "guarded"):
+            assert result[method]["fresh"]["exit"][1] == sum(r["kind"] == "positive" for r in fresh)
+            assert result[method]["fresh"]["negatives_passed"][1] == sum(
+                r["kind"] == "negative" for r in fresh
+            )
     monkeypatch.setattr(sys, "argv", ["bge_evaluation", "challenge"])
     with pytest.raises(SystemExit, match="Already run"):
         study.main()

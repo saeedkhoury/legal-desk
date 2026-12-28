@@ -87,3 +87,22 @@ def test_unknown_request_with_weak_scores_stays_rejected(index):
         index, "case:B-202", "מה תקופת ההודעה המוקדמת?", Mock(scores=weak)
     )
     assert not selected
+
+
+@pytest.mark.parametrize(
+    ("question", "case", "reject"),
+    [
+        ("מי מחליף את מנהל הצוות בזמן חופשה?", "B-202", True),
+        ("האם קובץ שכר מוגדר כחומרי העבודה?", "A-101", False),
+        ("מהו השכר? ואיך שולחים הודעות?", "B-202", False),
+        ("מה גובה השכר? וכמה חופשה יש?", "A-101", True),
+        ("מהם מסמכי הדרכה?", "B-202", True),
+        ("מהם מסמכי הדרכה?", "A-101", False),
+        ("מה מוגדר כרשומות שירות?", "A-101", True),
+        ("מה מוגדר כרשומות שירות?", "B-202", False),
+    ],
+)
+def test_requested_detail_and_case(question, case, reject):
+    from backend.kb.unsupported import unsupported
+
+    assert unsupported(question, case) is reject
