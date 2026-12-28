@@ -74,6 +74,7 @@ def main():
             "set-meeting",
             "reset-demo",
             "sources",
+            "acceptance",
         ],
     )
     args, options = parser.parse_known_args()
@@ -85,6 +86,8 @@ def main():
         return subprocess.call([PYTHON, "-m", "mcp_server.meetings", args.command, *options])
     if args.command == "sources" and PYTHON.exists():
         return subprocess.call([PYTHON, "-m", "backend.kb.public", *options])
+    if args.command == "acceptance" and PYTHON.exists():
+        return subprocess.call([PYTHON, "-m", "evals.acceptance", *options])
     if options:
         parser.error("unexpected arguments")
     if args.command == "setup":
