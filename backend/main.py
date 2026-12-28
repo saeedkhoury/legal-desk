@@ -21,6 +21,7 @@ from backend.errors import ERRORS
 from backend.kb import public
 from backend.kb.bge import BGEReranker
 from backend.kb.bge_files import verified_folder
+from backend.kb.contextual import retrieve_contextual
 from backend.kb.hybrid_gate import retrieve_case
 from backend.kb.index import CaseIndex, LocalEmbedder
 from backend.kb.ingestion import ingest
@@ -69,7 +70,10 @@ class Service:
     def __init__(self, encoder):
         self.experimental = os.getenv("LEGAL_DESK_EXPERIMENTAL_RETRIEVAL") == "1"
         self.reranker = None
-        if os.getenv("LEGAL_DESK_BGE") == "1":
+        self.bge_mode = os.getenv("LEGAL_DESK_BGE", "0")
+        if self.bge_mode not in ("0", "1", "context"):
+            raise ValueError("Expected LEGAL_DESK_BGE = 0, 1 or context")
+        if self.bge_mode != "0":
             if self.experimental:
                 raise ValueError("Select one case retrieval experiment")
             self.reranker = BGEReranker(verified_folder())
@@ -122,7 +126,8 @@ class Service:
             ]
             return public_answer(passages, question, mode, **transport)
         if self.reranker is not None:
-            hits, selected, _ = retrieve_reranked(self.index, collection, question, self.reranker)
+            rank = retrieve_contextual if self.bge_mode == "context" else retrieve_reranked
+            hits, selected, _ = rank(self.index, collection, question, self.reranker)
         elif self.experimental:
             hits, selected, _ = retrieve_case(self.index, collection, question)
         else:
