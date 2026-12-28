@@ -13,6 +13,7 @@ from backend.kb import bge, bge_files, contextual
 from backend.kb.rerank import retrieve_reranked
 from backend.kb.search import search
 from evals.fixture_app import FixtureEncoder
+from tools import anchor_evaluation as anchor
 from tools import bge_evaluation as experiment
 from tools import context_evaluation as second
 from tools import guard_evaluation as guard
@@ -116,11 +117,11 @@ def test_switch_is_explicit_and_public_is_separate(monkeypatch):
         main.Service(FixtureEncoder())
 
 
-@pytest.mark.parametrize("study", [experiment, second, guard, support, semantic])
+@pytest.mark.parametrize("study", [experiment, second, guard, support, semantic, anchor])
 def test_result_is_sealed_and_cannot_replay(monkeypatch, index, study):
     result = json.loads(study.RESULT.read_text())
     for path, digest in json.loads(study.LOCK.read_text()).items():
-        if study is not semantic and path == "backend/main.py":
+        if study is not anchor and path == "backend/main.py":
             continue  # The latest lock covers the evolving mode selector.
         source = (ev.ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         if study in (experiment, second) and path == "backend/kb/bge.py":
@@ -131,10 +132,15 @@ def test_result_is_sealed_and_cannot_replay(monkeypatch, index, study):
     assert result["data"] == ev.sha256(study.DATA.read_bytes().replace(b"\r\n", b"\n"))
     assert result["lock"] == ev.sha256(study.LOCK.read_bytes().replace(b"\r\n", b"\n"))
     rows = study.load(index)
-    assert len(rows) == {semantic: 128, support: 128, guard: 112}.get(study, 96)
-    if study in (support, semantic):
+    assert len(rows) == {anchor: 128, semantic: 128, support: 128, guard: 112}.get(study, 96)
+    if study in (support, semantic, anchor):
         fresh = study.novel(rows)
-        for method in ("guarded", "verified" if study is support else "semantic"):
+        methods = {
+            support: ("guarded", "verified"),
+            semantic: ("guarded", "semantic"),
+            anchor: ("guarded", "semantic", "anchored"),
+        }
+        for method in methods[study]:
             report = result[method]
             assert len(report["false_admission_lines"]) == report["fresh"]["negatives_passed"][0]
             for case in ("case:A-101", "case:B-202"):
