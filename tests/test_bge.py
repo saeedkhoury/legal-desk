@@ -17,6 +17,7 @@ from tools import bge_evaluation as experiment
 from tools import context_evaluation as second
 from tools import guard_evaluation as guard
 from tools import retrieval_eval as ev
+from tools import support_evaluation as support
 
 QUESTION = "מהי תקופת ההודעה המוקדמת?"
 
@@ -114,14 +115,14 @@ def test_switch_is_explicit_and_public_is_separate(monkeypatch):
         main.Service(FixtureEncoder())
 
 
-@pytest.mark.parametrize("study", [experiment, second, guard])
+@pytest.mark.parametrize("study", [experiment, second, guard, support])
 def test_result_is_sealed_and_cannot_replay(monkeypatch, index, study):
     result = json.loads(study.RESULT.read_text())
     for path, digest in json.loads(study.LOCK.read_text()).items():
-        if study is not guard and path == "backend/main.py":
+        if study is not support and path == "backend/main.py":
             continue  # The latest lock covers the evolving mode selector.
         source = (ev.ROOT / path).read_bytes().replace(b"\r\n", b"\n")
-        if study is not guard and path == "backend/kb/bge.py":
+        if study in (experiment, second) and path == "backend/kb/bge.py":
             # Recover the exact evaluated bytes across the scanner-related attribute rename.
             source = source.replace(b"self.encoder", b"self.tokenizer")
         assert ev.sha256(source) == digest
@@ -129,7 +130,21 @@ def test_result_is_sealed_and_cannot_replay(monkeypatch, index, study):
     assert result["data"] == ev.sha256(study.DATA.read_bytes().replace(b"\r\n", b"\n"))
     assert result["lock"] == ev.sha256(study.LOCK.read_bytes().replace(b"\r\n", b"\n"))
     rows = study.load(index)
-    assert len(rows) == (112 if study is guard else 96)
+    assert len(rows) == {support: 128, guard: 112}.get(study, 96)
+    if study is support:
+        fresh = study.novel(rows)
+        for method in ("guarded", "verified"):
+            report = result[method]
+            assert len(report["false_admission_lines"]) == report["fresh"]["negatives_passed"][0]
+            for case in ("case:A-101", "case:B-202"):
+                subset = [r for r in fresh if r["collection"] == case]
+                scores = report["by_case"][case]
+                assert scores["exit"][1] == sum(r["kind"] == "positive" for r in subset) >= 30
+                assert (
+                    scores["negatives_passed"][1]
+                    == sum(r["kind"] == "negative" for r in subset)
+                    >= 18
+                )
     if study is guard:
         fresh = study.novel(rows)
         for kind, minimum in [("positive", 48), ("negative", 36)]:
