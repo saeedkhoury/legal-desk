@@ -16,7 +16,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: astral-sh/setup-uv@v6
-      - run: python3 dev.py setup
+      - run: python3 dev.py setup --prebuilt
       - name: Check all outgoing objects
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -36,3 +36,14 @@ jobs:
           npm run build
           npx playwright install --with-deps chromium
           npm test
+  packaged-windows:
+    name: Packaged client on Windows
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: python dev.py setup --prebuilt
+      - run: .\.venv\Scripts\python.exe -m pytest -q tests/test_release.py tests/test_runtime.py

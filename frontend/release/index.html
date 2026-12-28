@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Legal Desk</title>
+
+    <script type="module" crossorigin src="/assets/index-Bw2vpPsk.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-O0vJttk5.css">
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute; width: 0; height: 0"
+      aria-hidden="true"
+    >
+      <defs>
+        <filter
+          id="ripples"
+          x="-10%"
+          y="-10%"
+          width="120%"
+          height="120%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".011 .016"
+            numOctaves="2"
+            seed="7"
+            result="texture"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="texture"
+            scale="19"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <div aria-hidden="true" class="aurora"></div>
+    <div
+      id="announcement"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+<div id="root"></div></body></html>

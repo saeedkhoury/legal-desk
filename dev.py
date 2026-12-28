@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -19,7 +20,23 @@ exec .venv/Scripts/python.exe dev.py scan-secrets --hook "$1"
 """
 
 
-def setup():
+def frontend(prebuilt=False):
+    root = ROOT / "frontend"
+    node = shutil.which("node")
+    npm = shutil.which("npm")
+    if not prebuilt and node and npm:
+        version = subprocess.check_output([node, "-p", "process.versions.node"], text=True)
+        major, minor, *_ = map(int, version.strip().split("."))
+        if (major == 20 and minor >= 19) or (major, minor) >= (22, 12):
+            subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=root, check=True)
+            subprocess.run([npm, "run", "build"], cwd=root, check=True)
+            return
+    if not (root / "release/index.html").is_file():
+        raise SystemExit("Missing release bundle. Install Node 22.12+ and rerun setup.")
+    print("Using the packaged interface. Node is not required.")
+
+
+def setup(prebuilt=False):
     hook = Path(
         subprocess.check_output(
             ["git", "rev-parse", "--git-path", "hooks/pre-push"], text=True
@@ -40,12 +57,14 @@ def setup():
         with hook.open("x", newline="\n") as stream:
             stream.write(HOOK)
     hook.chmod(0o755)
+    frontend(prebuilt)
     print("Dependencies and pre-push check ready.")
 
 
 def start():
     """Run the meeting server and the API together. Ctrl+C stops both."""
-    mcp = subprocess.Popen([PYTHON, "-m", "mcp_server.server"])
+    calendar_env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+    mcp = subprocess.Popen([PYTHON, "-m", "mcp_server.server"], env=calendar_env)
     try:
         return subprocess.call(
             [PYTHON, "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", "8000"]
@@ -88,6 +107,9 @@ def main():
         return subprocess.call([PYTHON, "-m", "backend.kb.public", *options])
     if args.command == "acceptance" and PYTHON.exists():
         return subprocess.call([PYTHON, "-m", "evals.acceptance", *options])
+    if args.command == "setup" and options == ["--prebuilt"]:
+        setup(True)
+        return 0
     if options:
         parser.error("unexpected arguments")
     if args.command == "setup":
