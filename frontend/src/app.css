@@ -57,3 +57,82 @@ a:focus-visible {
     font-size: 21px;
   }
 }
+.support {
+  order: 0;
+  font-size: 16px;
+  color: var(--blue);
+  margin: 3px 0 6px;
+}
+.support summary {
+  width: fit-content;
+}
+.passages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+.passages article {
+  padding: 14px;
+  background: #ffffffd9;
+  border: 1px solid #b2c7df;
+  border-radius: 16px;
+  line-height: 1.5;
+}
+.passages,
+.support .digest {
+  color: #1d3049;
+}
+.passages h3 {
+  font-size: 1em;
+  margin: 0 0 6px;
+}
+.passages small {
+  color: #314564;
+}
+.passages p {
+  margin-top: 8px;
+}
+.short {
+  max-width: 55ch;
+}
+dialog mark {
+  color: #18375d;
+  background: #d3e9ff;
+}
+@media (min-width: 1024px) and (max-height: 780px) {
+  .answer {
+    padding-top: 14px;
+  }
+  .answer h1 {
+    font-size: 26px;
+    line-height: 1.25;
+  }
+  .answer .label {
+    margin: 10px 0;
+  }
+  .answer .lead {
+    font-size: 24px;
+    margin: 3px 0;
+  }
+  .answer .short {
+    font-size: 18px;
+    margin: 4px 0;
+    max-width: none;
+  }
+  .answer .meeting {
+    padding-top: 12px;
+  }
+  .answer .composer {
+    padding: 16px 0 22px;
+  }
+  .answer .refs {
+    font-size: 16px;
+  }
+}
+#announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

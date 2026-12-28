@@ -64,3 +64,19 @@ test("compact portal, search and keyboard switch", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator("aside")).not.toBeVisible();
 });
+
+test("persistent status stays out of layout and document errors never become zero counts", async ({
+  page,
+}) => {
+  await page.route("**/api/documents?*", (route) =>
+    route.fulfill({ status: 503, body: "" }),
+  );
+  await page.goto("/");
+  await expect(page.getByText(/טעינת המסמכים נכשלה/)).toBeVisible();
+  await page.locator("main input").fill("שלום");
+  await page.locator("main input").press("Enter");
+  await expect(page.locator("#announcement")).toHaveText("התשובה מוכנה");
+  expect(
+    (await page.locator("#announcement").boundingBox()).height,
+  ).toBeLessThanOrEqual(1);
+});
