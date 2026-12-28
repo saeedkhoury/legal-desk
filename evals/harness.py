@@ -60,7 +60,7 @@ def process(args, env, number):
 
 
 @contextmanager
-def isolated(*, stub=True, application=None):
+def isolated(*, stub=True, application=None, live=False):
     with TemporaryDirectory() as temp, ExitStack() as stack:
         path = Path(temp) / "meetings.json"
         path.write_text(json.dumps({"A-101": None, "B-202": None}), encoding="utf-8")
@@ -73,10 +73,19 @@ def isolated(*, stub=True, application=None):
             LEGAL_DESK_MCP_PORT=str(mp),
             LEGAL_DESK_MCP_URL=url,
         )
-        env.pop("ANTHROPIC_API_KEY", None)
+        if not live:
+            env.pop("ANTHROPIC_API_KEY", None)
+        capture = Path(temp) / "trace.jsonl"
+        env["LEGAL_DESK_RUN_TRACE"] = str(capture)
 
         def start_calendar():
-            return stack.enter_context(process(["mcp_server.server"], env, mp))
+            return stack.enter_context(
+                process(
+                    ["mcp_server.server"],
+                    {k: v for k, v in env.items() if k != "ANTHROPIC_API_KEY"},
+                    mp,
+                )
+            )
 
         calendar = start_calendar()
 
@@ -118,6 +127,7 @@ def isolated(*, stub=True, application=None):
                 finally:
                     calendar = start_calendar()
 
+            change.trace = capture
             change.outage = outage
             try:
                 yield client, change
