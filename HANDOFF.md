@@ -13,13 +13,13 @@ Saeed approved this workflow on 27 December 2026. It replaces earlier PR sign-of
 
 ## Current assignments
 
-S1 and L1 landed separately at `6967c2b` and `714081d`. [S3 search](https://github.com/saeedkhoury/legal-desk/pull/6) and [T-40 resolution](https://github.com/saeedkhoury/legal-desk/pull/8) are on main at `72dca9e` and `0c9766b`.
+Saeed took over remaining implementation on 28 December. Tamer verified all 64 T-51 labels, and the signed-off split is frozen. The real API, public filter, UI and [acceptance report](test-results.md) are integrated. Do not rerun the consumed holdout or overwrite an active teammate branch.
 
-| Owner | Ready work | Completion check |
+| Owner | Remaining work | Check |
 | --- | --- | --- |
-| [Saeed](docs/handoffs/saeed.md) | T-42 Evidence-Only. T-12 after verified T-51 merges. | Keyless isolation and conflict tests. Report calibration separately from the frozen holdout. |
-| [Lozan](docs/handoffs/lozan.md) | Refresh [T-51](https://github.com/saeedkhoury/legal-desk/pull/7) and coordinate with Tamer. T-30/T-31 can proceed independently. | Confirm each label has a real second check before merging T-51. T-50a follows T-51. |
-| [Tamer](docs/handoffs/tamer.md) | Verify T-51 labels and group separation. Continue T3 under specs/001-f4-ui-shell/. | Mark only checked rows. Test the RTL shell, keyboard behavior and stale responses. |
+| [Saeed](docs/handoffs/saeed.md) | Candidate and authorized live verification | Record the exact revision and three live runs. |
+| Independent tester | [Second-machine verification](RELEASE.md) | Confirm Node-free launch and source build on the same revision. |
+| All three | [Demo](DEMO.md) | Record two rehearsals and confirm the single sender. |
 
 ## Start a session
 
@@ -33,9 +33,7 @@ If a teammate lacks these files, check the branch and follow [setup](START-HERE.
 
 ## Order of work
 
-1. **Coordinate.** Tamer and Lozan accepted the 30 December target. Tamer owns T-43. Saeed retains T-42 unless Lozan agrees. Confirm remaining availability and the submission sender.
-2. **Integrate.** Use the [S6 preview](frontend/preview.html) and [integration notes](frontend/S6.md). The preview uses simulated data. Tamer owns T-43. Run AT-1 through AT-5 and R1 on its branch before merge. Report keyless checks separately.
-3. **Release.** Lozan records actual results. Saeed prepares the release bundle. Tamer checks the exact revision on a second machine. All rehearse and confirm one submission sender.
+Run [the candidate checks](RELEASE.md) against the published revision. Keep keyless evidence and paid results separate. Never commit private source text, local run traces or credentials.
 
 ## End every session
 

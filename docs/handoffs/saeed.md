@@ -2,21 +2,18 @@
 
 [Shared workflow](../../HANDOFF.md) · [Team plan §5.1](../company/02-team-plan.md) · [Design](../company/03-design/handoff.md)
 
-**Current task · T-12 · Frozen results and documented limitation**
+**Current task · T-70 to T-73 · Candidate verification**
 
-1. The registered fallback applies. See [retrieval report](../../evals/retrieval-report.md). Preserve the frozen holdout.
-2. Saeed continues the remaining integration in separate branches. The first public filter and React shell landed in PRs #13 and #14.
-3. T-41 follows T-12 on main. T-43 must keep evidence and meeting reads separate.
-
-## Next assignments in dependency order
-
-- S2 / T-04 merged at 931b67b. See the verified handoff below.
-- S6 / T-60 · Merged at 0b69e64. Follow the [T3 integration notes](../../frontend/S6.md).
-- S3 / T-10–12 after corpus and scaffold · Ingest case passages and verify case filtering before retrieval. Use Lozan’s T-51 set to evaluate retrieval.
-- S4 / T-40–42 · Resolve amendments, validate citations and provide Evidence-Only responses. Supply these to Tamer for T-43. Require AT-1–5 and R1 against the integrated API before merge.
-- S5 / T-64 after T-61 · Check that the inspector shows exactly the model-bound passages. Demonstrate DS-3, then reset the fixture. Prepare the release bundle before Tamer’s T5.
+Use the [release checklist](../../RELEASE.md) and [demo guide](../../DEMO.md). The live model, independent second-machine run and team rehearsals still need evidence.
 
 ## Work log · newest first
+
+**28 December 2026 · Saeed · Integration and release preparation**
+
+- Tamer confirmed all 64 corrected rows. Recorded only checker attribution in PR #7. PRs #12–#19 cover the harness, public filter, interface, frozen case gate, generation, runtime API, report and citation presentation.
+- The local real-embedding, real-MCP Evidence-Only checks passed AT-1 through AT-7 and R1a–d with both verified public passages. No paid request was made. The holdout result remains 9/12 after filtering.
+- The browser test opened all three AT-1 clauses, the AT-3 document and the AT-6 public source link target. Compact layout and focus restoration were checked in Chromium. Native Windows accessibility and second-machine verification remain outstanding.
+- Next · Verify the packaged bundle from a fresh clone, complete authorized live tests, and rehearse before submission.
 
 *Older "Next" lines below are historical. The current next action is in the newest entry and in "Current task" above.*
 

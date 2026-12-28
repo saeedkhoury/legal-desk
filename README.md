@@ -1,61 +1,61 @@
 # Legal Desk
 
-A Hebrew RTL assistant for checking case documents and upcoming meetings. Saeed approved the [revised design](docs/company/03-design/saeed-visual-spec.md) on 19 December 2026. Lozan verified the sources privately. The [specification](spec.md) and [implementation plan](plan.md) are on main. This scaffold serves examples for UI and test development. `dev.py start` also runs the real meeting server, but `/api/ask` stays an example stub with no documents, index, MCP call, API key or model until T-43 connects them.
+A local Hebrew assistant for lawyers working with two fictional cases. Ask a contract question and a calendar question in one sentence. Open the signed clause behind the answer, inspect the evidence, or switch to a separate public collection.
 
-## Run the example API
+[Specification](spec.md) · [Plan](plan.md) · [Sources](sources.md) · [Test results](test-results.md) · [Demo guide](DEMO.md)
 
-Use Git, Python 3.12 and uv in a clean clone of the scaffold. Use `python3.12` or Windows `py -3.12` in place of `python` if needed.
+## Run in three steps
 
-```sh
-python dev.py setup
-python dev.py test
-python dev.py start
-```
+Start in a Git clone. Install Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/) first. For example, run `python -m pip install uv` and ensure `uv --version` works. On macOS use `python3.12` and on Windows use `py -3.12` if needed. Internet access is needed for dependencies and the first local embedding model download.
 
-Setup installs locked dependencies in .venv and a local Git pre-push hook. It refuses to overwrite custom hooks. Open [health](http://127.0.0.1:8000/api/health) and [the interactive API](http://127.0.0.1:8000/docs). In POST /api/ask choose an example, then Try it out and Execute. For R1 try this request.
+1. Run `python dev.py setup --prebuilt`. This installs the locked Python environment and a Git pre-push secret check. The packaged React interface requires no Node installation. To rebuild from source instead, use Node 22.12+ with npm and run `python dev.py setup`.
+2. Choose a mode. Leave `ANTHROPIC_API_KEY` unset for **Evidence-Only**. For paid live calls, supply it through your local shell environment before starting. Live mode sends the document question, selected passages and their metadata to Anthropic. Keep keys out of files, screenshots and chat. Use mock material only.
+3. Run `python dev.py start`. When the servers are ready, open [Legal Desk](http://127.0.0.1:8000/). Stop both with Ctrl+C. The API and MCP listen on loopback at ports 8000 and 8765. [API documentation](http://127.0.0.1:8000/docs) and [service status](http://127.0.0.1:8000/api/health) are available while running.
 
-```json
-{"collection":"case:A-101","question":"מהם תנאי התשלום בהסכם ומתי הפגישה הבאה עם הלקוח?"}
-```
-
-Expect missing payment information and a separate scheduled meeting. Responses marked `is_stub` are examples even when simulating LIVE with `X-Stub-Generation: live`. Use [the contract tests](tests/test_api.py) for exact inputs. Stop with Ctrl+C. The Studio preview below runs separately.
-
-Before pushing a committed branch, run `python dev.py scan-secrets`. The manual check compares against freshly fetched origin/main. The hook checks outgoing branch updates to origin, using main for new branches. An empty range, unsupported ref, shallow history or failed read blocks the push. Review files manually too. This pattern scan cannot detect every secret or private document.
-
-## Meeting server (MCP)
-
-`python dev.py start` now runs the meeting server on 127.0.0.1:8765 next to the API, and Ctrl+C stops both. Run it alone with `python dev.py mcp`. It exposes one read-only tool, `get_next_meeting(case_id)`, and reads `data/mock/meetings.json` again on every call. Set `LEGAL_DESK_MEETINGS_FILE` or `LEGAL_DESK_MCP_PORT` to use another file or port. The backend client reads `LEGAL_DESK_MCP_URL`. The example API does not call it yet: T-43 connects it.
-
-Change the meeting from outside the tool, with the server still running:
+If uv cannot be installed, create `.venv` with `python -m venv .venv`. Activate the environment and run the following from the repository root, then use step 3.
 
 ```sh
-python dev.py set-meeting   # AT-2: A-101 moves to 14.05.2030 11:30
-python dev.py reset-demo    # restore the starting state from meetings.initial.json
+python -c "import subprocess,sys,tomllib,pathlib; p=tomllib.loads(pathlib.Path('pyproject.toml').read_text()); subprocess.check_call([sys.executable,'-m','pip','install',*p['project']['dependencies'],*p['dependency-groups']['dev']])"
 ```
 
-Use `--file` to edit a copy instead, and `--case`, `--at "YYYY-MM-DD HH:MM"` or `--none` for other changes. Times are Israel time, and the offset comes from the time zone.
+Prefer the locked uv path. A manually created environment lacks the pre-push hook.
 
-## Planned release behavior
+## Try the combined question
 
-Live mode will send questions and submitted passages to Claude. Use fictional data only.
+Select A-101 and ask **מה תקופת ההודעה המוקדמת לפי ההסכם בתיק, ומתי הפגישה הבאה עם הלקוח?**
 
-### Public sources
+The signed amendment specifies 45 days. Open the comparison to see why the original 30-day provision and unsigned 60-day draft do not govern. The calendar reads the meetings file independently. In a second terminal run `python dev.py set-meeting`, ask again and check the new time. Run `python dev.py reset-demo` to restore the demonstration fixture. B-202 has a 90-day provision and no meeting.
 
-A clean installation starts with the Kol Zchut passage alone, so the public collection is incomplete. AT-7 also needs the National Insurance passage, which cannot be stored in Git.
+The application selects the collection before scoring. It combines a local multilingual MiniLM embedding with character trigrams, filters candidates and expands related versions. Signature and amendment metadata determine precedence. Evidence-Only quotes sources by rules. Claude can select whole sentences and validated relationships or abstain. The model cannot write the calendar time. Open בדיקת מקורות to distinguish retrieved, submitted and excluded passages. An empty submitted list is expected in Evidence-Only.
 
-1. Open its link in [sources.md](sources.md) and go to פיטורים → הודעה מוקדמת של המעסיק על הפיטורים.
-2. Copy the first bullet through its final full stop, unchanged.
-3. Create `data/public/local/btl-dismiss-notice-b1.md`. Start it with front matter that has `passage_id: "PUB-BTL-DISMISS:notice:b1"` and `retrieved:` with today's date, then paste the bullet on the next line. See sources.md for the exact layout.
-4. Run `python dev.py sources`, then restart.
+**Known retrieval limitation.** The [frozen experiment](evals/retrieval-report.md) found relevant passages in the top three for 12 of 12 answerable holdout questions. Filtering retained 9 of 12, below the 90% target. The correct governing topic ranked first for only 7 of 12. Always inspect citations. The application is a course prototype for synthetic records.
 
-The command checks both passages against their recorded hashes, regenerates `sources.md` and reports which passages loaded, which are missing and which need a new human check. Keep the local file out of Git. The public index and public mode arrive with T-31.
+## Public information
 
-## Design references
+A clean clone includes the verified Kol Zchut passage. National Insurance allows no text in this repository under the project’s reuse decision. The app displays a partial collection notice and AT-7 is blocked until the second passage is present.
 
-**[Start here](START-HERE.md)** · [Current assignments and prompts](HANDOFF.md) · [Seven scenarios](spec.md)
+Open the National Insurance link in [sources.md](sources.md). Under פיטורים and הודעה מוקדמת של המעסיק על הפיטורים, copy only the first bullet through its final full stop. Create `data/public/local/btl-dismiss-notice-b1.md` with the following structure. Replace the date and placeholder with the actual retrieval date and unmodified text.
 
-| Question | Answer | Compare |
-| --- | --- | --- |
-| [![Question](docs/company/03-design/original/01-question.png)](docs/company/03-design/original/01-question.png) | [![Answer](docs/company/03-design/original/02-answer.png)](docs/company/03-design/original/02-answer.png) | [![Compare](docs/company/03-design/original/03-comparison.png)](docs/company/03-design/original/03-comparison.png) |
+```text
+---
+passage_id: "PUB-BTL-DISMISS:notice:b1"
+retrieved: YYYY-MM-DD
+---
+[first bullet]
+```
 
-Saeed approved the S6 design on 24 December 2026. Open [frontend/preview.html](frontend/preview.html) locally from the full checkout in Chrome. The page loads local styles and fonts and uses simulated answers without a server or API key. See [the walkthrough and integration notes](frontend/S6.md), [original Studio](docs/company/03-design/studio.html) and [design decisions](docs/company/03-design/handoff.md).
+Run `python dev.py sources` and restart. Both passages must match their reviewed hashes. If verification fails, inspect the source again. Keep the local file out of Git. An unavailable Kol Zchut record blocks both public tests.
+
+## Verification
+
+- `python dev.py test` runs lint and backend tests. CI includes an isolated real MCP process with a deterministic test encoder. The old example server is isolated under `backend.stub`.
+- `python dev.py acceptance` starts separate processes with temporary meeting data, real embeddings and no key. It writes [test-results.md](test-results.md). Use `--output local-results.md` to preserve the published report. Exit 0 means the requested checks passed, 1 indicates failure, 2 indicates incomplete coverage. Evidence-Only cannot certify live model behavior.
+- For approved paid final verification only, set `LEGAL_DESK_MODEL=claude-sonnet-5-5` and provide a key in the environment. Run `python dev.py acceptance --live` for one keyless run and three live runs. The default development model is `claude-haiku-5-5`. [Budget details](docs/company/02-architecture.md#11-cost-estimate) cover the per-user ledger at `~/.legal-desk/spend.json`. Failed, invalid or over-budget generations show explicit fallback states.
+- Frontend developers run `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium` and `npm test` in `frontend/`. For real integration start the keyless server first, then set `LEGAL_DESK_KEYLESS_UI=1` for the test command.
+- The [standalone design preview](frontend/preview.html) contains simulated controls. Use the running app for evaluation.
+
+## Troubleshooting
+
+If the first start stalls, check access to Hugging Face and wait for the model to finish downloading. With a warm model cache, `HF_HUB_OFFLINE=1` permits offline startup. Free occupied ports before restarting. A calendar outage produces an explicit unavailable state. A missing key still permits real retrieval and live calendar reads. If Git has a custom hook, setup preserves it. Integrate the scan manually or use a new clone. Use `python dev.py scan-secrets` before pushing a feature commit.
+
+See [release checks](RELEASE.md), [team handoff](HANDOFF.md) and [architecture](docs/company/02-architecture.md) for current limitations and verification steps.

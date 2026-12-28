@@ -2,6 +2,12 @@
 
 Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared changes here. Record the date, task, impact and evidence. Move entries to a release only after verifying the relevant Git history. No application release yet.
 
+## 28 December 2026
+
+- Integrated case and public retrieval, version-aware answers, Claude selection with a persistent spend guard, scoped document views and real calendar reads. See the [retrieval limitations](evals/retrieval-report.md).
+- Added [isolated acceptance results](test-results.md), expandable citations, the evidence inspector, an RTL browser test and a packaged UI. Live model verification is outstanding.
+- Added [demo instructions](DEMO.md) and [candidate checks](RELEASE.md).
+
 ## 27 December 2026
 
 - Saeed enabled independent development. PRs and up-to-date CI remain mandatory, with asynchronous peer feedback. See [the workflow](HANDOFF.md#independent-development).

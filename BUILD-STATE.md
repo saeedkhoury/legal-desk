@@ -3,12 +3,12 @@
 - Project type(s): Web (Hebrew RTL React/Vite UI) + System (Python backend, RAG, MCP server)
 - Track: Product (stages 0 and 8 skipped; 7 compressed to a submission checklist; 9 dropped)
 - Stage 3 Design approved by Saeed on 2026-12-19. Stage 2 advanced under an unreviewed override on 2026-12-18.
-- Next step · [Independent development](HANDOFF.md#independent-development). T-40 merged at 0c9766b. Saeed starts T-42. T-12 needs independently verified T-51 on main. The original Stage 2 hashes below remain historical evidence.
-- Last updated: 2026-12-27
+- Next step · [Release verification](RELEASE.md). Integrated Evidence-Only results are recorded. Live verification, independent testing and rehearsals remain.
+- Last updated: 2026-12-28
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet (opus for stage 2)
 - Spec mode: spec-kit (set up in stage 4)
-- Dual review: every PR (Claude + Codex, `references/cross-review.md`). Confirm Codex is available in stage 2.
+- Review policy · [Independent development](HANDOFF.md). Required CI and specific publication authorization.
 - Readiness: UNREVIEWED (explicit CEO override on 2026-12-18; Codex returned REVISE in all four rounds: 13, 9, 5 and 2 findings, all dispositioned in `docs/company/02-review-log.md`; the revisions made after round 4 were never reviewed; no round returned APPROVED)
 
 ## Gates
