@@ -8,6 +8,10 @@ Use the [release checklist](../../RELEASE.md) and [demo guide](../../DEMO.md). T
 
 ## Work log · newest first
 
+**28 December 2026 · Saeed · T-12 multilingual reranking**
+
+[Two frozen comparisons](../../evals/bge-report.md) completed. Contextual BGE reached 56/62 filtered hits and 5/32 false admissions. Keep it opt-in. Lint, 539 tests, both 11-check Evidence-Only runs and browser integration passed. Saeed owns independent human evaluation on new material before reconsidering deployment. Keep all scored samples closed.
+
 **28 December 2026 · Saeed · T-12 follow-up**
 
 Frozen at `05f06e3` before the [final comparison](../../evals/retrieval-followup.md). The 90% and zero-negative targets remain open. The API keeps the original default. Saeed owns the next evaluation with fresh, separately checked labels. Do not tune on these challenges. Release checks apply to the exact revision used.

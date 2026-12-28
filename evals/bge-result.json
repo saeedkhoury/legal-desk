@@ -1,0 +1,128 @@
+{
+  "baseline": {
+    "entry": [
+      64,
+      64
+    ],
+    "exit": [
+      42,
+      64
+    ],
+    "exit_by_case": {
+      "case:A-101": [
+        21,
+        32
+      ],
+      "case:B-202": [
+        21,
+        32
+      ]
+    },
+    "leading": [
+      39,
+      64
+    ],
+    "negatives_passed": [
+      15,
+      32
+    ]
+  },
+  "reranked": {
+    "entry": [
+      64,
+      64
+    ],
+    "exit": [
+      54,
+      64
+    ],
+    "exit_by_case": {
+      "case:A-101": [
+        27,
+        32
+      ],
+      "case:B-202": [
+        27,
+        32
+      ]
+    },
+    "leading": [
+      53,
+      64
+    ],
+    "negatives_passed": [
+      4,
+      32
+    ]
+  },
+  "lineage": [
+    11,
+    11
+  ],
+  "retrieval_ms": [
+    216.3,
+    345.2,
+    466.7
+  ],
+  "fresh": {
+    "baseline": {
+      "entry": [
+        64,
+        64
+      ],
+      "exit": [
+        42,
+        64
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          21,
+          32
+        ],
+        "case:B-202": [
+          21,
+          32
+        ]
+      },
+      "leading": [
+        39,
+        64
+      ],
+      "negatives_passed": [
+        15,
+        32
+      ]
+    },
+    "reranked": {
+      "entry": [
+        64,
+        64
+      ],
+      "exit": [
+        54,
+        64
+      ],
+      "exit_by_case": {
+        "case:A-101": [
+          27,
+          32
+        ],
+        "case:B-202": [
+          27,
+          32
+        ]
+      },
+      "leading": [
+        53,
+        64
+      ],
+      "negatives_passed": [
+        4,
+        32
+      ]
+    }
+  },
+  "status": "complete",
+  "data": "fbde980d0e198432e030f1539e088ed1472bb59c2f7450ea2672fb238fd6b5eb",
+  "lock": "a35bc78ac7bb17073af8973edcdc97f95383b70262f828a155d4ec4631e01929"
+}

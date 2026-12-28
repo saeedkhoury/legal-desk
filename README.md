@@ -30,6 +30,8 @@ The application selects the collection before scoring. It combines a local multi
 
 **Known retrieval limitation.** The [frozen experiment](evals/retrieval-report.md) found relevant passages in the top three for 12 of 12 answerable holdout questions. Filtering retained 9 of 12, below the 90% target. The correct governing topic ranked first for only 7 of 12. Always inspect citations. The application is a course prototype for synthetic records.
 
+**Optional multilingual reranker.** After setup, run `python -m backend.kb.bge_files` in the activated project environment and set `LEGAL_DESK_BGE=context` before startup. Leave the other experimental filter unset. The reranker achieved 90.3% filtered Hit@3 on fresh answerable Hebrew questions but admitted evidence for 5/32 unsupported requests. See [setup, results and limitations](evals/bge-report.md).
+
 **Experimental Hebrew filter.** Set `LEGAL_DESK_EXPERIMENTAL_RETRIEVAL=1` before starting the server to try it. Unset the variable and restart to restore the default. On a separate paired test, both retained 41/47 relevant results. The experiment admitted 10/24 unsupported requests versus 20/24 for the default. See the [comparison and limitations](evals/retrieval-followup.md).
 
 ## Public information
