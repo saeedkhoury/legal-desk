@@ -16,6 +16,7 @@ from evals.fixture_app import FixtureEncoder
 from tools import anchor_evaluation as anchor
 from tools import bge_evaluation as experiment
 from tools import context_evaluation as second
+from tools import fields_evaluation as fields
 from tools import guard_evaluation as guard
 from tools import retrieval_eval as ev
 from tools import semantic_evaluation as semantic
@@ -117,11 +118,11 @@ def test_switch_is_explicit_and_public_is_separate(monkeypatch):
         main.Service(FixtureEncoder())
 
 
-@pytest.mark.parametrize("study", [experiment, second, guard, support, semantic, anchor])
+@pytest.mark.parametrize("study", [experiment, second, guard, support, semantic, anchor, fields])
 def test_result_is_sealed_and_cannot_replay(monkeypatch, index, study):
     result = json.loads(study.RESULT.read_text())
     for path, digest in json.loads(study.LOCK.read_text()).items():
-        if study is not anchor and path == "backend/main.py":
+        if study is not fields and path == "backend/main.py":
             continue  # The latest lock covers the evolving mode selector.
         source = (ev.ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         if study in (experiment, second) and path == "backend/kb/bge.py":
@@ -132,13 +133,16 @@ def test_result_is_sealed_and_cannot_replay(monkeypatch, index, study):
     assert result["data"] == ev.sha256(study.DATA.read_bytes().replace(b"\r\n", b"\n"))
     assert result["lock"] == ev.sha256(study.LOCK.read_bytes().replace(b"\r\n", b"\n"))
     rows = study.load(index)
-    assert len(rows) == {anchor: 128, semantic: 128, support: 128, guard: 112}.get(study, 96)
-    if study in (support, semantic, anchor):
+    assert len(rows) == {fields: 128, anchor: 128, semantic: 128, support: 128, guard: 112}.get(
+        study, 96
+    )
+    if study in (support, semantic, anchor, fields):
         fresh = study.novel(rows)
         methods = {
             support: ("guarded", "verified"),
             semantic: ("guarded", "semantic"),
             anchor: ("guarded", "semantic", "anchored"),
+            fields: ("guarded", "fields"),
         }
         for method in methods[study]:
             report = result[method]

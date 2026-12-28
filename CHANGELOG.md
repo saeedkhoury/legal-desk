@@ -4,6 +4,8 @@ Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared 
 
 ## 28 December 2026
 
+- T-12 added optional [field routing](evals/fields-report.md) for the mock cases. On fresh Hebrew wording, field routing retained 32/38 relevant results for A-101 and 34/38 for B-202. It admitted 3/43 unsupported requests. This missed the combined target. The default and original holdout remain unchanged.
+
 - T-12 added the optional guarded BGE mode. [Fresh Hebrew verification](evals/guard-report.md) measured 52/57 supported hits and 40/44 correct rejections. The default and prior evaluations are unchanged.
 - T-12 added optional local multilingual reranking. [Two Hebrew evaluations](evals/bge-report.md) show improved retrieval and remaining false admissions. Default unchanged.
 

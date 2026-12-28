@@ -20,11 +20,9 @@ Commit a51aa87 froze the [code and protocol](anchor-lock.json). Commit 4ba36a3 s
 See [raw results](anchor-result.json) for timings (median, p95, maximum in milliseconds). Ranking p95 was 806.9 ms and decision p95 was 2279.4 ms. Qwen handled 31 of 128 questions. The two stages were measured separately to limit memory pressure.
 
 
-## How to try the optional mode
+## Archived model setup
 
-After the usual project setup, activate the project environment and run `python -m backend.kb.bge_files`. With Ollama running locally, use `ollama pull qwen3.5:9b` (about 7.6 GB in addition to BGE). Check that the model ID starts with `d63f830f28d5`. The application checks the full digest before sending a question. A newer tag may be incompatible. Leave `LEGAL_DESK_EXPERIMENTAL_RETRIEVAL` unset, set `LEGAL_DESK_BGE=semantic` in the server environment and run `python dev.py start`. Unset `LEGAL_DESK_BGE` and restart to restore the default.
-
-The optional filter is specific to the two mock cases. It screens for unsupported details, then accepts clear agreement between the contextual filter and the clause rules. Ambiguous requests go to Ollama on 127.0.0.1:11434 with the normalized question and descriptions of candidate topics. The classifier can select one of those topics or decline. Only actual same-case search hits can supply evidence. A missing or invalid model on this path is a service failure. This mode can put significant memory pressure on a 16 GB Mac when both models are resident.
+The classifier and veto are archived experiments. Neither is selectable in the shipped app. See the [field routing study](fields-report.md) for the supported experimental option. These studies used pinned local BGE and Ollama 0.40.25 with Qwen 3.5 9B (about 7.6 GB in addition to BGE, full digest in the results). The classifier checked the model ID before sending a normalized question and candidate topic descriptions to 127.0.0.1:11434. The only possible outputs were a retrieved topic or a refusal. Errors invalidate a run. Using both models together on a 16 GB Mac caused memory pressure.
 
 ## Earlier experiments
 
