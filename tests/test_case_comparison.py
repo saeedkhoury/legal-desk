@@ -22,9 +22,9 @@ def test_challenge_lock_and_single_use(monkeypatch):
 
 def test_signed_labels_and_balance():
     rows = comparison.challenge(ev.build(FixtureEncoder(), False))
-    assert len({(r["collection"], r["document_query"]) for r in rows}) == 48
+    assert len({(r["collection"], r["document_query"]) for r in rows}) == 72
     assert all(r["document_query"].strip() for r in rows)
-    assert sum(r["kind"] == "negative" for r in rows) == 16
+    assert sum(r["kind"] == "negative" for r in rows) == 24
 
 
 def test_baseline_scoring_parity_on_calibration():

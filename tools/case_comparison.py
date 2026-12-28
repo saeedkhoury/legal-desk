@@ -3,23 +3,28 @@
 import argparse
 import csv
 import json
+import re
 from collections import Counter
+from functools import cache
 
-from backend.kb.intent_search import retrieve_case
-
+from backend.kb.hybrid_gate import retrieve_case
+from backend.kb.intent_search import retrieve_case as rules
 from backend.kb.relevance import CASE_SETTINGS, retrieve
 from backend.kb.resolver import resolve
 from tools import retrieval_eval as ev
 
-DATA = ev.ROOT / "evals/unseen.tsv"
-LOCK = ev.ROOT / "evals/unseen-lock.json"
-RESULT = ev.ROOT / "evals/unseen-result.json"
+DATA = ev.ROOT / "evals/final.tsv"
+LOCK = ev.ROOT / "evals/final-lock.json"
+RESULT = ev.ROOT / "evals/final-result.json"
 FILES = (
     *ev.CODE,
+    "evals/unseen.tsv",
+    "evals/blind-v2.tsv",
+    "backend/kb/hybrid_gate.py",
     "backend/kb/intent_search.py",
     "backend/main.py",
     "tools/case_comparison.py",
-    "evals/unseen.tsv",
+    "evals/final.tsv",
     "evals/retrieval-settings.json",
     "evals/retrieval-holdout.json",
     "evals/cases.jsonl",
@@ -62,9 +67,9 @@ def challenge(index):
             )
     counts = Counter((r["collection"], r["governing"]) for r in rows)
     if (
-        len(rows) != 48
+        len(rows) != 72
         or len(counts) != 10
-        or any(n != (4 if target else 8) for (_, target), n in counts.items())
+        or any(n != (6 if target else 12) for (_, target), n in counts.items())
     ):
         raise ValueError("Unexpected challenge distribution")
     return rows
@@ -109,6 +114,30 @@ def baseline(index, collection, q):
     return retrieve(index, collection, q, CASE_SETTINGS)
 
 
+def key(collection, query):
+    return collection, tuple(re.findall(r"\w+", query.casefold()))
+
+
+def novel_rows(rows):
+    # Use the archived dataset only for equality checks, never for scoring.
+    seen = {
+        key(r["collection"], r["document_query"])
+        for r in map(json.loads, ev.CASES.read_text(encoding="utf8").splitlines())
+    }
+    for name in ("blind-v2.tsv", "unseen.tsv"):
+        with (DATA.parent / name).open(encoding="utf8") as stream:
+            seen.update(
+                key("case:" + case, q) for case, _, _, q in csv.reader(stream, delimiter="\t")
+            )
+    novel = []
+    for row in rows:
+        identity = key(row["collection"], row["document_query"])
+        if identity not in seen:
+            novel.append(row)
+        seen.add(identity)
+    return novel
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("split", choices=["calibration", "challenge"])
@@ -127,12 +156,16 @@ def main():
         ev.write(RESULT, {"status": "started"}, "x")
     else:
         rows = ev.load_calibration()
-    results = {
-        "baseline": score(index, rows, baseline),
-        "candidate": score(index, rows, retrieve_case),
-        "lineage": ev.lineage(index),
+    methods = {
+        "baseline": cache(baseline),
+        "rules": cache(rules),
+        "candidate": cache(retrieve_case),
     }
+    results = {name: score(index, rows, fn) for name, fn in methods.items()}
+    results["lineage"] = ev.lineage(index)
     if args.split == "challenge":
+        novel = novel_rows(rows)
+        results["novel"] = {name: score(index, novel, fn) for name, fn in methods.items()}
         ev.write(RESULT, dict(status="complete", lock=ev.sha256(LOCK.read_bytes()), **results))
     print(json.dumps(results))
 
