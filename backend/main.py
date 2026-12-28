@@ -30,6 +30,7 @@ from backend.kb.public_search import PublicIndex
 from backend.kb.relevance import CASE_SETTINGS, retrieve
 from backend.kb.rerank import retrieve_reranked
 from backend.kb.resolver import ResolutionError
+from backend.kb.verified import retrieve_verified
 from backend.rag.answer import case_answer, public_answer
 from backend.rag.evidence_only import omit_documents
 from backend.rag.generation import configured_mode
@@ -72,8 +73,8 @@ class Service:
         self.experimental = os.getenv("LEGAL_DESK_EXPERIMENTAL_RETRIEVAL") == "1"
         self.reranker = None
         self.bge_mode = os.getenv("LEGAL_DESK_BGE", "0")
-        if self.bge_mode not in ("0", "1", "context", "guarded"):
-            raise ValueError("Expected LEGAL_DESK_BGE = 0, 1, context or guarded")
+        if self.bge_mode not in ("0", "1", "context", "guarded", "verified"):
+            raise ValueError("Expected LEGAL_DESK_BGE = 0, 1, context, guarded or verified")
         if self.bge_mode != "0":
             if self.experimental:
                 raise ValueError("Select one case retrieval experiment")
@@ -130,6 +131,7 @@ class Service:
             rank = {
                 "context": retrieve_contextual,
                 "guarded": retrieve_guarded,
+                "verified": retrieve_verified,
                 "1": retrieve_reranked,
             }[self.bge_mode]
             hits, selected, _ = rank(self.index, collection, question, self.reranker)
