@@ -19,6 +19,7 @@ from backend import mcp_client
 from backend import schemas as s
 from backend.errors import ERRORS
 from backend.kb import public
+from backend.kb.anchored import retrieve_anchored
 from backend.kb.bge import BGEReranker
 from backend.kb.bge_files import verified_folder
 from backend.kb.contextual import retrieve_contextual
@@ -30,7 +31,6 @@ from backend.kb.public_search import PublicIndex
 from backend.kb.relevance import CASE_SETTINGS, retrieve
 from backend.kb.rerank import retrieve_reranked
 from backend.kb.resolver import ResolutionError
-from backend.kb.semantic import retrieve_semantic
 from backend.rag.answer import case_answer, public_answer
 from backend.rag.evidence_only import omit_documents
 from backend.rag.generation import configured_mode
@@ -131,7 +131,7 @@ class Service:
             rank = {
                 "context": retrieve_contextual,
                 "guarded": retrieve_guarded,
-                "semantic": retrieve_semantic,
+                "semantic": retrieve_anchored,
                 "1": retrieve_reranked,
             }[self.bge_mode]
             hits, selected, _ = rank(self.index, collection, question, self.reranker)
