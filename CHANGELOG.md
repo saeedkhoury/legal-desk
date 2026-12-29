@@ -2,6 +2,10 @@
 
 Use [HANDOFF.md](HANDOFF.md) for current assignments. Saeed consolidates shared changes here. Record the date, task, impact and evidence. Move entries to a release only after verifying the relevant Git history. No application release yet.
 
+## 29 December 2026
+
+- T-71 recorded [44 passing checks](test-results.md) on 7e8cf5c across the Evidence-Only baseline and three consecutive live Claude Sonnet 5.5 runs. The standalone AT-5 trial is additional evidence.
+
 ## 28 December 2026
 
 - T-12 added optional [field routing](evals/fields-report.md) for the mock cases. On fresh Hebrew wording, field routing retained 32/38 relevant results for A-101 and 34/38 for B-202. It admitted 3/43 unsupported requests. This missed the combined target. The default and original holdout remain unchanged.

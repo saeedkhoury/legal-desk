@@ -56,9 +56,11 @@ Run `python dev.py sources` and restart. Both passages must match their reviewed
 
 ## Verification
 
+[Recorded results](test-results.md) cover the Evidence-Only baseline and three consecutive live Claude Sonnet 5.5 runs on 7e8cf5c. All 44 checks passed.
+
 - `python dev.py test` runs lint and backend tests. CI includes an isolated real MCP process with a deterministic test encoder. The old example server is isolated under `backend.stub`.
-- `python dev.py acceptance` starts separate processes with temporary meeting data, real embeddings and no key. It writes [test-results.md](test-results.md). Use `--output local-results.md` to preserve the published report. Exit 0 means the requested checks passed, 1 indicates failure, 2 indicates incomplete coverage. Evidence-Only cannot certify live model behavior.
-- For approved paid final verification only, set `LEGAL_DESK_MODEL=claude-sonnet-5-5` and provide a key in the environment. Run `python dev.py acceptance --live` for one keyless run and three live runs. The default development model is `claude-haiku-5-5`. [Budget details](docs/company/02-architecture.md#11-cost-estimate) cover the per-user ledger at `~/.legal-desk/spend.json`. Failed, invalid or over-budget generations show explicit fallback states.
+- `python dev.py acceptance --output local-results.md` starts separate processes with temporary meeting data, real embeddings and no key. Keep the output option to preserve the published report. Exit 0 means the requested checks passed, 1 indicates failure, 2 indicates incomplete coverage. Evidence-Only cannot certify live model behavior.
+- For approved paid final verification only, set `LEGAL_DESK_MODEL=claude-sonnet-5-5` and provide a key in the environment. Run `python dev.py acceptance --live --output local-live-results.md` for one keyless run and three live runs. The default development model is `claude-haiku-5-5`. [Budget details](docs/company/02-architecture.md#11-cost-estimate) cover the per-user ledger at `~/.legal-desk/spend.json`. Failed, invalid or over-budget generations show explicit fallback states.
 - Frontend developers run `npm ci`, `npm run lint`, `npm run build`, `npx playwright install chromium` and `npm test` in `frontend/`. For real integration start the keyless server first, then set `LEGAL_DESK_KEYLESS_UI=1` for the test command.
 - The [standalone design preview](frontend/preview.html) contains simulated controls. Use the running app for evaluation.
 

@@ -4,9 +4,37 @@
 
 **Current task · T-70 to T-73 · Candidate verification**
 
-Use the [release checklist](../../RELEASE.md) and [demo guide](../../DEMO.md). The live model, independent second-machine run and team rehearsals still need evidence.
+Use the [release checklist](../../RELEASE.md) and [demo guide](../../DEMO.md). Three full live runs passed on 7e8cf5c. Independent second-machine testing, native accessibility checks and timed rehearsals remain.
 
 ## Work log · newest first
+
+**29 December 2026 · Saeed · T-71 complete locally, T-72 and T-73 pending**
+
+The 17:12:56 batch finished at 17:13:42 UTC+02:00. Verified the revision, completion status and all 44 rows against the scenario order, expected answers and generation outcomes. All three live AT-5 checks passed. The [report](../../test-results.md) preserves the four tables of results per scenario group and the standalone trial separately. No new scoring, publication or submission. Saeed should review the documentation diff for publication, then coordinate the independent clean-clone checks on the final revision and two timed team rehearsals.
+
+**29 December 2026 · Saeed · T-71 to T-73 · Evidence reconciliation**
+
+The three Evidence-Only tables match across 33 rows. Only the separate AT-5 trial demonstrates live generation. The 17:06 cancellation was a launcher diagnostic. No batch report was available. [Main CI](https://github.com/saeedkhoury/legal-desk/actions/runs/52333279427) passed on 7e8cf5c and the repository opened without authentication. The local report is unpublished. Locate any new results directory before considering a paid retry. Confirm every row and the revision, then check the final candidate independently and rehearse twice.
+
+**29 December 2026 · Saeed · T-71 · Key entry**
+
+The 17:05 attempt stopped before any request because input was empty or contained whitespace. The local launcher now trims surrounding whitespace, retries invalid input and discards queued input before the separate payment prompt. Six isolated input checks and an interactive empty-input retry and cancellation passed. Saeed still needs the saved full key to run the batch. No new live results.
+
+**29 December 2026 · Saeed · T-71 · Batch confirmation**
+
+The 17:04 attempt passed model access and cancelled before generation. No live rows were produced. The private batch launcher now requires the digit 1 followed by Return to authorize payment. Blank input cancels and invalid input prompts again. Six isolated confirmation tests and offline preflight passed. Saeed can run the batch privately and verify the saved report.
+
+**29 December 2026 · Saeed · T-71 · Verification launcher**
+
+The private launcher now records progress before key validation and saves each batch separately. Earlier exits before payment confirmation left no evidence of the cause. Verified the empty-input stop, 11 offline checks and report parser fixtures. The candidate and acceptance logic are unchanged. Saeed can now run one authorized batch and review all 44 rows in the same attempt before reporting three live outcomes.
+
+**29 December 2026 · Saeed · T-71 to T-73 · Release review**
+
+Rechecked 7e8cf5c against remote main. The 16:49 Evidence-Only run reproduced all 11 passes. Backend lint, 627 tests, frontend lint and type checks, one unit test and four browser checks passed. The public link opened anonymously. The project scanner pattern matched one documented hashing method call in the FastAPI skill, also present in history. No credential was identified. Live AT-5 remains the only confirmed live trial. Saeed should locate the full batch output or check the launch status before any retry. Require all three live sections with 11 passing rows each, then check the final revision on another machine and record two timed rehearsals. No publication or submission.
+
+**29 December 2026 · Saeed · T-71 · Partial verification**
+
+Updated the local [acceptance report](../../test-results.md) for 7e8cf5c. All 11 Evidence-Only rows and the standalone live AT-5 passed. Verified the kit checksums, trial revision and A-101 payload match. The three-run report was unavailable. Saeed should check for a completed suite before authorizing further paid calls, then verify 11 rows in each of three consecutive live runs, retaining any failures. No publication or retrieval scoring.
 
 **28 December 2026 · Saeed · T-12 field routing**
 
