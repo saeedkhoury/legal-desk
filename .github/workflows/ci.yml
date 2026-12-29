@@ -47,3 +47,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: python dev.py setup --prebuilt
       - run: .\.venv\Scripts\python.exe -m pytest -q tests/test_release.py tests/test_runtime.py
+      - name: Verify frozen input bytes on Windows
+        run: >-
+          .\.venv\Scripts\python.exe -m pytest -q
+          tests/test_retrieval_eval.py::test_calibration_loader_never_returns_holdout
+          tests/test_retrieval_eval.py::test_loader_rejects_a_changed_dataset
