@@ -23,4 +23,4 @@ The [README](README.md) launches the application. Root [spec.md](spec.md) and [p
 
 The repository is [saeedkhoury/legal-desk](https://github.com/saeedkhoury/legal-desk). Check public access without signing in. One designated teammate sends one email, using the address and subject format in the private teacher PDF. Include all three verified full names and the repository link in the body. Do not attach code, a ZIP or the private brief. The deadline is Tuesday, 5 January 2027.
 
-Outstanding evidence includes a non-author second-machine run, native accessibility checks, live Sonnet results and team rehearsal times. Automation cannot certify those human checks.
+The [verified batch](test-results.md) passed on 7e8cf5c with one Evidence-Only run and three live Sonnet runs. Outstanding evidence includes a non-author second-machine run, native accessibility checks and team rehearsal times. Automation cannot certify those human checks.

@@ -3,8 +3,8 @@
 - Project type(s): Web (Hebrew RTL React/Vite UI) + System (Python backend, RAG, MCP server)
 - Track: Product (stages 0 and 8 skipped; 7 compressed to a submission checklist; 9 dropped)
 - Stage 3 Design approved by Saeed on 2026-12-19. Stage 2 advanced under an unreviewed override on 2026-12-18.
-- Next step · [Release verification](RELEASE.md). Integrated Evidence-Only results are recorded. Live verification, independent testing and rehearsals remain.
-- Last updated: 2026-12-28
+- Next step · [Release verification](RELEASE.md). [All 44 checks passed](test-results.md) on 7e8cf5c. Independent testing and team rehearsals remain.
+- Last updated: 2026-12-29
 - Model policy: auto routing (haiku / sonnet / opus) · Fable: off
 - Main-session model: sonnet (opus for stage 2)
 - Spec mode: spec-kit (set up in stage 4)

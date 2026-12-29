@@ -17,7 +17,7 @@ Saeed took over remaining implementation on 28 December. Tamer verified all 64 T
 
 | Owner | Remaining work | Check |
 | --- | --- | --- |
-| [Saeed](docs/handoffs/saeed.md) | Candidate and authorized live verification | Record the exact revision and three live runs. |
+| [Saeed](docs/handoffs/saeed.md) | Release preparation | [Three live runs passed](test-results.md) on 7e8cf5c. Collect independent release evidence. |
 | Independent tester | [Second-machine verification](RELEASE.md) | Confirm Node-free launch and source build on the same revision. |
 | All three | [Demo](DEMO.md) | Record two rehearsals and confirm the single sender. |
 
