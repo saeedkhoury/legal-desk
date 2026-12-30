@@ -2,7 +2,7 @@
 
 **Status:** T2 review received against 51bd681 · revised design approved by Saeed · 19 December 2026 · docs-only, nothing implemented. **20 December 2026:** Saeed approved the refined [Liquid Glass Studio preview](studio.html) as the current visual reference for surface styling. Layout, hierarchy and function still come from the three original screens. See §12.
 **Basis:** the three original screens in [original/](original/) and the current [design handoff](handoff.md). The retired editorial mockups, CSS and fonts are not used anywhere in this document.
-**Owner:** Saeed leads visual direction, Hebrew typography, layout, tokens and CSS. Tamer leads React behaviour, keyboard, accessibility and integration. Tamer recommends retaining the original screens and all four interaction choices.
+**Owner:** The design lead covers visual direction, Hebrew typography, layout, tokens and CSS. The UI lead covers React behaviour, keyboard, accessibility and integration. Tamer recommends retaining the original screens and all four interaction choices.
 
 ## How to read the numbers
 
@@ -11,7 +11,7 @@
 | **Measured** | Read from the PNG pixels with a script (edges, bounding boxes, median colours). Unit is *reference px* unless marked CSS. |
 | **Derived** | Arithmetic on measured values, for example converting reference px to CSS px. |
 | **Estimated** | A judgement from glyph heights or from looking at the image. Treat as ±15 % until an overlay confirms it. |
-| **Proposed** | Not in any reference. A decision for Saeed and Tamer. |
+| **Proposed** | Not in any reference. A joint decision for the design and UI leads. |
 
 Fingerprints of the references (first 16 hex of SHA-256): 01-question `a9c9ac55b97a7e97`, 02-answer `93b84d61e8397074`, 03-comparison `e90ef8e2717d1a7f`. If a PNG changes, re-measure.
 

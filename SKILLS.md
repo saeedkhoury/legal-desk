@@ -4,21 +4,21 @@ Start with [HANDOFF.md](HANDOFF.md) for the current assignment. Use this guide t
 
 ## Choose a project skill
 
-In Claude Code, enter a command from the project root. Include the owner's name and any scope after the command. In another agent, open the linked instructions and give it the same input in plain language.
+In Claude Code, enter a command from the project root. Replace `<owner>` with the confirmed team member’s name and include any scope after the command. Roles follow the [team plan](docs/company/02-team-plan.md). In another agent, open the linked instructions and give it the same input in plain language.
 
 | When | Skill and example | Responsible person | What comes back in chat |
 | --- | --- | --- | --- |
-| Starting a session or waiting on someone | [`/desk-next Saeed`](.claude/skills/desk-next/SKILL.md) | Each member for their own work | One ready task, prerequisites, files, completion check and Git evidence |
-| Verifying public sources or reviewing the returned L0 report | [`/desk-sources Lozan L0`](.claude/skills/desk-sources/SKILL.md) | Lozan verifies, Saeed reconciles | Two source rows, AT-6 citation, AT-7 absence check and outstanding human checks |
-| Reviewing Studio, keyboard behavior or the draft clause | [`/desk-design Tamer T2 follow-up`](.claude/skills/desk-design/SKILL.md) | Tamer handles interactions and accessibility. Saeed handles styling | Reproducible findings and proposed owners, with untested items marked |
-| Checking a requirement or reviewing run evidence | [`/desk-checks Saeed AT-2 AT-5`](.claude/skills/desk-checks/SKILL.md) | Lozan owns test reporting. Each member can inspect their area | Expected versus observed behavior, mode, evidence and missing checks |
-| Ending work, including a blocked session | [`/desk-handoff Tamer T2`](.claude/skills/desk-handoff/SKILL.md) | The current owner | A dated log entry and the next person's first action |
-| Reviewing web styling, glass surfaces, focus, contrast or the 1280 × 720 fit | [`/desk-glass Saeed Studio 1280 × 720`](.claude/skills/desk-glass/SKILL.md) | Saeed leads styling. Tamer leads behavior and accessibility | Findings against the approved Studio, split into approved, proposed and untested, with owners |
-| Reviewing retrieval, case isolation, conflict resolution, citations or the Evidence Inspector | [`/desk-rag Lozan AT-1 AT-5`](.claude/skills/desk-rag/SKILL.md) | Saeed owns retrieval. Lozan owns test reporting | Each rule verified, contradicted or untested, with the payload or trace that shows it |
-| Reviewing the meeting tool, its freshness or its failure handling | [`/desk-mcp Saeed AT-2`](.claude/skills/desk-mcp/SKILL.md) | Saeed owns the server. Lozan reports the run | Tool contract, Israel-time output, no-cache proof and failure states |
-| Checking S1, L1 or the Spec Kit feature flow | [`/desk-spec Lozan S1 draft`](.claude/skills/desk-spec/SKILL.md) | Saeed writes S1. Lozan reads it and writes L1. Tamer reads L1 | Required sections, single-file commit evidence and the Stage 4 Spec Kit gate. It writes neither file |
-| Before any commit or push | [`/desk-publish Saeed <paths>`](.claude/skills/desk-publish/SKILL.md) | The person who authorizes the publish | Staged names, privacy, links, protected files and secret-scan verdict, plus the exact commands |
-| Setting up a new checkout or finding why a command is missing | [`/desk-doctor Tamer`](.claude/skills/desk-doctor/SKILL.md) | Each member for their own machine | What is present, what is missing and the exact command the setup file prescribes |
+| Starting a session or waiting on someone | [`/desk-next <owner>`](.claude/skills/desk-next/SKILL.md) | Each member for their own work | One ready task, prerequisites, files, completion check and Git evidence |
+| Verifying public sources or reviewing the returned L0 report | [`/desk-sources <owner> L0`](.claude/skills/desk-sources/SKILL.md) | Role B verifies, Role A reconciles | Two source rows, AT-6 citation, AT-7 absence check and outstanding human checks |
+| Reviewing Studio, keyboard behavior or the draft clause | [`/desk-design <owner> T2 follow-up`](.claude/skills/desk-design/SKILL.md) | Role C handles interactions and accessibility. Role A handles styling | Reproducible findings and proposed owners, with untested items marked |
+| Checking a requirement or reviewing run evidence | [`/desk-checks <owner> AT-2 AT-5`](.claude/skills/desk-checks/SKILL.md) | Role B owns test reporting. Each member can inspect their area | Expected versus observed behavior, mode, evidence and missing checks |
+| Ending work, including a blocked session | [`/desk-handoff <owner> T2`](.claude/skills/desk-handoff/SKILL.md) | The current owner | A dated log entry and the next person's first action |
+| Reviewing web styling, glass surfaces, focus, contrast or the 1280 × 720 fit | [`/desk-glass <owner> Studio 1280 × 720`](.claude/skills/desk-glass/SKILL.md) | Role A leads styling. Role C leads behavior and accessibility | Findings against the approved Studio, split into approved, proposed and untested, with owners |
+| Reviewing retrieval, case isolation, conflict resolution, citations or the Evidence Inspector | [`/desk-rag <owner> AT-1 AT-5`](.claude/skills/desk-rag/SKILL.md) | Role A owns retrieval. Role B owns test reporting | Each rule verified, contradicted or untested, with the payload or trace that shows it |
+| Reviewing the meeting tool, its freshness or its failure handling | [`/desk-mcp <owner> AT-2`](.claude/skills/desk-mcp/SKILL.md) | Role A owns the server. Role B reports the run | Tool contract, Israel-time output, no-cache proof and failure states |
+| Checking S1, L1 or the Spec Kit feature flow | [`/desk-spec <owner> S1 draft`](.claude/skills/desk-spec/SKILL.md) | Role A writes S1. Role B reads it and writes L1. Role C reads L1 | Required sections, single-file commit evidence and the Stage 4 Spec Kit gate. It writes neither file |
+| Before any commit or push | [`/desk-publish <owner> <paths>`](.claude/skills/desk-publish/SKILL.md) | The person who authorizes the publish | Staged names, privacy, links, protected files and secret-scan verdict, plus the exact commands |
+| Setting up a new checkout or finding why a command is missing | [`/desk-doctor <owner>`](.claude/skills/desk-doctor/SKILL.md) | Each member for their own machine | What is present, what is missing and the exact command the setup file prescribes |
 
 These are read-only workflows by instruction. They grant no extra permissions. They can be selected by Claude from their descriptions or invoked directly. Running one does not install plugins, execute the acceptance suite, update a shared log or publish anything.
 
@@ -34,13 +34,13 @@ Run `/desk-next` with your name and use the [current queue](HANDOFF.md#current-a
 
 ## Optional personal skills
 
-These names were found in Saeed's personal skills directory. Availability varies by machine. The eleven project workflows above work without them. Project-local copies and the licensed external dependencies are listed in [docs/claude-setup.md](docs/claude-setup.md). Choose the smallest relevant aid and follow the active assignment.
+These optional skills came from a personal skills directory. Availability varies by machine. The eleven project workflows above work without them. Project-local copies and the licensed external dependencies are listed in [docs/claude-setup.md](docs/claude-setup.md). Choose the smallest relevant aid and follow the active assignment.
 
 | Skill | Job and when to use it |
 | --- | --- |
 | `using-superpowers` | Review the personal workflow conventions at session start. |
 | `brainstorming` | Explore an unresolved product choice before agreeing on requirements. |
-| `writing-plans` | Break approved requirements into steps. Lozan owns the L1 deliverable. |
+| `writing-plans` | Break approved requirements into steps. The planning lead owns L1. |
 | `executing-plans` | Work through an approved plan after dependencies clear. |
 | `apple-design` | Refine glass, depth and motion within the approved Studio layout. |
 | `apple-hig-review` | Critique interaction consistency, legibility and accessible alternatives. |

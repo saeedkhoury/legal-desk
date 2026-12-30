@@ -66,7 +66,7 @@ Status: **approved by the user on 2026-12-16** (Gate K). Source: `docs/brief/Leg
 
 ## Open questions
 
-- Which team member owns the GitHub repo and sends the email? (Owner: Saeed, before stage 4.)
+- Which team member owns the GitHub repo and sends the email? (Repository owner, before stage 4.)
 
 ## Track and policy
 

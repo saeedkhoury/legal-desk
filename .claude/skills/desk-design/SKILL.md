@@ -1,6 +1,6 @@
 ---
 name: desk-design
-description: Review Legal Desk Hebrew RTL screens, Liquid Glass styling, accessibility or the T2 clause check for Tamer and Saeed.
+description: Review Legal Desk Hebrew RTL screens, Liquid Glass styling, accessibility or the T2 clause check for the UI and design leads (Roles C and A).
 ---
 
 Read HANDOFF.md first, then AGENTS.md and the assigned member's file under docs/handoffs/. Use the confirmed owner and requested scope from the conversation or this input — $ARGUMENTS
@@ -12,4 +12,4 @@ For UI review open the local preview if possible. Record browser and actual view
 
 For the corpus check inspect actual provisional documents. Verify §5 is unused in both A-101 contract and draft before recommending the draft-only move. Preserve p. 2 §4 and the addendum p. 1 §2. Flag absent documents as pending.
 
-Report evidence, reproduction steps, severity, expected result and suggested owner for each finding. Saeed leads styling, Tamer leads behavior and accessibility. Leave joint decisions open until confirmed.
+Report evidence, reproduction steps, severity, expected result and suggested owner for each finding. Role A leads styling. Role C leads behavior and accessibility. Leave joint decisions open until confirmed.

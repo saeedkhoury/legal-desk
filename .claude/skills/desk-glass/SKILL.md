@@ -13,7 +13,7 @@ This is the web. Judge CSS (backdrop-filter, solid fallbacks, custom properties)
 Check each of these and mark it approved, proposed or untested:
 - Match Studio’s landing card, sidebar, composer, source pane and dialogs. Verify text contrast over each actual surface. Keep the evidence text legible and preserve the approved layouts.
 - The three original layouts hold: pale sidebar on the right, the answer with a separate meeting, the split comparison, the Evidence Inspector on its own page.
-- Accent: home `#0B54F0`, case screens `#004FBE`. This is a joint Saeed and Tamer decision. Do not settle it.
+- Accent: home `#0B54F0`, case screens `#004FBE`. Roles A and C decide this jointly. Do not settle it.
 - Yellow marks only the selected evidence passage, one at a time. Status is never colour alone.
 - Buttons and selects use a visible 3 px focus outline with offset. Check form focus rings separately. Flag programmatic focus targets without an indicator and verify Escape restores focus to the opener.
 - Contrast is measured on the rendered surface, not only from declared colours. Body text 4.5:1, large text and non-text 3:1.
@@ -22,4 +22,4 @@ Check each of these and mark it approved, proposed or untested:
 - At 1280 × 720 the A-101 answer, signed citation and meeting are visible together without scrolling. Record the browser, the real viewport and the toolbar height.
 - The product shows its real mode from the API. The prototype's sample badge and demo dialog stay outside the product.
 
-Report each finding with evidence, reproduction steps, severity, expected result and owner. Saeed leads styling and Tamer leads behaviour and accessibility. Say plainly which checks need a browser you did not run. Do not edit studio.html or the PNGs.
+Report each finding with evidence, reproduction steps, severity, expected result and owner. Role A leads styling and Role C leads behaviour and accessibility. Say plainly which checks need a browser you did not run. Do not edit studio.html or the PNGs.
