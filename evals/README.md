@@ -63,7 +63,7 @@ One JSON object per line, UTF-8, no blank lines.
 | `split` | `calibration` or `holdout`. |
 | `origin` | `new`, or the spec scenario the wording comes from (`AT-1`, `AT-3`, `AT-4`, `AT-5`, `R1`). |
 | `labelled_by` | Who wrote the label. |
-| `checked_by` | Who independently verified it. Stays `null` until Tamer checks that row. |
+| `checked_by` | Who independently verified it. Stays `null` until the independent reviewer checks that row. |
 
 ## Kinds and expected behaviour
 

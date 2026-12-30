@@ -1,6 +1,6 @@
 # Legal Desk: documents
 
-Start with the [agent handoff](../HANDOFF.md) and [changelog](../CHANGELOG.md). Personal pages for [Saeed](handoffs/saeed.md), [Lozan](handoffs/lozan.md) and [Tamer](handoffs/tamer.md) contain the active assignments.
+Start with the [agent handoff](../HANDOFF.md) and [changelog](../CHANGELOG.md). Work logs for [backend and design](handoffs/saeed.md), [MCP and sources](handoffs/lozan.md) and [UI and corpus](handoffs/tamer.md) contain the active assignments.
 
 | Document | Stage | Status |
 |:--|:--|:--|

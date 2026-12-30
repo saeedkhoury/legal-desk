@@ -64,7 +64,7 @@ A question counts as meeting-only when nothing meaningful remains after the meet
 
 ## 2. Mock documents
 
-Tamer writes four Markdown files under `data/mock/cases/`. Required passages are copied exactly from [spec.md](spec.md#required-synthetic-data).
+The corpus owner writes four Markdown files under `data/mock/cases/`. Required passages are copied exactly from [spec.md](spec.md#required-synthetic-data).
 
 | File | `doc_id` | Type | Version | Signed | Required passage |
 | --- | --- | --- | --- | --- | --- |
@@ -340,33 +340,33 @@ Cancelling alone is not enough, because a response can arrive after the switch. 
 
 ## 9. Work order, owners and dependencies
 
-Start implementation from merged prerequisites listed below. While waiting, prepare checks or pick another ready task. Use a separate branch and pull request for each task or coherent group.
+The [team plan](docs/company/02-team-plan.md) defines Role A (backend and visual design), Role B (MCP, sources and tests) and Role C (corpus, UI and release checks). Start implementation from merged prerequisites listed below. While waiting, prepare checks or pick another ready task. Use a separate branch and pull request for each task or coherent group.
 
 **Independent development · 27 December 2026.** Peer feedback is asynchronous and optional. The author or Saeed may squash-merge an authorized, up-to-date PR after required `ci` passes on its exact head. Check for unresolved defects and verify the main run afterward. Follow [the shared procedure](HANDOFF.md#independent-development). This supersedes the peer sign-off rule in the [original engineering plan](docs/company/02-plan.md). Independent evaluation label checks, human source verification and second-machine release checks still apply.
 
 | # | Step | Tasks | Owner | Depends on |
 | --- | --- | --- | --- | --- |
-| 1 | Public source check, then `spec.md` | T-30a, T-01 | Lozan, Saeed | Done, `6967c2b` |
-| 2 | `plan.md` | T-02 | Lozan | 1 |
-| 3 | Project scaffold, CI, Spec Kit, schema, example responses and a runnable API stub | T-04 | Saeed | 2 |
-| 4 | Mock documents and meeting data | T-03 | Tamer | 2, merged after 3 |
-| 5 | Design files and visual styles | T-05, styling part of T-60 | Tamer, Saeed | 3 |
-| 6 | Case question sets, including negatives and R1 | T-51 | Lozan | 4 |
-| 7 | MCP server, client and helper | T-20, T-21, T-22 | Lozan | 3 |
-| 8 | Ingestion, index and case search | T-10, T-11 | Saeed | 3, 4 |
-| 9 | Search experiment and case relevance filter | T-12 | Saeed | 6, 8 |
-| 10 | Public collection, `sources.md`, public filter | T-30, T-31 | Lozan | 8 |
-| 11 | Version resolver | T-40 | Saeed | 8 |
-| 12 | Claude client, validation and cost guard | T-41 | Saeed | 9, 11 |
-| 13 | Evidence-Only mode | T-42 | Saeed, unless Lozan takes it | 11 |
-| 14 | First test harness: AT-1 to AT-5 and R1, built against the stub | T-50a | Lozan | 3, 6, 7 |
-| 15 | Full API, integrated with the harness | T-43 | Tamer | 7, 12, 13, 14 |
-| 16 | Interface shell and question screen | T-60, T-61 | Tamer, with Saeed's styles | 3, 5 |
-| 17 | Interface states and accessibility | T-62 | Tamer | 16 |
-| 18 | Citations, Evidence Inspector, conflict explanation | T-63, T-64, T-65 | Lozan, Saeed, Tamer | 11, 15, 16 |
-| 19 | Full test runner: all seven scenarios and reports | T-50b | Lozan | 10, 14, 15 |
-| 20 | README and final documents | T-70, T-71 | Lozan | 17, 18, 19 |
-| 21 | Clean-clone and release checks | T-72 | Tamer, Saeed | 20 |
+| 1 | Public source check, then `spec.md` | T-30a, T-01 | Role B, Role A | Done, `6967c2b` |
+| 2 | `plan.md` | T-02 | Role B | 1 |
+| 3 | Project scaffold, CI, Spec Kit, schema, example responses and a runnable API stub | T-04 | Role A | 2 |
+| 4 | Mock documents and meeting data | T-03 | Role C | 2, merged after 3 |
+| 5 | Design files and visual styles | T-05, styling part of T-60 | Role C, Role A | 3 |
+| 6 | Case question sets, including negatives and R1 | T-51 | Role B | 4 |
+| 7 | MCP server, client and helper | T-20, T-21, T-22 | Role B | 3 |
+| 8 | Ingestion, index and case search | T-10, T-11 | Role A | 3, 4 |
+| 9 | Search experiment and case relevance filter | T-12 | Role A | 6, 8 |
+| 10 | Public collection, `sources.md`, public filter | T-30, T-31 | Role B | 8 |
+| 11 | Version resolver | T-40 | Role A | 8 |
+| 12 | Claude client, validation and cost guard | T-41 | Role A | 9, 11 |
+| 13 | Evidence-Only mode | T-42 | Role A, unless Role B takes it | 11 |
+| 14 | First test harness: AT-1 to AT-5 and R1, built against the stub | T-50a | Role B | 3, 6, 7 |
+| 15 | Full API, integrated with the harness | T-43 | Role C | 7, 12, 13, 14 |
+| 16 | Interface shell and question screen | T-60, T-61 | Role C, with Role A's styles | 3, 5 |
+| 17 | Interface states and accessibility | T-62 | Role C | 16 |
+| 18 | Citations, Evidence Inspector, conflict explanation | T-63, T-64, T-65 | Role B, Role A, Role C | 11, 15, 16 |
+| 19 | Full test runner: all seven scenarios and reports | T-50b | Role B | 10, 14, 15 |
+| 20 | README and final documents | T-70, T-71 | Role B | 17, 18, 19 |
+| 21 | Clean-clone and release checks | T-72 | Role C, Role A | 20 |
 | 22 | Demo rehearsals | T-73 | All | 18, 19 |
 
 **Three test layers for steps 11 to 15.** This avoids a merge cycle.
@@ -380,7 +380,7 @@ Start implementation from merged prerequisites listed below. While waiting, prep
 Keyless results are reported separately in every layer.
 
 - Steps 7, 8 and 16 can run in parallel. The interface starts from the example responses.
-- **Agreed:** Tamer owns T-43. **Pending Lozan:** whether she takes T-42 from Saeed. **Provisional:** each person's remaining hours, the 30 December freeze (Tamer agreed) and who sends the submission email. Target dates are in the [team plan](docs/company/02-team-plan.md). The submission deadline is 5 January 2027.
+- **Agreed:** Role C owns T-43. **Pending Role B:** whether this role takes T-42 from Role A. **Provisional:** each person's remaining hours, the 30 December freeze (Role C agreed) and who sends the submission email. Target dates are in the [team plan](docs/company/02-team-plan.md). The submission deadline is 5 January 2027.
 
 ### Optional visual upgrades
 
@@ -510,7 +510,7 @@ The specification added requirements after the architecture was written. This pl
 
 | Open point | Owner | Needed by |
 | --- | --- | --- |
-| Confirm that the MCP SDK supports streamable HTTP reliably. Otherwise use the stdio fallback in [ADR-002](docs/company/adr/ADR-002-mcp-server-process-and-transport.md). | Lozan | Step 7 |
-| Confirm model names, prices and supported settings | Saeed | Step 12 |
-| Decide whether Lozan takes T-42 | Lozan, Saeed | Step 3 |
+| Confirm that the MCP SDK supports streamable HTTP reliably. Otherwise use the stdio fallback in [ADR-002](docs/company/adr/ADR-002-mcp-server-process-and-transport.md). | Role B | Step 7 |
+| Confirm model names, prices and supported settings | Role A | Step 12 |
+| Decide whether Role B takes T-42 | Role B, Role A | Step 3 |
 | Confirm remaining hours, the 30 December freeze and the email sender | All | Step 3 |

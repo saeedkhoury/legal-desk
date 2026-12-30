@@ -29,7 +29,7 @@
 ## Decisions
 
 - 2026-12-20 · Saeed approved the refined [Liquid Glass Studio preview](docs/company/03-design/studio.html) as the current visual reference. Simulated design prototype only. The three original screens still define the RTL layouts and the functional and accessibility requirements. The prototype supersedes only the surface styling. Open: case-screen accent `#004FBE` against D-3 `#0B54F0`, whether Heebo leads the font stack (D-2), and a live-region pattern. L0 stays pending.
-- 2026-12-19 · Saeed requested hands-on UI/UX and styling alongside Tamer. The updated [team plan](docs/company/02-team-plan.md) splits T-05 and T-60 within their original estimates. It supersedes the earlier single-owner design assignment. The T-42 and T-43 transfers, teammate hours and freeze remain provisional. Saeed approved the revised design on 2026-12-19 (see Stage 3 design decisions below).
+- 2026-12-19 · The repository owner requested shared UI/UX and styling work with the UI lead. The updated [team plan](docs/company/02-team-plan.md) splits T-05 and T-60 within their original estimates. It supersedes the earlier single-owner design assignment. The T-42 and T-43 transfers, teammate hours and freeze remain provisional. Saeed approved the revised design on 2026-12-19 (see Stage 3 design decisions below).
 - 2026-12-16: Team is 3 (Saeed Khoury, Lozan Amer, Tamer Ibrahem), which satisfies the brief's 3 to 4 rule.
 - 2026-12-16: Python (FastAPI) + React/Vite; Claude API for answers, local multilingual embeddings; Hebrew docs and UI (RTL).
 - 2026-12-16: Runs locally only on a desktop browser; no hosting.
@@ -89,7 +89,7 @@ Stage 3 checklist:
 - [ ] Overlay of the built screens against the PNGs (nothing is built yet).
 - [ ] 1280 × 720 and 1440 × 900: answer, citation and meeting visible without scrolling, checked on a real screen and projector.
 - [ ] Contrast, focus and keyboard checks on the built UI (placeholder grey fails AA in the reference; spec proposes `#6B7280`).
-- [ ] States with no reference (hover, focus, loading, retry, missing evidence, no meeting, MCP unavailable, B-202, public results, Evidence-Only) and the Evidence Inspector reviewed by Tamer.
+- [ ] States with no reference (hover, focus, loading, retry, missing evidence, no meeting, MCP unavailable, B-202, public results, Evidence-Only) and the Evidence Inspector reviewed by the UI lead.
 - [ ] Evaluate Tamer’s recommendations on the built UI. Check Heebo first across platforms and verify licensing. Test home `#0B54F0`, case `#004FBE`, a persistent polite live region and preserved focus.
 - [ ] Retest the question field in normal and forced colors. Tamer measured 2.0–2.6:1 on one edge. Check 3px outlines with 3px offset and test reduced motion, transparency and higher contrast.
 - [ ] Verify explicit R1 missing-payment text beside the meeting and separate retrieved, submitted and excluded evidence views with reasons for exclusions.
@@ -101,7 +101,7 @@ S2 merged and ci is required on main. T1 and L2 can proceed independently.
 ## Stage 2 decisions (gate advanced by override)
 - 2026-12-18: Stack and shape (ADR-001), separate MCP process over streamable HTTP with a stdio fallback (ADR-002), file-based KB with a case-filtered in-process index (ADR-003), local ONNX embeddings with a lexical hybrid, **provisional** until the pre-registered experiment (ADR-004), evidence-first answering where code decides facts and Claude narrates (ADR-005), clean-clone launcher `dev.py` with Python 3.11 to 3.13 and a prebuilt UI at the release candidate only (ADR-006), Haiku 5.5 for development and Sonnet 5.5 for final runs with a cost guard (ADR-007).
 - 2026-12-18: PRD decision 11 was respected. A throwaway retrieval spike was started by mistake, stopped within minutes, its output never read and its files deleted. The experiment runs only after the `spec.md` and `plan.md` commits.
-- 2026-12-18: Work split proposed in `docs/company/02-team-plan.md`: Saeed = A (retrieval, answering, backend, repo owner), Lozan = B (MCP, public sources, tests, README), Tamer = C (corpus, design, UI, release checks). The public collection moved from role C to Lozan to balance hours. Hours: 28, 28, 27 (83 total). Each person has at least four planned pull requests; first pushes are `spec.md` (Saeed), `plan.md` (Lozan), mock corpus (Tamer). **Roles are provisional until each person confirms.**
+- 2026-12-18: Work split proposed in `docs/company/02-team-plan.md`: Role A (retrieval, answering, backend, repo owner), Role B (MCP, public sources, tests, README), Role C (corpus, design, UI, release checks). The public collection moved from role C to role B to balance hours. Hours: 28, 28, 27 (83 total). Each person has at least four planned pull requests; first pushes are `spec.md` (Role A), `plan.md` (Role B), mock corpus (Role C). **Roles are provisional until each person confirms.**
 - 2026-12-18: Plan scope is split into Core (81 h of 86 scheduled) and Upgrade (5 h). Core needs about 72 h before the freeze against about 34 to 43 h at 8 to 10 h per person per week (recomputed from Fri 18 Dec in plan section 1). Recommended: about 14 h per person per week with the freeze on Wed 30 Dec (no slack), or an explicit scope decision (Core already excludes the only optional items). Open for the user.
 - 2026-12-19 · GitHub collaborator permissions checked. All three have write access. No invitations needed.
 - 2026-12-18: No Claude prices were looked up. Task T-41 checks them; the cost table in `02-architecture.md` section 11 is volume only.
@@ -142,7 +142,7 @@ S2 merged and ci is required on main. T1 and L2 can proceed independently.
 | K | main thread (sonnet) | Read the PDF directly; no subagents needed |
 
 ## Risks and blockers
-- Which team member owns the GitHub repo and sends the email? (Saeed, before stage 4)
+- Which team member owns the GitHub repo and sends the email? (Repository owner, before stage 4)
 - Hebrew chunking and embedding quality (stage 2 RAG design)
 - 3-week window for three people; deadline Tue 5.1.2027
 - Level C actions the user must do: create the public repo, push publicly, send the submission email, supply the Claude API key

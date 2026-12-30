@@ -42,7 +42,7 @@ Sources or silence. Where a generic assistant answers fluently from memory, Lega
 
 ## Brand Commitments
 
-**Legal Desk** · Follow the [original white and blue RTL screens](docs/company/03-design/handoff.md). Saeed leads styling and Tamer leads interaction. Both review UI/UX.
+**Legal Desk** · Follow the [original white and blue RTL screens](docs/company/03-design/handoff.md). The styling and interaction leads jointly review UI/UX.
 
 ## Evidence on Hand
 

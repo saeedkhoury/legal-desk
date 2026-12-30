@@ -23,6 +23,8 @@ Saeed took over remaining implementation on 28 December. Tamer verified all 64 T
 
 ## Start a session
 
+The [team plan](docs/company/02-team-plan.md) uses Role A for Saeed, Role B for Lozan and Role C for Tamer. Use this mapping for project workflows and historical review steps. Confirm the person before acting. Current assignments and individual permissions still apply.
+
 Use the current table and Git history to resume. Earlier T2 and L0 kickoff prompts are historical. The [Studio](docs/company/03-design/studio.html) remains the approved visual reference. See [Saeed’s notes](docs/handoffs/saeed.md) for the follow-up to the [design handoff](docs/company/03-design/handoff.md). Use the line for your own checkout.
 
 - **Saeed** — “I’m Saeed. Read AGENTS.md, HANDOFF.md and docs/handoffs/saeed.md. Do my next ready task, record the outcome and explain the next handoff.”

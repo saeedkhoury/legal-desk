@@ -9,13 +9,13 @@ Ask if ownership is unclear. Follow the repository session checks. This review r
 Read the "Order of work" in HANDOFF.md, docs/company/02-team-plan.md rows S1, S2 and L1, docs/company/01-traceability.md (M-18 and M-19), docs/company/02-plan.md section 5, docs/handoffs/spec-draft.md and docs/handoffs/saeed-prep.md section 2. If the course brief is present locally, read only its page 3 on the two documents, and never copy any contact detail from it.
 
 For the S1 draft or published spec.md, mark each item verified, missing or untested:
-- Lozan's L0 report is verified first: links, real access dates, passage boundaries, reuse notes, and AT-6 and AT-7 outcomes written from the verified passages.
+- Role B's L0 report is verified first: links, real access dates, passage boundaries, reuse notes, and AT-6 and AT-7 outcomes written from the verified passages.
 - The sections the brief requires: user, problem, in scope, out of scope, usage scenarios and verifiable acceptance results. All seven acceptance inputs appear with expected results, the four prescribed passages appear verbatim, and no payment term, extra notice period, meeting date or conflicting amendment is invented.
 - It never contradicts the PRD or the architecture. Draft-only expectations are labelled. The premium interface is a differentiator, not a brief requirement.
-- S1 is one commit containing only root spec.md, with root-relative links. Verify with `git show --name-only <commit>`. No handoff or log is in it. Lozan reads the exact draft before it is pushed.
+- S1 is one commit containing only root spec.md, with root-relative links. Verify with `git show --name-only <commit>`. No handoff or log is in it. Role B reads the exact draft before it is pushed.
 
 For the L1 draft or published plan.md:
-- S1 is already on main. L1 is a second, separate commit containing only root plan.md. Tamer reads it before it is pushed.
+- S1 is already on main. L1 is a second, separate commit containing only root plan.md. Role C reads it before it is pushed.
 - It covers the sections listed in the L1 row of the team plan, and its tasks, owners and dependencies agree with docs/company/02-plan.md. Unconfirmed hours, freeze and transfers stay marked provisional.
 - No application code exists before both commits. Check with `git log --diff-filter=A --name-only` for each file.
 

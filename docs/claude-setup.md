@@ -2,7 +2,7 @@
 
 ## Start a session
 
-Open the repository root in a fresh Claude Code session. Read [HANDOFF.md](../HANDOFF.md) and [SKILLS.md](../SKILLS.md). Tamer.txt and Lozan.txt are historical prompts. Run `/desk-doctor` and `/desk-next` with your name. Follow the [independent workflow](../HANDOFF.md#independent-development) and finish with `/desk-handoff`. For a read-only review return the log in chat.
+Open the repository root in a fresh Claude Code session. Read [HANDOFF.md](../HANDOFF.md) and [SKILLS.md](../SKILLS.md). Historical prompts for [design review](handoffs/Tamer.txt) and [source review](handoffs/Lozan.txt) are in the handoffs folder. Run `/desk-doctor` and `/desk-next` with your name. Follow the [independent workflow](../HANDOFF.md#independent-development) and finish with `/desk-handoff`. For a read-only review return the log in chat.
 
 If a command is unavailable, confirm the repository root and open the matching `.claude/skills/<name>/SKILL.md` as plain instructions. Supply the same owner and task manually. A personal tool with the same name can differ from the repository version. Use the linked project file to resolve ambiguity. Never paste credentials into chat or commit local settings.
 
@@ -10,18 +10,18 @@ If a command is unavailable, confirm the repository root and open the matching `
 
 The [project catalog](../SKILLS.md) describes the Legal Desk workflows. The table below covers the bundled external skills. They are Markdown guidance. A browser, Python runtime, test libraries and a running application are separate prerequisites for actual runtime tests.
 
-| Command | When to use it | Who uses it |
+| Command | When to use it | [Team role](company/02-team-plan.md) |
 | --- | --- | --- |
-| [`/pro-build`](../.claude/skills/pro-build/SKILL.md) | Resume the existing stage using BUILD-STATE.md and the current handoff. Avoid repeating kickoff. | Saeed |
-| [`/liquid-glass-design`](../.claude/skills/liquid-glass-design/SKILL.md) | Consult ECC's native Apple reference only on explicit request. Use [`/desk-glass`](../.claude/skills/desk-glass/SKILL.md) for the web interface. | Saeed and Tamer |
-| [`/frontend-a11y`](../.claude/skills/frontend-a11y/SKILL.md) | Check focus, keyboard paths, status announcements and labels. Verify Hebrew reading order separately. | Tamer |
-| [`/react-patterns`](../.claude/skills/react-patterns/SKILL.md) | Plan component state, loading and stale response handling after planning. | Tamer |
-| [`/react-testing`](../.claude/skills/react-testing/SKILL.md) | Test case switching, citations and error states at the component level. | Tamer |
-| [`/e2e-testing`](../.claude/skills/e2e-testing/SKILL.md) | Design browser journeys for a running build, distinguishing simulated results from live ones. | Tamer and Lozan |
-| [`/api-design`](../.claude/skills/api-design/SKILL.md) | Check endpoints against the planned OpenAPI contract. | Saeed |
-| [`/fastapi-patterns`](../.claude/skills/fastapi-patterns/SKILL.md) | Review backend schemas, request validation and service boundaries. | Saeed |
-| [`/python-patterns`](../.claude/skills/python-patterns/SKILL.md) | Review Python retrieval, meeting client and evaluation code. | Saeed and Lozan |
-| [`/python-testing`](../.claude/skills/python-testing/SKILL.md) | Design pytest fixtures and assertions for isolation, retrieval, MCP and abstention. | Lozan and Saeed |
+| [`/pro-build`](../.claude/skills/pro-build/SKILL.md) | Resume the existing stage using BUILD-STATE.md and the current handoff. Avoid repeating kickoff. | Role A |
+| [`/liquid-glass-design`](../.claude/skills/liquid-glass-design/SKILL.md) | Consult ECC's native Apple reference only on explicit request. Use [`/desk-glass`](../.claude/skills/desk-glass/SKILL.md) for the web interface. | Role A and Role C |
+| [`/frontend-a11y`](../.claude/skills/frontend-a11y/SKILL.md) | Check focus, keyboard paths, status announcements and labels. Verify Hebrew reading order separately. | Role C |
+| [`/react-patterns`](../.claude/skills/react-patterns/SKILL.md) | Plan component state, loading and stale response handling after planning. | Role C |
+| [`/react-testing`](../.claude/skills/react-testing/SKILL.md) | Test case switching, citations and error states at the component level. | Role C |
+| [`/e2e-testing`](../.claude/skills/e2e-testing/SKILL.md) | Design browser journeys for a running build, distinguishing simulated results from live ones. | Role C and Role B |
+| [`/api-design`](../.claude/skills/api-design/SKILL.md) | Check endpoints against the planned OpenAPI contract. | Role A |
+| [`/fastapi-patterns`](../.claude/skills/fastapi-patterns/SKILL.md) | Review backend schemas, request validation and service boundaries. | Role A |
+| [`/python-patterns`](../.claude/skills/python-patterns/SKILL.md) | Review Python retrieval, meeting client and evaluation code. | Role A and Role B |
+| [`/python-testing`](../.claude/skills/python-testing/SKILL.md) | Design pytest fixtures and assertions for isolation, retrieval, MCP and abstention. | Role B and Role A |
 
 The project handoff governs assignments. Third-party examples cannot add product scope or authorize implementation, publishing or external services. Keep the original three RTL layouts and [approved Studio](../docs/company/03-design/studio.html) as the design references.
 
@@ -48,7 +48,7 @@ Restart Claude Code and verify the installed version. The live marketplace can c
 uvx --from git+https://github.com/github/spec-kit.git@8ecc1b88017b7fa048a482682d81ce0f8c18e577 specify init legal-desk-spec-preview --integration claude --script py --non-interactive
 ```
 
-**Stage 4, Saeed only.** Verify the two separate planning commits on main first. S1 adds only root `spec.md` after verified L0 and Lozan's review. L1 adds only root `plan.md` after S1 and Tamer's review. Neither is generated by the preview. On the authorized scaffold branch, generate the preview outside the checkout, inspect the output and bring in only the new `.specify/` and `.claude/skills/speckit-*` directories. Stop for review on conflicting paths. Preserve all project skills and instructions. Avoid initializing over a populated checkout with force.
+**Stage 4, Saeed only.** Verify the two separate planning commits on main first. S1 adds only root `spec.md` after verified L0 and Role B's review. L1 adds only root `plan.md` after S1 and Role C's review. Neither is generated by the preview. On the authorized scaffold branch, generate the preview outside the checkout, inspect the output and bring in only the new `.specify/` and `.claude/skills/speckit-*` directories. Stop for review on conflicting paths. Preserve all project skills and instructions. Avoid initializing over a populated checkout with force.
 
 Open a fresh session and inspect all nine commands. Use `/speckit-constitution` for the project principles. For Stage 5, follow [the engineering plan, §5](company/02-plan.md). Use `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, optional `/speckit-checklist`, `/speckit-tasks`, `/speckit-analyze`, `/speckit-implement` and `/speckit-converge` on the assigned feature branch. Keep feature documents in `specs/NNN-name/`. Check branch selection and paths before generation. Review the result against the root requirements and architecture.
 
